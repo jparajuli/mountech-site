@@ -958,6 +958,11 @@ h1,h2,h3,h4{font-family:var(--f-disp);letter-spacing:-.02em;text-wrap:balance;li
 .enr-done p{font-size:.88rem;color:var(--sub);line-height:1.6;margin:0 auto;max-width:480px}
 .enr-ref{display:inline-block;margin-top:14px;font-family:var(--f-mono);font-size:.78rem;background:var(--bg3);border-radius:8px;padding:7px 12px;color:var(--muted)}
 .enr-ref b{color:var(--text)}
+
+.proj-apps{list-style:none;margin:2px 0 14px;padding:0;display:flex;flex-direction:column;gap:8px}
+.proj-apps li{font-size:.83rem;color:var(--muted);line-height:1.55;padding-left:12px;border-left:2px solid rgba(76,175,114,.35)}
+.proj-apps b{color:var(--text);margin-right:6px}
+.pa-tag{font-family:var(--f-mono);font-size:.58rem;text-transform:uppercase;letter-spacing:.05em;color:var(--green-l);background:rgba(76,175,114,.12);border-radius:999px;padding:2px 7px;margin-right:6px;vertical-align:1px}
 </style>
 </head>
 <body>
@@ -1521,11 +1526,16 @@ Rechnungsbetrag:                                                     62,91 €</
             <div class="proj-stack">Devanagari NER · Regex rules · FastAPI</div>
           </div>
           <div class="proj-card">
-            <div class="proj-cat" style="color:#4CAF72;border-color:rgba(76,175,114,.2);background:rgba(76,175,114,.07)">🦠 Public health</div>
-            <div class="proj-title">COVID-19 Tracking & Forecast Dashboard</div>
-            <div class="proj-domain">10-day forecasts · Regional analytics</div>
-            <div class="proj-summary">Pandemic tracking for Nepal with 10-day case forecasts, district-level analytics and a question-answering bot for public health queries during the 2020–21 response.</div>
-            <div class="proj-stack">Time-series forecasting · Visualisation · QA bot</div>
+            <div class="proj-cat" style="color:#4CAF72;border-color:rgba(76,175,114,.2);background:rgba(76,175,114,.07)">📈 Forecasting &amp; analytics</div>
+            <div class="proj-title">Forecasting &amp; Decision Dashboards</div>
+            <div class="proj-domain">Time-series forecasting · Interactive dashboards</div>
+            <div class="proj-summary">Forecasting models paired with live dashboards, so decision-makers can see what is happening now and what is likely to happen next — with the uncertainty shown, not hidden.</div>
+            <ul class="proj-apps">
+              <li><b>Public health</b><span class="pa-tag">Delivered</span>COVID-19 tracking for Nepal during the 2020–21 response: 10-day case forecasts, district-level analytics and a question-answering bot for public queries.</li>
+              <li><b>Hospitals</b>Forecasts of admissions, bed occupancy and medicine stock to plan staff and supplies ahead of demand.</li>
+              <li><b>Energy</b>Electricity demand forecasting for power utilities — daily peaks, seasonal and festival load, and hydropower dispatch planning.</li>
+            </ul>
+            <div class="proj-stack">Statistical &amp; ML forecasting · Dashboards · Natural-language Q&amp;A</div>
           </div>
           <div class="proj-card">
             <div class="proj-cat">💳 Trade finance</div>
