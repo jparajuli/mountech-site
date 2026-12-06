@@ -3090,6 +3090,20 @@ const W3F_KEYS={'mountechsolutions@gmail.com':'','aimldsn@gmail.com':''};
 const FS_ACTIVE={'aimldsn@gmail.com':false};
 function mailFor(topic){return /academy|community|mldsn/i.test(topic||'')?MAIL_ACADEMY:MAIL_MAIN;}
 async function sendMail(to,data){
+  // 1) MounTech's own Vercel function (sends through MounTech's Gmail)
+  const fields={};
+  for(const k in data){if(k[0]!=='_'){const lbl=k.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());fields[lbl]=String(data[k]);}}
+  let r=null;
+  try{
+    r=await fetch('/api/send',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({inbox:to===MAIL_ACADEMY?'academy':'main',subject:data._subject||'Website message',reply_to:data.email||'',fields,_honey:''})});
+  }catch(_){r=null;}
+  if(r&&r.ok){let j={};try{j=await r.json();}catch(_){} if(j.success===true||String(j.success)==='true')return j;}
+  if(r&&![404,405,500,501,502,503].includes(r.status)){let j={};try{j=await r.json();}catch(_){} throw new Error((j.message||'Could not send')+' [HTTP '+r.status+']');}
+  // 2) not deployed / not configured here: use the third-party fallback
+  return sendMailFallback(to,data);
+}
+async function sendMailFallback(to,data){
   let r,j={};
   const key=W3F_KEYS[to];
   try{

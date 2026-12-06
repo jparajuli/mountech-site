@@ -1,0 +1,9 @@
+{
+  "name": "mountech-site",
+  "private": true,
+  "description": "MounTech Solution website: static index.html plus one email function (api/send.js).",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "nodemailer": "10.5.0"
+  }
+}
