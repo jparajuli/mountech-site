@@ -423,6 +423,7 @@ h1,h2,h3,h4{font-family:var(--f-disp);letter-spacing:-.02em;text-wrap:balance;li
 .modal-title{font-size:1.3rem;font-weight:800;color:#fff;margin-bottom:6px;font-family:var(--f-disp)}
 .modal-meta{font-family:var(--f-mono);font-size:.72rem;color:#64748B}
 .modal-body{padding:28px;overflow-y:auto;max-height:60vh}
+@media(max-width:600px){.modal-body{padding:20px;max-height:68vh}}
 .mod-section{margin-bottom:20px}
 .mod-label{font-family:var(--f-mono);font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
 .mod-module{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-xs);padding:12px;margin-bottom:8px}
@@ -914,6 +915,49 @@ h1,h2,h3,h4{font-family:var(--f-disp);letter-spacing:-.02em;text-wrap:balance;li
 .f-route strong{color:var(--sub)}
 
 [id^="contact-"]{scroll-margin-top:70px}
+
+[hidden]{display:none!important}
+/* ── Enrolment flow ── */
+.enr-steps{list-style:none;display:flex;gap:6px;margin:16px 0 0;padding:0;flex-wrap:wrap}
+.enr-steps li{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.04em;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:#64748B;border:1px solid rgba(255,255,255,.08)}
+.enr-steps li.on{background:var(--sky-d);color:#fff;border-color:var(--sky-d)}
+.enr-steps li.done{color:var(--green-l);border-color:rgba(76,175,114,.35)}
+.enr-steps li.done::before{content:"✓ "}
+.enr-intro{font-size:.88rem;color:var(--muted);margin:0 0 16px;line-height:1.6}
+.enr-ro{background:var(--bg3)!important;color:var(--text)!important;font-weight:600;cursor:default}
+.enr-opt{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:.72rem;margin-left:4px}
+.f-input.bad{border-color:#E05252!important}
+.enr-err{color:#E05252;font-size:.76rem;margin-top:5px;min-height:0}
+.enr-err:empty{display:none}
+.enr-consent{display:flex;gap:9px;align-items:flex-start;font-size:.82rem;color:var(--sub);line-height:1.5;margin:6px 0 4px;cursor:pointer}
+.enr-consent input{margin-top:3px;width:16px;height:16px;flex-shrink:0;accent-color:var(--sky-d)}
+.enr-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.enr-nav .btn{flex:1 1 200px;justify-content:center}
+.enr-fee{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--bg3);border-radius:var(--radius-s);padding:14px 16px;margin-bottom:18px}
+.enr-fee-v{font-family:var(--f-disp);font-weight:800;font-size:1.15rem;color:var(--text)}
+.enr-fee p{margin:0;font-size:.78rem;color:var(--muted);max-width:260px;line-height:1.5}
+.enr-pays{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.enr-pay{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 14px;border:1px dashed var(--border);border-radius:var(--radius-s);opacity:.72}
+.enr-pay.manual{opacity:1;border-style:solid;border-color:rgba(76,175,114,.35);background:rgba(76,175,114,.05)}
+.enr-pay-ic{font-size:1.2rem;text-align:center}
+.enr-pay b{display:block;font-size:.88rem;color:var(--text)}
+.enr-pay span{font-size:.76rem;color:var(--muted)}
+.enr-pay em{font-style:normal;font-family:var(--f-mono);font-size:.6rem;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:999px;background:rgba(148,163,184,.15);color:var(--muted);white-space:nowrap}
+.enr-pay em.ok{background:rgba(76,175,114,.14);color:var(--green-l)}
+@media(max-width:480px){.enr-pay{grid-template-columns:28px minmax(0,1fr)}.enr-pay em{grid-column:2}}
+.enr-notice{background:rgba(42,168,216,.08);border:1px solid rgba(42,168,216,.3);border-left:4px solid var(--sky-d);border-radius:var(--radius-s);padding:14px 16px;font-size:.86rem;color:var(--sub);line-height:1.6;margin-bottom:16px}
+.enr-notice b{color:var(--text)}
+.enr-summary dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0;font-size:.82rem}
+.enr-summary dt{color:var(--muted)}
+.enr-summary dd{margin:0;color:var(--text);overflow-wrap:anywhere}
+.enr-alt{font-size:.78rem;color:var(--muted);text-align:center;margin:12px 0 0}
+.enr-alt a{color:var(--sky);text-decoration:underline}
+.enr-done{text-align:center;padding:10px 0}
+.enr-tick{width:56px;height:56px;border-radius:50%;background:rgba(76,175,114,.15);color:var(--green-l);font-size:1.6rem;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.enr-done h3{font-family:var(--f-disp);font-size:1.25rem;color:var(--text);margin:0 0 8px}
+.enr-done p{font-size:.88rem;color:var(--sub);line-height:1.6;margin:0 auto;max-width:480px}
+.enr-ref{display:inline-block;margin-top:14px;font-family:var(--f-mono);font-size:.78rem;background:var(--bg3);border-radius:8px;padding:7px 12px;color:var(--muted)}
+.enr-ref b{color:var(--text)}
 </style>
 </head>
 <body>
@@ -2022,13 +2066,72 @@ Rechnungsbetrag:                                                     62,91 €</
         <div class="modal-eyebrow" id="modal-cat"></div>
         <div class="modal-title" id="modal-title"></div>
         <div class="modal-meta" id="modal-meta"></div>
+        <ol class="enr-steps" id="enrSteps" aria-label="Enrolment progress"><li class="on">Course</li><li>Your details</li><li>Payment</li><li>Confirmation</li></ol>
       </div>
-      <div class="modal-body">
+      <div class="modal-body" id="enrDetails">
         <div class="mod-section"><div class="mod-label">Instructor</div><div id="modal-instructor" style="font-size:.88rem;color:var(--sub)"></div></div>
         <div class="mod-section"><div class="mod-label">Methodology</div><div id="modal-methodology" style="font-size:.85rem;color:var(--muted);line-height:1.65"></div></div>
         <div class="mod-section"><div class="mod-label">Curriculum — 40 Hours</div><div id="modal-modules"></div></div>
         <div class="achieve-box"><div style="font-family:var(--f-mono);font-size:.62rem;color:var(--green-l);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">🎯 You will achieve</div><p id="modal-achieve"></p></div>
-        <button class="btn btn-primary" style="margin-top:20px;width:100%;justify-content:center" onclick="closeModal()">Enrol in This Masterclass →</button>
+        <button class="btn btn-primary" style="margin-top:20px;width:100%;justify-content:center" onclick="enrStep('form')">Enrol in This Masterclass →</button>
+      </div>
+
+      <!-- Step 2: enrolment form -->
+      <div class="modal-body" id="enrForm" hidden>
+        <form id="enrolForm" novalidate onsubmit="enrSubmitForm(event)">
+          <p class="enr-intro">Tell us who you are. Admissions uses these details to confirm your seat and send payment instructions.</p>
+          <div class="f-group"><label class="f-label" for="enr-course">Selected masterclass</label><input id="enr-course" class="f-input enr-ro" readonly></div>
+          <div class="f-row">
+            <div class="f-group"><label class="f-label" for="enr-name">Full name *</label><input id="enr-name" class="f-input" autocomplete="name" required><div class="enr-err"></div></div>
+            <div class="f-group"><label class="f-label" for="enr-email">Email address *</label><input id="enr-email" type="email" class="f-input" autocomplete="email" required><div class="enr-err"></div></div>
+          </div>
+          <div class="f-row">
+            <div class="f-group"><label class="f-label" for="enr-phone">Phone / WhatsApp *</label><input id="enr-phone" type="tel" class="f-input" placeholder="+977 98…" autocomplete="tel" required><div class="enr-err"></div></div>
+            <div class="f-group"><label class="f-label" for="enr-loc">Country / location *</label><input id="enr-loc" class="f-input" list="enr-locs" placeholder="e.g. Kathmandu, Nepal" autocomplete="country-name" required><div class="enr-err"></div>
+              <datalist id="enr-locs"><option value="Kathmandu, Nepal"><option value="Lalitpur, Nepal"><option value="Pokhara, Nepal"><option value="Biratnagar, Nepal"><option value="Butwal, Nepal"><option value="India"><option value="Germany"><option value="United Kingdom"><option value="United States"><option value="Australia"><option value="Qatar"><option value="United Arab Emirates"></datalist></div>
+          </div>
+          <div class="f-group"><label class="f-label" for="enr-org">Organisation / role <span class="enr-opt">optional</span></label><input id="enr-org" class="f-input" placeholder="e.g. Data analyst, Nepal Telecom · MSc student, TU" autocomplete="organization"></div>
+          <div class="f-group"><label class="f-label" for="enr-note">Questions for Admissions <span class="enr-opt">optional</span></label><textarea id="enr-note" class="f-input" rows="2" placeholder="Preferred cohort dates, group enrolment, scholarship…"></textarea></div>
+          <label class="enr-consent"><input type="checkbox" id="enr-ok" required> I agree that MounTech Academy may contact me by email, phone or WhatsApp about this enrolment.</label>
+          <div class="enr-err" id="enr-ok-err"></div>
+          <div class="enr-nav"><button type="button" class="btn btn-ghost" onclick="enrStep('details')">← Back to course</button><button type="submit" class="btn btn-primary">Proceed to Payment Options →</button></div>
+        </form>
+      </div>
+
+      <!-- Step 3: payment options + admissions fallback -->
+      <div class="modal-body" id="enrPay" hidden>
+        <div class="enr-fee"><div><div class="mod-label" style="margin:0">Listed fee</div><div class="enr-fee-v" id="enr-fee"></div></div><p>Final price, scholarships and group rates are confirmed by Admissions.</p></div>
+        <div class="mod-label">Payment methods</div>
+        <div class="enr-pays" role="list">
+          <div class="enr-pay" role="listitem"><span class="enr-pay-ic">💳</span><div><b>Credit / debit card</b><span>Visa, Mastercard via Stripe</span></div><em>Coming soon</em></div>
+          <div class="enr-pay" role="listitem"><span class="enr-pay-ic">🅿️</span><div><b>PayPal</b><span>For international applicants</span></div><em>Coming soon</em></div>
+          <div class="enr-pay" role="listitem"><span class="enr-pay-ic">🟢</span><div><b>eSewa</b><span>Nepal digital wallet</span></div><em>Coming soon</em></div>
+          <div class="enr-pay" role="listitem"><span class="enr-pay-ic">🟣</span><div><b>Khalti</b><span>Nepal digital wallet</span></div><em>Coming soon</em></div>
+          <div class="enr-pay manual" role="listitem"><span class="enr-pay-ic">🏦</span><div><b>Direct bank transfer</b><span>Account details sent by Admissions</span></div><em class="ok">Available via Admissions</em></div>
+        </div>
+        <div class="enr-notice">
+          <b>Online checkout is not live yet.</b> No payment is taken on this website. Request your pricing and payment instructions and the Admissions team will reply by email or WhatsApp, usually within one working day.
+        </div>
+        <div class="enr-summary" id="enr-summary"></div>
+        <div class="f-error" id="enr-send-err"></div>
+        <div class="enr-nav"><button type="button" class="btn btn-ghost" onclick="enrStep('form')">← Edit details</button><button type="button" class="btn btn-primary" id="enr-send" onclick="enrRequest()">Request Payment &amp; Pricing Details →</button></div>
+        <p class="enr-alt">Prefer email? <a id="enr-mailto" href="#">Open a pre-filled email to Admissions</a> · <strong>aimldsn@gmail.com</strong></p>
+      </div>
+
+      <!-- Step 4: confirmation -->
+      <div class="modal-body" id="enrDone" hidden>
+        <div class="enr-done">
+          <div class="enr-tick">✓</div>
+          <h3>Request sent to Admissions</h3>
+          <p id="enr-done-msg"></p>
+          <div class="enr-ref">Your reference: <b id="enr-ref"></b></div>
+          <ul class="ed-checks one" style="text-align:left;margin:18px 0">
+            <li>Admissions confirms your seat, cohort dates and final fee</li>
+            <li>You receive bank-transfer details (online payment when it goes live)</li>
+            <li>After payment you get joining instructions and course access</li>
+          </ul>
+          <div class="enr-nav" style="justify-content:center"><button type="button" class="btn btn-ghost" onclick="closeModal()">Close</button><button type="button" class="btn btn-primary" onclick="closeModal();showPillar('online',null)">Browse other masterclasses</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -2443,12 +2546,79 @@ function openModal(i){
       ${m.topics.map(t=>`<div class="mod-topic">${t}</div>`).join('')}
     </div>`).join('');
   document.getElementById('modal-achieve').textContent=c.achieve;
+  enrCourse=c; enrStep('details');
   document.getElementById('courseModal').classList.add('open');
   document.body.style.overflow='hidden';
 }
 function closeModal(){
   document.getElementById('courseModal').classList.remove('open');
   document.body.style.overflow='';
+}
+/* ── Masterclass enrolment ── */
+let enrCourse=null, enrData=null, enrSending=false;
+const ENR_PANES={details:'enrDetails',form:'enrForm',pay:'enrPay',done:'enrDone'};
+const ENR_IDX={details:0,form:1,pay:2,done:3};
+function enrStep(s){
+  Object.entries(ENR_PANES).forEach(([k,id])=>{document.getElementById(id).hidden=(k!==s);});
+  document.querySelectorAll('#enrSteps li').forEach((li,i)=>{li.className=i<ENR_IDX[s]?'done':(i===ENR_IDX[s]?'on':'');});
+  const pane=document.getElementById(ENR_PANES[s]); pane.scrollTop=0;
+  if(s==='form'&&enrCourse){
+    document.getElementById('enr-course').value=enrCourse.title+' · '+enrCourse.hours+' h';
+    setTimeout(()=>{const n=document.getElementById('enr-name');if(n&&!n.value)n.focus();},60);
+  }
+  if(s==='pay'){enrFillPay();}
+}
+function enrSetErr(id,msg){
+  const el=document.getElementById(id), box=el.closest('.f-group')?el.closest('.f-group').querySelector('.enr-err'):null;
+  el.classList.toggle('bad',!!msg); el.setAttribute('aria-invalid',msg?'true':'false');
+  if(box){box.textContent=msg||'';}
+}
+function enrSubmitForm(e){
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  let ok=true;
+  const name=v('enr-name'), email=v('enr-email'), phone=v('enr-phone'), loc=v('enr-loc');
+  const chk=(id,cond,msg)=>{enrSetErr(id,cond?'':msg); if(!cond)ok=false;};
+  chk('enr-name',name.length>=2,'Please enter your full name.');
+  chk('enr-email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email),'Please enter a valid email address.');
+  chk('enr-phone',(phone.replace(/\D/g,'').length>=7)&&/^[+\d\s()\-]+$/.test(phone),'Please enter a phone or WhatsApp number (digits, +, spaces).');
+  chk('enr-loc',loc.length>=2,'Please enter your country or city.');
+  const agreed=document.getElementById('enr-ok').checked;
+  document.getElementById('enr-ok-err').textContent=agreed?'':'Please tick this box so Admissions can contact you.';
+  if(!agreed)ok=false;
+  if(!ok){const f=document.querySelector('#enrolForm .bad');(f||document.getElementById('enr-ok')).focus();return;}
+  const d=new Date(), ref='MTA-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);
+  enrData={ref,course:enrCourse.title,courseId:enrCourse.id,fee:enrCourse.price,name,email,phone,location:loc,org:v('enr-org')||'—',note:v('enr-note')||'—'};
+  enrStep('pay');
+}
+function enrText(){
+  const d=enrData;
+  return 'Reference: '+d.ref+'\nMasterclass: '+d.course+' ('+d.courseId+')\nListed fee: '+d.fee+'\n\nName: '+d.name+'\nEmail: '+d.email+'\nPhone/WhatsApp: '+d.phone+'\nLocation: '+d.location+'\nOrganisation/role: '+d.org+'\nQuestions: '+d.note+'\n\nPlease send pricing, scholarship/group rates and payment instructions.';
+}
+function enrFillPay(){
+  if(!enrData)return;
+  const d=enrData, esc2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  document.getElementById('enr-fee').textContent=d.fee;
+  document.getElementById('enr-summary').innerHTML='<div class="mod-label">Your request</div><dl>'+
+    [['Masterclass',d.course],['Name',d.name],['Email',d.email],['Phone / WhatsApp',d.phone],['Location',d.location],['Organisation / role',d.org]].map(r=>'<dt>'+r[0]+'</dt><dd>'+esc2(r[1])+'</dd>').join('')+'</dl>';
+  document.getElementById('enr-mailto').href=mailtoLink(MAIL_ACADEMY,'Masterclass enrolment: '+d.course+' — '+d.name+' ('+d.ref+')',enrText());
+  document.getElementById('enr-send-err').style.display='none';
+}
+async function enrRequest(){
+  if(!enrData||enrSending)return;
+  const btn=document.getElementById('enr-send'), err=document.getElementById('enr-send-err'), d=enrData;
+  enrSending=true; const label=btn.innerHTML; btn.disabled=true; btn.textContent='Sending…'; err.style.display='none';
+  try{
+    await sendMail(MAIL_ACADEMY,{reference:d.ref,masterclass:d.course,course_id:d.courseId,listed_fee:d.fee,name:d.name,email:d.email,phone_whatsapp:d.phone,location:d.location,organisation_role:d.org,questions:d.note,request:'Pricing, scholarship/group rates and payment instructions',
+      _subject:'Masterclass enrolment: '+d.course+' — '+d.name+' ('+d.ref+')',_template:'table',_captcha:'false'});
+    document.getElementById('enr-ref').textContent=d.ref;
+    document.getElementById('enr-done-msg').textContent='Thank you, '+d.name.split(' ')[0]+'. Your enrolment request for '+d.course+' has reached the Admissions team. They will contact you at '+d.email+' or on WhatsApp ('+d.phone+'), usually within one working day.';
+    enrStep('done');
+  }catch(x){
+    console.error('Enrolment:',x);
+    err.innerHTML='Your request could not be sent automatically. <a class="f-mailto" href="'+document.getElementById('enr-mailto').href+'">Send it by email instead</a> — it is already filled in. <span class="f-why">Reason: '+String(x.message||x).replace(/[<>&]/g,'')+'</span>';
+    err.style.display='block';
+  }finally{enrSending=false;btn.disabled=false;btn.innerHTML=label;}
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
