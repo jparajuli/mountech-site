@@ -908,6 +908,8 @@ h1,h2,h3,h4{font-family:var(--f-disp);letter-spacing:-.02em;text-wrap:balance;li
 
 .f-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
 .f-error{display:none;padding:12px;background:rgba(224,82,82,.08);border:1px solid rgba(224,82,82,.25);border-radius:9px;color:#E05252;font-size:.85rem;text-align:center;margin:10px 0}
+.f-mailto{display:inline-block;margin-top:8px;font-weight:600;color:var(--sky);text-decoration:underline}
+.f-why{display:block;margin-top:8px;font-family:var(--f-mono);font-size:.68rem;color:var(--muted);word-break:break-word}
 .f-route{font-size:.76rem;color:var(--muted);text-align:center;margin:10px 0 0}
 .f-route strong{color:var(--sub)}
 </style>
@@ -2517,16 +2519,30 @@ function runPiiRedact(){
    CONTACT
 ═══════════════════════════════════ */
 let selectedTopic='Tech Consulting';
-/* ── Contact delivery (FormSubmit) ── */
+/* ── Contact delivery ──
+   Web3Forms is used when an access key is set for that inbox (get one free at web3forms.com);
+   otherwise the form falls back to FormSubmit. */
 const MAIL_MAIN='mountechsolutions@gmail.com';
 const MAIL_ACADEMY='aimldsn@gmail.com';
+const W3F_KEYS={'mountechsolutions@gmail.com':'','aimldsn@gmail.com':''};
 function mailFor(topic){return /academy|community|mldsn/i.test(topic||'')?MAIL_ACADEMY:MAIL_MAIN;}
 async function sendMail(to,data){
-  const r=await fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-  let j={};try{j=await r.json();}catch(_){}
-  if(!r.ok||String(j.success)!=='true')throw new Error(j.message||('HTTP '+r.status));
+  let r,j={};
+  const key=W3F_KEYS[to];
+  try{
+    if(key){
+      const body={access_key:key,subject:data._subject,from_name:'MounTech website',botcheck:''};
+      for(const k in data){if(k[0]!=='_')body[k]=data[k];}
+      r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+    }else{
+      r=await fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+    }
+  }catch(x){throw new Error('Could not reach the email service ('+(x.message||'network error')+').');}
+  try{j=await r.json();}catch(_){}
+  if(!r.ok||String(j.success)!=='true')throw new Error((j.message||'')+' [HTTP '+r.status+']');
   return j;
 }
+function mailtoLink(to,subject,body){return 'mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);}
 function selTopic(el,topic){
   selectedTopic=topic;
   const wrap=el.closest('.topic-chips');
@@ -2558,7 +2574,12 @@ async function submitContact(e){
     ok.textContent='✓ Thank you, '+name.split(' ')[0]+'. Your message has been sent to '+to+'. We reply within one working day.';
     ok.style.display='block'; form.reset();
   }catch(x){
-    err.innerHTML='Sorry — your message could not be sent right now. Please email us directly at <strong>'+to+'</strong>.';
+    console.error('Contact form:',x);
+    const subj='Website enquiry: '+topic+' — '+name;
+    const body='Name: '+name+'\nEmail: '+email+'\nOrganisation: '+(org||'—')+'\nPhone: '+(phone||'—')+'\nTopic: '+topic+'\n\n'+msg;
+    err.innerHTML='Sorry — your message could not be sent automatically. Please email <strong>'+to+'</strong> directly. '+
+      '<a class="f-mailto" href="'+mailtoLink(to,subj,body)+'">Open in your email app</a>'+
+      '<span class="f-why">Reason: '+String(x.message||x).replace(/[<>&]/g,'')+'</span>';
     err.style.display='block';
   }finally{btn.disabled=false;btn.innerHTML=label;}
 }
@@ -2572,7 +2593,8 @@ async function subscribeNL(e){
     await sendMail(MAIL_ACADEMY,{email,request:'Please add me to MLDSN Nepal community updates',_subject:'MLDSN newsletter sign-up — '+email,_template:'table',_captcha:'false'});
     document.getElementById('nl-success').style.display='block'; form.style.display='none';
   }catch(x){
-    err.innerHTML='Sorry — sign-up failed. Please email <strong>'+MAIL_ACADEMY+'</strong> to join.'; err.style.display='block';
+    console.error('Newsletter:',x);
+    err.innerHTML='Sorry — sign-up failed. Please email <strong>'+MAIL_ACADEMY+'</strong> to join. <span class="f-why">Reason: '+String(x.message||x).replace(/[<>&]/g,'')+'</span>'; err.style.display='block';
   }finally{btn.disabled=false;btn.textContent=label;}
 }
 
