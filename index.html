@@ -732,6 +732,125 @@ h1,h2,h3,h4{font-family:var(--f-disp);letter-spacing:-.02em;text-wrap:balance;li
 .ar-dc .h3{margin:0 0 6px}
 .hs-bar{height:6px;border-radius:3px;background:var(--border);overflow:hidden;margin-top:4px;min-width:80px}
 .hs-bar i{display:block;height:100%;background:var(--sky)}
+
+/* ── Academy: school & training ── */
+.ed-head{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:start;margin-bottom:22px}
+@media(max-width:860px){.ed-head{grid-template-columns:1fr}}
+.ed-lead{color:var(--sub);font-size:.95rem;line-height:1.72;margin:0;max-width:760px}
+.ed-principle{background:rgba(45,122,50,.07);border:1px solid rgba(45,122,50,.2);border-radius:var(--radius);padding:20px}
+.ed-principle.s{background:rgba(42,168,216,.07);border-color:rgba(42,168,216,.22)}
+.ed-k{font-family:var(--f-mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.09em;color:var(--green-l);margin-bottom:8px;font-weight:600}
+.ed-quote{font-family:var(--f-disp);font-weight:700;font-size:1.25rem;color:var(--text);line-height:1.3}
+.ed-mix{display:flex;margin-top:14px;border-radius:8px;overflow:hidden;font-family:var(--f-mono);font-size:.6rem;color:#fff;text-align:center}
+.ed-mix span{padding:6px 2px;background:var(--sky-d);white-space:nowrap;overflow:hidden}
+.ed-mix span:nth-child(2){background:var(--green)}
+.ed-mix span:nth-child(3){background:var(--purple)}
+.ed-path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:34px}
+.ed-path span{font-size:.75rem;background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:5px 11px;color:var(--sub)}
+.ed-path i{font-style:normal;color:var(--green-l)}
+.ed-sec{font-family:var(--f-disp);font-weight:700;font-size:1.1rem;color:var(--text);margin:0 0 14px}
+.ed-sec span{font-family:inherit;font-weight:400;font-size:.85rem;color:var(--muted)}
+.ed-band{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.ed-band>p,.ed-band>.ed-award{margin-left:18px;margin-right:18px}
+.ed-band-top{padding:16px 18px;border-bottom:1px solid var(--border)}
+.ed-band-top.g{background:rgba(76,175,114,.09)}.ed-band-top.s{background:rgba(42,168,216,.09)}.ed-band-top.p{background:rgba(167,139,250,.1)}
+.ed-band-t{font-family:var(--f-disp);font-weight:800;font-size:1.15rem;color:var(--text)}
+.ed-q{font-style:italic;color:var(--text);font-size:.88rem;margin:14px 18px 8px}
+.ed-award{margin-top:auto!important;margin-bottom:16px!important;padding-top:12px;font-size:.8rem;color:var(--green-l);font-weight:600;border-top:1px dashed var(--border)}
+.syl{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:34px;background:var(--bg2)}
+.syl details{border-bottom:1px solid var(--border)}
+.syl details:last-child{border-bottom:0}
+.syl summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:42px minmax(0,1.3fr) 54px minmax(0,1.2fr) minmax(0,1.1fr) 20px;gap:12px;align-items:center;padding:13px 18px}
+.syl summary::-webkit-details-marker{display:none}
+.syl summary:hover{background:var(--bg3)}
+.syl summary .sn{font-family:var(--f-mono);font-size:.72rem;color:var(--green-l);font-weight:600}
+.syl summary .st{font-family:var(--f-disp);font-weight:700;color:var(--text);font-size:.92rem}
+.syl summary .st em{display:block;font-style:normal;font-family:var(--f-mono);font-size:.6rem;color:var(--muted);font-weight:400;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.syl summary .sh{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.syl summary .sf,.syl summary .sa{font-size:.8rem;color:var(--sub)}
+.syl summary .sa{color:var(--green-l)}
+.syl summary .sc{color:var(--muted);transition:transform .2s}
+.syl details[open] summary .sc{transform:rotate(180deg)}
+.syl details[open] summary{background:var(--bg3)}
+.syl-hd{display:grid;grid-template-columns:42px minmax(0,1.3fr) 54px minmax(0,1.2fr) minmax(0,1.1fr) 20px;gap:12px;padding:10px 18px;font-family:var(--f-mono);font-size:.6rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);border-bottom:1px solid var(--border);background:var(--bg3)}
+.syl-b{padding:6px 18px 20px 72px;display:grid;grid-template-columns:1fr 1.3fr;gap:24px}
+.syl-b ul{margin:0;padding-left:18px;font-size:.84rem;color:var(--sub);line-height:1.7}
+.syl-as{display:flex;flex-direction:column;gap:8px}
+.syl-as div{font-size:.82rem;color:var(--sub);line-height:1.55;padding:8px 10px;border-radius:8px;background:var(--bg3)}
+.syl-as b{font-family:var(--f-mono);font-size:.64rem;color:var(--green-l);display:block;margin-bottom:2px}
+@media(max-width:760px){.syl-hd{display:none}.syl summary{grid-template-columns:34px minmax(0,1fr) 20px}.syl summary .sh,.syl summary .sf,.syl summary .sa{display:none}.syl-b{grid-template-columns:1fr;padding:6px 16px 18px}}
+.ed-two{margin-bottom:34px;gap:20px;align-items:start}
+.ed-two>.card{min-width:0}
+.ed-rhythm{display:flex;flex-direction:column}
+.ed-rhythm div{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:.85rem}
+.ed-rhythm div:last-child{border-bottom:0}
+.ed-rhythm b{font-family:var(--f-mono);font-size:.72rem;color:var(--green-l);font-weight:600}
+.ed-rhythm span{color:var(--sub)}
+.ed-tool{padding:10px 0;border-bottom:1px solid var(--border)}
+.ed-tool:last-of-type{border-bottom:0}
+.ed-tool b{display:block;font-size:.86rem;color:var(--text);margin-bottom:3px}
+.ed-tool span{font-size:.82rem;color:var(--muted);line-height:1.55}
+.ed-tool.m span{font-family:var(--f-mono);font-size:.76rem}
+.ed-progs .ed-prog{background:var(--bg2);border:1px solid var(--border);border-top:3px solid var(--green-l);border-radius:var(--radius-s);padding:16px}
+.ed-prog-h{font-family:var(--f-mono);font-size:.64rem;color:var(--green-l);margin-bottom:6px}
+.ed-prog-t{font-family:var(--f-disp);font-weight:700;color:var(--text);margin-bottom:6px}
+.ed-prog p{font-size:.82rem;color:var(--muted);line-height:1.55;margin:0}
+.ed-sample{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-s);margin-bottom:12px}
+.ed-sample summary{cursor:pointer;padding:14px 18px;font-size:.88rem;color:var(--sub);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.ed-sample summary::-webkit-details-marker{display:none}
+.ed-sample summary::after{content:"＋";color:var(--sky);font-weight:700}
+.ed-sample[open] summary::after{content:"－"}
+.ed-sample summary b{color:var(--text)}
+.ed-sample-b{padding:0 18px 18px;overflow-x:auto}
+.ed-samples{margin-bottom:34px}
+.ed-t{width:100%;border-collapse:collapse;font-size:.82rem;min-width:520px}
+.card .ed-t{min-width:0}
+.ed-t th{text-align:left;font-family:var(--f-mono);font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--border)}
+.ed-t td{padding:9px 10px;border-bottom:1px solid var(--border);color:var(--sub);vertical-align:top;line-height:1.55}
+.ed-t td.n{font-family:var(--f-mono);white-space:nowrap;color:var(--text)}
+.scroll-x{overflow-x:auto}
+.ed-ol{margin:0;padding-left:20px;font-size:.85rem;color:var(--sub);line-height:1.6}
+.ed-ol li{margin-bottom:7px}.ed-ol b{color:var(--text)}
+.ed-cert{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;background:linear-gradient(135deg,rgba(45,122,50,.1),rgba(42,168,216,.06));border:1px solid rgba(45,122,50,.22);border-radius:var(--radius);padding:24px;margin-bottom:18px}
+@media(max-width:760px){.ed-cert{grid-template-columns:1fr}}
+.ed-cert-t{font-family:var(--f-disp);font-weight:800;font-size:1.2rem;color:var(--text);margin-bottom:6px}
+.ed-checks{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.82rem;color:var(--sub)}
+.ed-checks li::before{content:"✓ ";color:var(--green-l);font-weight:700}
+@media(max-width:520px){.ed-checks{grid-template-columns:1fr}}
+.ed-foot{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.ed-foot p{flex:1 1 420px}
+.ed-tier{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.ed-tier-n{font-family:var(--f-mono);font-size:.66rem;color:var(--sky);font-weight:600;margin-bottom:4px}
+.ed-tier-t{font-family:var(--f-disp);font-weight:700;font-size:1.02rem;color:var(--text);margin-bottom:8px;line-height:1.3}
+.ed-who{font-size:.76rem;color:var(--muted);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.ed-who b{color:var(--green-l)}
+.ed-tier .ar-ul{font-size:.83rem}
+.ed-levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.ed-levels{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.ed-levels{grid-template-columns:1fr}}
+.ed-levels div{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-s);padding:14px;display:flex;flex-direction:column;gap:4px}
+.ed-levels b{font-family:var(--f-mono);font-size:.66rem;color:var(--sky)}
+.ed-levels span{font-family:var(--f-disp);font-weight:700;font-size:.9rem;color:var(--text)}
+.ed-levels em{font-style:normal;font-size:.78rem;color:var(--muted);line-height:1.5}
+.naeti{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;margin-top:56px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:30px}
+@media(max-width:860px){.naeti{grid-template-columns:1fr;padding:22px}}
+.naeti-tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+@media(max-width:520px){.naeti-tg{grid-template-columns:1fr 1fr}}
+.naeti-tg div{background:var(--bg3);border-radius:var(--radius-s);padding:12px;text-align:center}
+.naeti-tg b{display:block;font-family:var(--f-disp);font-size:1.2rem;color:var(--green-l)}
+.naeti-tg span{font-size:.7rem;color:var(--muted)}
+.naeti-p{display:flex;flex-direction:column;gap:10px}
+.naeti-p div{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:.85rem;color:var(--sub);line-height:1.55}
+.naeti-p b{width:28px;height:28px;border-radius:50%;background:rgba(45,122,50,.12);color:var(--green-l);display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.75rem}
+.naeti-p strong{color:var(--text)}
+.shk{margin-top:20px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+.shk-h{display:flex;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.shk-chain{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.shk-chain span{font-family:var(--f-mono);font-size:.64rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:4px 8px;color:var(--sub)}
+.shk-chain i{font-style:normal;color:#E05252;font-size:.8rem}
+.shk-g div{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-s);padding:14px;display:flex;flex-direction:column;gap:5px}
+.shk-g b{font-family:var(--f-disp);font-size:.88rem;color:var(--text)}
+.shk-g span{font-size:.8rem;color:var(--muted);line-height:1.55}
 </style>
 </head>
 <body>
@@ -1345,6 +1464,18 @@ Rechnungsbetrag:                                                     62,91 €</
           <div style="overflow-x:auto"><table class="tele-t"><thead><tr><th>Station</th><th>River</th><th>Level (m)</th><th>Warning / Danger</th><th>Trend</th><th>Status</th></tr></thead><tbody id="teleBody"></tbody></table></div>
           <p class="tele-note">Illustrative values for demonstration. Status bands follow DHM’s warning / danger thresholds; a Danger reading triggers a CAP alert in Layer 03.</p>
         </div>
+        <div class="shk">
+          <div class="shk-h"><div><div class="ar-tag r">Research concept</div><div class="ar-title" style="font-size:1.1rem">Project Shikhar — early warning for cascading hazards</div></div>
+          <div class="shk-chain"><span>Earthquake</span><i>→</i><span>Landslide dams a river</span><i>→</i><span>Dam bursts</span><i>→</i><span>Debris &amp; flash flood downstream</span></div></div>
+          <p class="cs-p" style="margin-bottom:14px">Single-hazard warning models miss these multi-stage disasters, static risk maps go stale every monsoon, and cloud-dependent systems fail when power and internet go down. Project Shikhar is designed to keep warning people even when the network does not.</p>
+          <div class="g4 shk-g">
+            <div><b>1 · Risk AI</b><span>Continuously models hazard × exposure × vulnerability for any location, using Sentinel radar to track ground movement and swelling glacial lakes.</span></div>
+            <div><b>2 · Edge IoT</b><span>Soil-moisture probes and extensometers decide on the pole; only a tiny “STATUS: CRITICAL” message (&lt;1 KB) is sent.</span></div>
+            <div><b>3 · Mesh alerts</b><span>LoRaWAN and ZigBee radio bypass failed towers to trigger sirens and beacons up to 15 km downstream.</span></div>
+            <div><b>4 · Community response</b><span>Hard-wired village sirens and gender-inclusive evacuation protocols that communities trust and practise.</span></div>
+          </div>
+          <p class="ar-note">Implementation approach: work with DHM, NGOs and local communities for delivery; seek multilateral climate-resilience funding; use open, replaceable hardware that communities can repair.</p>
+        </div>
         <div class="ar-qs"><b>Open questions we work on:</b> forecasting with sparse gauges in ungauged catchments · landslide susceptibility from rainfall + terrain · flood extent mapping through monsoon cloud with SAR · alert wording people trust and act on.</div>
       </div>
 
@@ -1479,74 +1610,246 @@ Rechnungsbetrag:                                                     62,91 €</
 
       <!-- AI in School -->
       <div class="pillar-panel" id="pp-school">
-        <div class="pillar-grid">
+        <div class="ed-head">
           <div>
-            <span class="pill pill-green" style="margin-bottom:16px;display:inline-flex">On-site · Grade 7 to 12</span>
-            <h3 class="h2" style="font-size:1.5rem;margin-bottom:14px">AI in School</h3>
-            <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin-bottom:20px">Age-appropriate AI foundations delivered directly in secondary schools across Nepal. Students in Grades 7–12 gain hands-on exposure to AI concepts, ethical thinking, and practical tools.</p>
-            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:22px">
-              <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-s);padding:14px 16px;display:flex;gap:12px;align-items:flex-start">
-                <span style="font-size:1.2rem;flex-shrink:0">📐</span>
-                <div><div style="font-family:var(--f-disp);font-weight:700;font-size:.9rem;color:var(--text);margin-bottom:3px">Grades 7–9: AI Foundations</div><div style="font-size:.8rem;color:var(--muted);line-height:1.55">What is AI? How machines learn. Data, patterns, and predictions. Hands-on with no-code tools.</div></div>
-              </div>
-              <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-s);padding:14px 16px;display:flex;gap:12px;align-items:flex-start">
-                <span style="font-size:1.2rem;flex-shrink:0">🧠</span>
-                <div><div style="font-family:var(--f-disp);font-weight:700;font-size:.9rem;color:var(--text);margin-bottom:3px">Grades 10–12: Applied AI</div><div style="font-size:.8rem;color:var(--muted);line-height:1.55">Python basics, machine learning concepts, real AI projects, ethics and responsible use of AI in Nepal.</div></div>
-              </div>
-              <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-s);padding:14px 16px;display:flex;gap:12px;align-items:flex-start">
-                <span style="font-size:1.2rem;flex-shrink:0">🌏</span>
-                <div><div style="font-family:var(--f-disp);font-weight:700;font-size:.9rem;color:var(--text);margin-bottom:3px">Devanagari-First Content</div><div style="font-size:.8rem;color:var(--muted);line-height:1.55">Curriculum localised in Nepali with Nepal-relevant examples — from agriculture AI to disaster prediction.</div></div>
-              </div>
-            </div>
-            <button class="btn btn-green" onclick="scrollContact()">Partner Your School →</button>
+            <span class="pill pill-green" style="margin-bottom:14px;display:inline-flex">On-site · Grades 7–12 · 36 hours · No coding required</span>
+            <h3 class="h2" style="font-size:1.6rem;margin-bottom:12px">AI in School: AI Literacy &amp; Responsible AI</h3>
+            <p class="ed-lead">A 36-hour capacity-building programme for secondary students, delivered as 12 three-hour modules. It is not a programming course. Students learn to understand AI, use it well, question it, use it responsibly and apply it across their school subjects. Activities use Nepal-relevant examples and can be delivered in Nepali or English.</p>
           </div>
-          <div style="background:linear-gradient(135deg,rgba(45,122,50,.07),rgba(45,122,50,.02));border:1px solid rgba(45,122,50,.18);border-radius:var(--radius);padding:28px">
-            <div style="font-family:var(--f-mono);font-size:.65rem;color:var(--green-l);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px">Programme Overview</div>
-            <div class="g2" style="gap:10px;margin-bottom:16px">
-              <div style="text-align:center;padding:14px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-s)"><div style="font-family:var(--f-disp);font-weight:800;font-size:1.4rem;color:var(--green-l)">6</div><div style="font-family:var(--f-mono);font-size:.6rem;color:var(--muted);text-transform:uppercase;margin-top:3px">Grade Levels</div></div>
-              <div style="text-align:center;padding:14px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-s)"><div style="font-family:var(--f-disp);font-weight:800;font-size:1.4rem;color:var(--green-l)">2</div><div style="font-family:var(--f-mono);font-size:.6rem;color:var(--muted);text-transform:uppercase;margin-top:3px">Tracks</div></div>
-            </div>
-            <div style="font-size:.82rem;color:var(--muted);line-height:1.65;padding:14px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-s)"><strong style="color:var(--text)">Who is this for?</strong><br>Secondary schools across Nepal — private, public, and community — looking to give students a foundational AI advantage. MounTech instructors visit your campus or deliver in a hybrid format.</div>
+          <div class="ed-principle">
+            <div class="ed-k">Central principle</div>
+            <div class="ed-quote">Learn with AI, not outsource learning to AI.</div>
+            <div class="ed-mix"><span style="width:20%">20% concepts</span><span style="width:60%">60% hands-on</span><span style="width:20%">20% reflect</span></div>
           </div>
+        </div>
+
+        <div class="ed-path">
+          <span>Discover AI</span><i>→</i><span>Understand AI</span><i>→</i><span>Talk to AI</span><i>→</i><span>Learn with AI</span><i>→</i><span>Challenge AI</span><i>→</i><span>Create with AI</span><i>→</i><span>Use AI responsibly</span><i>→</i><span>Solve real problems</span>
+        </div>
+
+        <!-- Grade bands -->
+        <div class="ed-sec">Three grade bands, one connected pathway</div>
+        <div class="g3" style="margin-bottom:34px">
+          <div class="ed-band"><div class="ed-band-top g"><div class="ed-k">Grades 7–8 · Explore</div><div class="ed-band-t">AI Explorer</div></div><p class="ed-q">“What is happening?”</p><p class="cs-p">Discovery, games, visual activities, everyday AI, basic prompting, safety and asking good questions.</p><div class="ed-award">“I can recognise, safely use and question AI.”</div></div>
+          <div class="ed-band"><div class="ed-band-top s"><div class="ed-k">Grades 9–10 · Investigate</div><div class="ed-band-t">AI Problem Solver</div></div><p class="ed-q">“Why is this happening, and can we trust it?”</p><p class="cs-p">Adds training data, bias, evidence, prompt iteration, hallucinations, source verification and ethical dilemmas.</p><div class="ed-award">“I can use, verify, critique and apply AI to learning and problems.”</div></div>
+          <div class="ed-band"><div class="ed-band-top p"><div class="ed-k">Grades 11–12 · Evaluate</div><div class="ed-band-t">Responsible AI Innovator</div></div><p class="ed-q">“Should we use AI here, and how would we design something better?”</p><p class="cs-p">Adds model limitations, reliability, intellectual property, social consequences, research methods and responsible innovation.</p><div class="ed-award">“I can decide when AI is appropriate, evaluate its limits and design responsible solutions.”</div></div>
+        </div>
+
+        <!-- Syllabus -->
+        <div class="ed-sec">36-hour syllabus <span>· open a module to see objectives and how each grade band is assessed</span></div>
+        <div class="syl" id="schoolSyllabus"></div>
+
+        <!-- Lesson rhythm + toolkit -->
+        <div class="g2 ed-two">
+          <div class="card">
+            <div class="ed-k">Every 3-hour module follows the same rhythm</div>
+            <div class="ed-rhythm">
+              <div><b>20–30 min</b><span>Concept &amp; demonstration</span></div>
+              <div><b>35–45 min</b><span>Guided activity</span></div>
+              <div><b>10 min</b><span>Break</span></div>
+              <div><b>45–60 min</b><span>Team challenge / practical application</span></div>
+              <div><b>20–30 min</b><span>Discussion</span></div>
+              <div><b>20–30 min</b><span>Assessment &amp; reflection (exit ticket)</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="ed-k">Student AI toolkit · kept after the course</div>
+            <div class="ed-tool m"><b>Prompt</b><span>ROLE → TASK → CONTEXT → CONSTRAINTS → OUTPUT</span></div>
+            <div class="ed-tool m"><b>Verify</b><span>STOP → CHECK → COMPARE → VERIFY → CITE</span></div>
+            <div class="ed-tool"><b>Learn, don’t outsource</b><span>Attempt first · ask for a hint · question the response · check facts · explain it in your own words · disclose AI help</span></div>
+            <div class="ed-tool"><b>Safe &amp; responsible</b><span>Am I allowed? · Am I sharing private information? · Am I still doing the thinking? · Can I verify it? · Should I disclose it? · Could it harm or mislead someone?</span></div>
+          </div>
+        </div>
+
+        <!-- Sample programmes -->
+        <div class="ed-sec">Sample programmes for schools</div>
+        <div class="g4 ed-progs" style="margin-bottom:18px">
+          <div class="ed-prog"><div class="ed-prog-h">36 h · one term</div><div class="ed-prog-t">Full programme</div><p>All 12 modules as weekly 3-hour sessions, ending with an AI Innovation Day for parents and the community.</p></div>
+          <div class="ed-prog"><div class="ed-prog-h">6 days · 6 h/day</div><div class="ed-prog-t">Holiday bootcamp</div><p>Two modules a day during winter or summer break. Same 36 hours and assessment, delivered intensively.</p></div>
+          <div class="ed-prog"><div class="ed-prog-h">1 day · 6 h</div><div class="ed-prog-t">AI taster workshop</div><p>AI or Not AI?, Predict the Next Word and AI Detective, for a school deciding whether to adopt the full programme.</p></div>
+          <div class="ed-prog"><div class="ed-prog-h">6 h · before launch</div><div class="ed-prog-t">Teacher preparation</div><p>Six one-hour sessions that prepare teachers to run the programme and set classroom AI rules.</p></div>
+        </div>
+        <details class="ed-sample">
+          <summary><span>Sample session plan · Module 8 “Can You Trust AI?” · Grades 9–10 · 3 hours</span></summary>
+          <div class="ed-sample-b">
+            <table class="ed-t"><thead><tr><th>Time</th><th>Activity</th><th>What happens</th></tr></thead><tbody>
+              <tr><td class="n">0:00–0:25</td><td>Hook &amp; concept</td><td>Teacher shows two fluent AI answers, one with an invented statistic. Class votes on which to trust, then learns what hallucinations, fabricated citations and outdated information are.</td></tr>
+              <tr><td class="n">0:25–1:05</td><td>Hallucination Hunt</td><td>Groups mark claims in five prepared AI answers as 🟢 verified, 🟡 uncertain or 🔴 incorrect, using approved sources.</td></tr>
+              <tr><td class="n">1:05–1:15</td><td>Break</td><td>—</td></tr>
+              <tr><td class="n">1:15–2:10</td><td>Citation Detective</td><td>Teams check whether each cited source exists and whether it supports the claim, recording findings on the AI Fact-Checking Record.</td></tr>
+              <tr><td class="n">2:10–2:35</td><td>Fake or Real?</td><td>Discussion of manipulated and AI-generated images: what evidence would you need before sharing?</td></tr>
+              <tr><td class="n">2:35–3:00</td><td>Assessment</td><td>Each student verifies five claims and documents evidence; exit ticket: “One claim I would verify, and how.”</td></tr>
+            </tbody></table>
+            <p class="ar-note">Takeaway for students: fluent doesn’t mean factual; confident doesn’t mean correct. Uses fictional, non-sensitive examples only.</p>
+          </div>
+        </details>
+
+        <!-- Assessment + teachers -->
+        <div class="g2 ed-two">
+          <div class="card">
+            <div class="ed-k">Assessment · 100 points, no final exam</div>
+            <div class="scroll-x"><table class="ed-t"><thead><tr><th>Evidence</th><th>7–8</th><th>9–10</th><th>11–12</th></tr></thead><tbody>
+              <tr><td>Participation &amp; teamwork</td><td class="n">15</td><td class="n">10</td><td class="n">10</td></tr>
+              <tr><td>Practical activities</td><td class="n">20</td><td class="n">15</td><td class="n">10</td></tr>
+              <tr><td>Prompting</td><td class="n">10</td><td class="n">10</td><td class="n">10</td></tr>
+              <tr><td>Subject application</td><td class="n">10</td><td class="n">10</td><td class="n">10</td></tr>
+              <tr><td>Verification &amp; research</td><td class="n">10</td><td class="n">15</td><td class="n">20</td></tr>
+              <tr><td>Ethics &amp; responsible AI</td><td class="n">10</td><td class="n">15</td><td class="n">15</td></tr>
+              <tr><td>Reflection portfolio</td><td class="n">10</td><td class="n">10</td><td class="n">10</td></tr>
+              <tr><td>Innovation Challenge</td><td class="n">15</td><td class="n">15</td><td class="n">15</td></tr>
+            </tbody></table></div>
+            <p class="ar-note">Weight shifts from participation in Grades 7–8 toward verification and critical evaluation in Grades 11–12. Grades 11–12 teams must answer: “Why does this problem need AI at all?”</p>
+          </div>
+          <div class="card">
+            <div class="ed-k">Teacher preparation · 6 hours</div>
+            <ol class="ed-ol">
+              <li><b>Understanding AI</b> — AI, ML, generative AI and LLM fundamentals</li>
+              <li><b>Experiencing AI</b> — prompting and hands-on experimentation</li>
+              <li><b>Teaching with AI</b> — lesson planning, tutoring, subject integration</li>
+              <li><b>When AI goes wrong</b> — hallucinations, bias, misinformation, verification</li>
+              <li><b>Safety &amp; academic integrity</b> — privacy, safeguarding, copyright, acceptable use</li>
+              <li><b>Running the classroom</b> — activities, assessment, projects, AI classroom rules</li>
+            </ol>
+            <div class="ed-k" style="margin-top:16px">Classroom requirements</div>
+            <p class="cs-p">Teacher computer and projector, a school-approved AI tool, about one device per 2–4 students, printed activity cards, poster paper and markers. Machine-learning games, ethics court and prompt planning all work without devices.</p>
+          </div>
+        </div>
+
+        <div class="ed-cert">
+          <div><div class="ed-k">On completion</div><div class="ed-cert-t">Certificate in AI Literacy &amp; Responsible AI</div><p class="cs-p">Awarded at the student’s grade-band level. It recognises practical AI literacy, critical thinking and responsible use — not “AI expertise”.</p></div>
+          <ul class="ed-checks"><li>80%+ attendance</li><li>Core practical activities completed</li><li>Safe, responsible AI use demonstrated</li><li>Verification activities completed</li><li>Portfolio submitted &amp; Innovation Challenge completed</li><li>Minimum 60/100 overall</li></ul>
+        </div>
+        <div class="ed-foot">
+          <p class="cs-p"><b style="color:var(--text)">Printable classroom pack included:</b> grade-band rubrics, module exit tickets, prompt design sheet, AI fact-checking record, responsible-AI decision sheet, AI-use disclosure slip, innovation team canvas, teacher observation record and student quick-reference cards.</p>
+          <button class="btn btn-green" onclick="scrollContact()">Bring the programme to your school →</button>
         </div>
       </div>
 
       <!-- AI Training -->
       <div class="pillar-panel" id="pp-training">
-        <div class="pillar-grid">
+        <div class="ed-head">
           <div>
-            <span class="pill pill-sky" style="margin-bottom:16px;display:inline-flex">On-site & Online · Tailored</span>
-            <h3 class="h2" style="font-size:1.5rem;margin-bottom:14px">AI Training for Organisations</h3>
-            <p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin-bottom:20px">Bespoke AI upskilling programs designed around each organisation's expertise level, sector, and goals — from government ministries to international NGOs.</p>
-            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:22px">
-              <div style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--sky);border-radius:0 var(--radius-s) var(--radius-s) 0;padding:14px 16px"><div style="font-family:var(--f-disp);font-weight:700;font-size:.9rem;color:var(--text);margin-bottom:4px">🏢 Private Companies & Enterprises</div><div style="font-size:.8rem;color:var(--muted);line-height:1.55">AI literacy, data science upskilling, MLOps for engineering teams, AI strategy for executives.</div></div>
-              <div style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--green-l);border-radius:0 var(--radius-s) var(--radius-s) 0;padding:14px 16px"><div style="font-family:var(--f-disp);font-weight:700;font-size:.9rem;color:var(--text);margin-bottom:4px">🏛️ Government Offices & Ministries</div><div style="font-size:.8rem;color:var(--muted);line-height:1.55">AI-for-public-service training, Devanagari document AI, data-driven policy tools for civil servants.</div></div>
-              <div style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--purple);border-radius:0 var(--radius-s) var(--radius-s) 0;padding:14px 16px"><div style="font-family:var(--f-disp);font-weight:700;font-size:.9rem;color:var(--text);margin-bottom:4px">🌐 NGOs & International Institutions</div><div style="font-size:.8rem;color:var(--muted);line-height:1.55">AI for humanitarian data, disaster risk analytics, impact measurement, field data systems.</div></div>
-            </div>
-            <button class="btn btn-primary" onclick="scrollContact()">Request a Training Proposal →</button>
+            <span class="pill pill-sky" style="margin-bottom:14px;display:inline-flex">On-site · Hybrid · Online · Tailored to each organisation</span>
+            <h3 class="h2" style="font-size:1.6rem;margin-bottom:12px">AI Training for Organisations</h3>
+            <p class="ed-lead">Tiered AI and data-science capacity building for government bodies, enterprises, universities and NGOs. Every programme starts with a short organisational assessment, uses sanitised local datasets that mirror your real work, and ends with a prototype and a 90-day plan — so training turns into working improvements, not just certificates.</p>
           </div>
-          <div>
-            <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:24px">
-              <div style="font-family:var(--f-mono);font-size:.65rem;color:var(--sky);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px">How Training Works</div>
-              <div style="display:flex;flex-direction:column;gap:0">
-                <div style="display:flex;gap:14px;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--border)">
-                  <div style="width:28px;height:28px;border-radius:50%;background:rgba(42,168,216,.1);border:1px solid rgba(42,168,216,.2);display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.65rem;color:var(--sky);flex-shrink:0">01</div>
-                  <div><div style="font-weight:600;font-size:.85rem;color:var(--text);margin-bottom:3px">Needs Assessment</div><div style="font-size:.78rem;color:var(--muted)">We survey your team's skill level and define training goals.</div></div>
-                </div>
-                <div style="display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--border)">
-                  <div style="width:28px;height:28px;border-radius:50%;background:rgba(42,168,216,.1);border:1px solid rgba(42,168,216,.2);display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.65rem;color:var(--sky);flex-shrink:0">02</div>
-                  <div><div style="font-weight:600;font-size:.85rem;color:var(--text);margin-bottom:3px">Custom Curriculum Design</div><div style="font-size:.78rem;color:var(--muted)">A bespoke module plan matched to your sector and expertise level.</div></div>
-                </div>
-                <div style="display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--border)">
-                  <div style="width:28px;height:28px;border-radius:50%;background:rgba(42,168,216,.1);border:1px solid rgba(42,168,216,.2);display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.65rem;color:var(--sky);flex-shrink:0">03</div>
-                  <div><div style="font-weight:600;font-size:.85rem;color:var(--text);margin-bottom:3px">Delivery (On-site or Hybrid)</div><div style="font-size:.78rem;color:var(--muted)">Instructors come to your office or deliver via our online platform.</div></div>
-                </div>
-                <div style="display:flex;gap:14px;align-items:flex-start;padding-top:16px">
-                  <div style="width:28px;height:28px;border-radius:50%;background:rgba(42,168,216,.1);border:1px solid rgba(42,168,216,.2);display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.65rem;color:var(--sky);flex-shrink:0">04</div>
-                  <div><div style="font-weight:600;font-size:.85rem;color:var(--text);margin-bottom:3px">Certification & Report</div><div style="font-size:.78rem;color:var(--muted)">Internationally recognised certificates and a training completion report.</div></div>
-                </div>
-              </div>
+          <div class="ed-principle s">
+            <div class="ed-k">Why it matters</div>
+            <div class="ed-quote" style="font-size:1.05rem">Institutions that build in-house AI skills can run, secure and improve their own digital services — and rely less on foreign contractors.</div>
+          </div>
+        </div>
+
+        <!-- Tiers -->
+        <div class="ed-sec">Three training tiers · matched to role, not job title</div>
+        <div class="g3" style="margin-bottom:34px">
+          <div class="ed-tier">
+            <div class="ed-tier-n">Tier 1</div><div class="ed-tier-t">AI Foundations &amp; Public-Sector Literacy</div>
+            <div class="ed-who">Policymakers · department heads · administrative staff · <b>no coding</b></div>
+            <ul class="ar-ul"><li>Generative AI and everyday productivity tools</li><li>AI in administration: document summarisation, automated reporting</li><li>Data privacy, cybersecurity basics, spotting hallucinations</li><li>Policy implications and the ethics of algorithmic decisions</li></ul>
+          </div>
+          <div class="ed-tier">
+            <div class="ed-tier-n">Tier 2</div><div class="ed-tier-t">Applied Data Science &amp; Workflow Automation</div>
+            <div class="ed-who">IT officers · operations managers · data analysts</div>
+            <ul class="ar-ul"><li>Data analysis and dashboards for public policy (Python, pandas)</li><li>Automating workflows with custom GPTs and secure API integrations</li><li>Predictive models for resource allocation — health supplies, infrastructure</li><li>Clean data pipelines from legacy records</li></ul>
+          </div>
+          <div class="ed-tier">
+            <div class="ed-tier-n">Tier 3</div><div class="ed-tier-t">Enterprise AI, Agentic Systems &amp; DPI Integration</div>
+            <div class="ed-who">Systems architects · lead developers · national IT teams</div>
+            <ul class="ar-ul"><li>Event-driven multi-agent architectures for complex workflows</li><li>Safe integration with legacy systems: anti-corruption layers, human-in-the-loop fail-safes</li><li>Nepali-language NLP: text-to-speech, translation, spell-checking</li><li>Audit trails and explainability for high-stakes services such as digital identity</li></ul>
+          </div>
+        </div>
+
+        <!-- Educators -->
+        <div class="ed-sec">For universities, colleges and schools · Educator AI Certification</div>
+        <div class="ed-levels" style="margin-bottom:34px">
+          <div><b>Level 1</b><span>AI literacy for educators</span><em>Generative AI, prompting, capabilities and limits</em></div>
+          <div><b>Level 2</b><span>AI-enhanced teaching</span><em>Lesson planning, content and personalised learning design</em></div>
+          <div><b>Level 3</b><span>AI-enabled research</span><em>Literature analysis, research design, data analysis, academic writing</em></div>
+          <div><b>Level 4</b><span>Assessment transformation</span><em>AI-resilient and authentic assessment, evaluating critical thinking</em></div>
+          <div><b>Level 5</b><span>AI leadership &amp; governance</span><em>Institutional strategy, policy, change management</em></div>
+        </div>
+
+        <!-- Sample programmes -->
+        <div class="ed-sec">Sample programmes <span>· each is adapted to the client after the needs assessment</span></div>
+        <div class="ed-samples">
+          <details class="ed-sample" open>
+            <summary><span><b>Telecommunications operator</b> · AI &amp; Autonomous Systems · 5 days / 40 hours · technical</span></summary>
+            <div class="ed-sample-b">
+              <p class="cs-p" style="margin-bottom:12px">For network engineers, IT officers, customer-service leads and management. Focus: predictive maintenance, network optimisation, churn reduction and automated customer support.</p>
+              <table class="ed-t"><thead><tr><th>Day</th><th>Module</th><th>Topics</th></tr></thead><tbody>
+                <tr><td class="n">1</td><td>AI Foundations &amp; Telecom Data Science</td><td>Data pipelines from call detail records, network logs and billing · predictive maintenance for towers and equipment · subscriber churn analytics</td></tr>
+                <tr><td class="n">2</td><td>Applied Generative AI &amp; Support Automation</td><td>Automated ticketing and incident reports · Nepali-language IVR and voice services · support chatbots · lab: an internal assistant that answers questions on packages and pricing rules</td></tr>
+                <tr><td class="n">3</td><td>Multi-Agent Architectures &amp; Network Automation</td><td>From prompted AI to autonomous agents · bandwidth allocation and traffic routing · event-driven orchestration with Redis Pub/Sub · anti-corruption layers for ERP and billing systems</td></tr>
+                <tr><td class="n">4</td><td>Cybersecurity, Risk &amp; Governance</td><td>Data poisoning and AI-assisted phishing · privacy, BYOD and MFA policy alignment · human-in-the-loop fail-safes · AI security audits</td></tr>
+                <tr><td class="n">5</td><td>Capstone &amp; Roadmap</td><td>Teams architect a solution (e.g. automated fault detection), test it in simulation, pitch to management and draft a 90-day deployment roadmap</td></tr>
+              </tbody></table>
             </div>
+          </details>
+          <details class="ed-sample">
+            <summary><span><b>Telecommunications operator</b> · AI for Everyone · 4 days · no-code / low-code</span></summary>
+            <div class="ed-sample-b">
+              <p class="cs-p" style="margin-bottom:12px"><b style="color:var(--text)">Running project — the “Smart Copilot”:</b> over four days each team builds an AI assistant that summarises documents, analyses customer data and sorts support tickets.</p>
+              <table class="ed-t"><thead><tr><th>Day</th><th>Focus</th><th>Practical work</th><th>Copilot step</th></tr></thead><tbody>
+                <tr><td class="n">1</td><td>AI essentials &amp; productivity</td><td>Summarise a 50-page regulator compliance PDF into five actions; draft vendor emails; minutes from a meeting recording</td><td>Set up a secure workspace and give the Copilot its role</td></tr>
+                <tr><td class="n">2</td><td>No-code data science</td><td>Ask questions of a 10,000-row mock recharge history; chart peak network usage in minutes</td><td>Flag simulated numbers at high risk of leaving</td></tr>
+                <tr><td class="n">3</td><td>Automating alerts &amp; support</td><td>Sort 50 messy complaints into billing, outage or SIM replacement; a simulated tower-down alert drafts a ticket and SMS to on-call engineers</td><td>Read, categorise and draft replies for a human to approve</td></tr>
+                <tr><td class="n">4</td><td>Privacy &amp; safe deployment</td><td>Build a scrubber that hides phone numbers, names and citizenship numbers before AI sees the data</td><td>Add the scrubber; teams demo their Copilots</td></tr>
+              </tbody></table>
+            </div>
+          </details>
+          <details class="ed-sample">
+            <summary><span><b>Government ministry</b> · AI Foundations for Public Administration · 2 days / 12 hours · Tier 1</span></summary>
+            <div class="ed-sample-b">
+              <table class="ed-t"><thead><tr><th>Session</th><th>Topic</th><th>Hands-on</th></tr></thead><tbody>
+                <tr><td class="n">Day 1 AM</td><td>What generative AI can and cannot do for government</td><td>Summarise a circular into actions; compare a vague and a structured prompt</td></tr>
+                <tr><td class="n">Day 1 PM</td><td>AI for everyday administration</td><td>Draft a letter, a meeting minute and a monthly report from sample notes — then fact-check them</td></tr>
+                <tr><td class="n">Day 2 AM</td><td>Data privacy, security and hallucinations</td><td>Spot invented facts in AI output; decide what citizen data must never be entered into public tools</td></tr>
+                <tr><td class="n">Day 2 PM</td><td>Responsible adoption</td><td>Draft a one-page AI acceptable-use note for the department and list three pilot use cases</td></tr>
+              </tbody></table>
+            </div>
+          </details>
+          <details class="ed-sample">
+            <summary><span><b>University faculty</b> · AI-Enhanced Teaching · 3 days / 18 hours · Educator Levels 1–2</span></summary>
+            <div class="ed-sample-b">
+              <table class="ed-t"><thead><tr><th>Day</th><th>Focus</th><th>Outcome</th></tr></thead><tbody>
+                <tr><td class="n">1</td><td>Generative AI, prompting, capabilities and limits</td><td>Each lecturer builds a prompt library for their own course</td></tr>
+                <tr><td class="n">2</td><td>Lesson planning, content creation and personalised learning</td><td>One redesigned lesson with AI-generated practice material, checked for accuracy</td></tr>
+                <tr><td class="n">3</td><td>Academic integrity and AI-resilient assessment</td><td>One assessment redesigned so students must show their own reasoning; a draft course AI policy</td></tr>
+              </tbody></table>
+            </div>
+          </details>
+          <details class="ed-sample">
+            <summary><span><b>Disaster-management agencies</b> · AI for Early Warning · 2 days · based on Project Shikhar</span></summary>
+            <div class="ed-sample-b">
+              <table class="ed-t"><thead><tr><th>Session</th><th>Topic</th><th>Hands-on</th></tr></thead><tbody>
+                <tr><td class="n">1</td><td>Cascading hazards in the Himalaya</td><td>Map how an earthquake → landslide dam → outburst flood chain unfolds in a sample valley</td></tr>
+                <tr><td class="n">2</td><td>AI risk mapping</td><td>Combine hazard, exposure and vulnerability layers; read Sentinel-1 radar change maps</td></tr>
+                <tr><td class="n">3</td><td>Edge sensors &amp; mesh networks</td><td>Set alert thresholds on a microcontroller simulation; why a &lt;1 KB “STATUS: CRITICAL” message beats raw data when networks fail</td></tr>
+                <tr><td class="n">4</td><td>Last mile &amp; community response</td><td>Design siren, SMS and voice alerts in Nepali; plan inclusive evacuation drills</td></tr>
+              </tbody></table>
+            </div>
+          </details>
+        </div>
+
+        <div class="g2 ed-two">
+          <div class="card">
+            <div class="ed-k">How delivery works</div>
+            <ol class="ed-ol">
+              <li><b>Needs assessment</b> — skills survey and a short review of your systems and goals</li>
+              <li><b>Custom curriculum</b> — modules chosen from the three tiers to fit your mandate</li>
+              <li><b>Delivery</b> — at your office, hybrid, or online for provincial and regional teams</li>
+              <li><b>Hands-on prototyping</b> — whiteboarding and labs on sanitised local datasets</li>
+              <li><b>Certificate &amp; report</b> — completion certificates and a training report for management</li>
+              <li><b>Follow-up</b> — templates, a resource library and technical consultation after training</li>
+            </ol>
+          </div>
+          <div class="card">
+            <div class="ed-k">Who we train</div>
+            <div class="ed-tool"><b>🏛️ Government offices &amp; ministries</b><span>AI literacy for officials, data skills for IT units, governance for digital public infrastructure</span></div>
+            <div class="ed-tool"><b>🏢 Companies &amp; state-owned enterprises</b><span>Telecom, banking, insurance, energy and retail teams — from productivity to agentic automation</span></div>
+            <div class="ed-tool"><b>🎓 Universities &amp; colleges</b><span>Educator certification levels 1–5, research enablement and institutional AI policy</span></div>
+            <div class="ed-tool"><b>🌐 NGOs &amp; development partners</b><span>Responsible AI for programme, monitoring and reporting teams</span></div>
+            <button class="btn btn-primary" style="margin-top:14px" onclick="scrollContact()">Request a training proposal →</button>
           </div>
         </div>
       </div>
@@ -1583,6 +1886,26 @@ Rechnungsbetrag:                                                     62,91 €</
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- NAETI -->
+      <div class="naeti reveal">
+        <div class="naeti-l">
+          <span class="eyebrow green">Proposed national programme</span>
+          <h3 class="h2" style="font-size:1.5rem;margin-bottom:10px">Nepal AI Education Transformation Initiative (NAETI)</h3>
+          <p class="cs-p" style="font-size:.92rem">MounTech’s proposal for responsible, inclusive AI adoption across Nepal’s schools, universities and education institutions — bringing together educators, researchers, government, industry and global technology partners. Guiding principle: AI should augment teachers, researchers and decision-makers, not replace them.</p>
+          <div class="naeti-tg">
+            <div><b>100+</b><span>schools supported</span></div><div><b>1,000+</b><span>faculty certified</span></div><div><b>10,000+</b><span>students trained</span></div><div><b>5+</b><span>AI innovation labs</span></div>
+          </div>
+          <p class="ar-note">Indicative five-year targets, subject to validation with stakeholders and implementation partners.</p>
+        </div>
+        <div class="naeti-p">
+          <div><b>1</b><span><strong>AI literacy for every student</strong> — prompting, verification, data literacy, digital ethics</span></div>
+          <div><b>2</b><span><strong>Faculty transformation</strong> — five-level educator AI certification</span></div>
+          <div><b>3</b><span><strong>AI-powered research</strong> — a national network of universities and research centres</span></div>
+          <div><b>4</b><span><strong>Institutional enablement</strong> — readiness assessments, strategy, campus AI assistants</span></div>
+          <div><b>5</b><span><strong>Responsible governance</strong> — acceptable-use, integrity, privacy and safeguarding policies</span></div>
         </div>
       </div>
     </div>
@@ -1714,9 +2037,9 @@ Rechnungsbetrag:                                                     62,91 €</
         <div>
           <div class="info-card"><div class="info-icon">📧</div><div><div class="info-label">Primary</div><div class="info-val">info@mountech.com.np</div></div></div>
           <div class="info-card"><div class="info-icon">🎓</div><div><div class="info-label">Academy & Community</div><div class="info-val">aimldsn@gmail.com</div></div></div>
-          <div class="info-card"><div class="info-icon">📍</div><div><div class="info-label">Address</div><div class="info-val">Sanepa Heights, Lalitpur · Kathmandu Valley, Nepal</div></div></div>
+          <div class="info-card"><div class="info-icon">📍</div><div><div class="info-label">Address</div><div class="info-val">Kathmandu, Nepal</div></div></div>
           <div class="info-card"><div class="info-icon">⏰</div><div><div class="info-label">Working Hours</div><div class="info-val">Sunday – Friday · 9:00 AM – 6:00 PM NPT</div></div></div>
-          <div class="map-ph"><div style="font-size:1.5rem">📍</div><p>Sanepa Heights, Lalitpur<br>Kathmandu Valley, Nepal</p><a href="https://maps.google.com/?q=Sanepa+Heights+Lalitpur+Nepal" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a></div>
+          <div class="map-ph"><div style="font-size:1.5rem">📍</div><p>Kathmandu, Nepal</p><a href="https://maps.google.com/?q=Kathmandu+Nepal" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a></div>
         </div>
         <div>
           <div style="font-family:var(--f-mono);font-size:.65rem;color:var(--sky);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px">Select a Topic</div>
@@ -1794,7 +2117,7 @@ Rechnungsbetrag:                                                     62,91 €</
         <div style="display:flex;flex-direction:column;gap:9px">
           <div style="font-size:.82rem;color:#64748B">📧 info@mountech.com.np</div>
           <div style="font-size:.82rem;color:#64748B">📧 aimldsn@gmail.com</div>
-          <div style="font-size:.82rem;color:#64748B">📍 Sanepa Heights, Lalitpur</div>
+          <div style="font-size:.82rem;color:#64748B">📍 Kathmandu, Nepal</div>
           <div style="font-size:.82rem;color:#64748B">⏰ Sun–Fri · 9AM–6PM NPT</div>
         </div>
       </div>
@@ -2252,6 +2575,31 @@ function runHS(){
     `<div class="ar-checks"><div class="ar-ok">✓ Suggested: ${sc[0].c} — confirm national tariff line in ASYCUDA</div></div>`;
   o.hidden=false;
 }
+
+/* ── AI in School syllabus ── */
+const SCHOOL_MODS=[
+ ['Discover','AI Around Us','What AI is and isn’t','AI or Not AI?',['Explain AI in your own words','Tell AI apart from automation and ordinary software','Find five real-life uses of AI'],['Classify 10 examples and explain 3 choices','Create an “AI in my life” map showing the data behind each use','Analyse 3 systems: input → task → output → benefit → risk → accountability']],
+ ['Understand','How Machines Learn','Data, patterns, training, prediction','Be the Algorithm · Train the Human AI',['Understand training data, features and patterns','Explain classification and prediction','See how poor or missing data causes errors'],['Sort new examples and explain the rule used','Explain errors caused by incomplete training data','Audit an unbalanced dataset and propose fixes']],
+ ['Understand','Inside Generative AI','LLMs, tokens, context, generation','Predict the Next Word · Context Changes Everything',['Understand generative AI and tokens at an introductory level','See how context changes prediction','Explain why a fluent answer can still be false'],['Explain generative AI with an analogy','Explain training → context → prediction → output','Explain fluent unreliability and design verification steps']],
+ ['Talk','Talking to AI','Prompting and communication','Prompt Makeover · Prompt Battle',['Build prompts with Role → Task → Context → Constraints → Output','Improve prompts through iteration','Judge outputs, not just write instructions'],['Improve 3 weak prompts','Build and explain a complete 5-part prompt','Compare prompting strategies for accuracy and assumptions']],
+ ['Learn','AI as Your Learning Partner','Tutoring, revision, questioning','Teach Me, Don’t Tell Me · Build Your AI Tutor',['Use AI as tutor, quiz-maker, study planner and Socratic partner','Follow Ask → Attempt → Feedback → Improve → Explain → Verify','Avoid Ask → Copy → Submit'],['Learn one concept with AI, then explain it without AI','Document an AI-assisted revision session','Design and evaluate an AI-supported learning strategy']],
+ ['Apply','AI Across School Subjects','Maths, science, languages, humanities','Subject Challenge Lab (station rotation)',['Maths: check three solution methods','Physics: explain gravity for three ages · Biology: build a photosynthesis tutor','English, history, languages, geography: improve, compare, converse, investigate'],['Complete 2 stations and state one new thing learned','Complete 3 stations and identify an AI error','Design a subject workflow showing where AI should and shouldn’t be used']],
+ ['Research','Research & Critical Thinking','Claims, evidence, sources','AI Research Challenge',['Separate claims from evidence','Judge source credibility: who, what evidence, when, confirmed?','Treat AI output as a research lead, not a source'],['Verify 3 AI facts with approved sources','Check a claim with 2 independent sources','Write an evidence brief covering conflicting information']],
+ ['Challenge','Can You Trust AI?','Hallucinations, bias, misinformation','AI Detective · Citation Detective · Fake or Real?',['Recognise hallucinations, fake citations and outdated information','Spot bias, overconfidence and manipulated media','Use STOP → CHECK → COMPARE → VERIFY → CITE'],['Flag suspicious content in 5 short AI answers','Verify 5 claims and document evidence','Run an AI reliability audit including bias and source integrity']],
+ ['Create','Create with AI','Creativity, images, storytelling, design','AI Creativity Studio · contribution audit',['Use AI to brainstorm, then refine rather than accept','Keep human creative control','Understand authorship and attribution'],['Make an AI-assisted story or poster and name your contribution','Show 3 deliberate improvements over AI suggestions','Write an authorship and AI-use statement']],
+ ['Act responsibly','Responsible & Ethical AI','Privacy, safety, copyright, deepfakes','AI Ethics Court',['Protect personal data and passwords','Understand academic integrity, copyright and fairness','Recognise deepfakes, cyberbullying and AI scams'],['Sort 10 situations: Safe / Think First / Don’t Do It','Analyse a dilemma: action → people affected → benefits → risks → alternative','Complete an ethical impact assessment with safeguards']],
+ ['Evaluate','AI, Careers & Our Future','Society, careers, human + AI','Future of a Profession',['See AI changing tasks, not just whole jobs','Explore human–AI collaboration','Identify future skills: judgement, verification, creativity'],['Create a “My Future Job + AI” poster','Analyse 5 changing tasks in one profession','Defend a 2035 career scenario, acknowledging uncertainty']],
+ ['Innovate','AI Innovation Challenge','Real-world problem solving','Team prototype + pitch at AI Innovation Day',['Define a real school or community problem','Design an AI-assisted solution with safeguards','Prototype without coding and pitch it'],['Poster or storyboard of a safe AI concept','Mock-up + evidence + presentation','Evidence-based prototype + risk controls + defence of “why AI?”']]
+];
+(function renderSchoolSyl(){
+  const el=document.getElementById('schoolSyllabus'); if(!el)return;
+  const bands=['Grades 7–8','Grades 9–10','Grades 11–12'];
+  el.innerHTML='<div class="syl-hd"><span>#</span><span>Module</span><span>Hours</span><span>Core focus</span><span>Main hands-on</span><span></span></div>'+
+   SCHOOL_MODS.map((m,i)=>`<details><summary><span class="sn">${String(i+1).padStart(2,'0')}</span><span class="st">${m[1]}<em>${m[0]}</em></span><span class="sh">3 h</span><span class="sf">${m[2]}</span><span class="sa">${m[3]}</span><span class="sc">▾</span></summary>
+   <div class="syl-b"><div><div class="ed-k">Students will</div><ul>${m[4].map(x=>`<li>${x}</li>`).join('')}</ul><div class="ed-k" style="margin-top:12px">Hands-on</div><p class="cs-p">${m[3]}</p></div>
+   <div><div class="ed-k">Assessment by grade band</div><div class="syl-as">${m[5].map((a,j)=>`<div><b>${bands[j]}</b>${a}</div>`).join('')}</div></div></div></details>`).join('')+
+   '<div class="syl-hd" style="border-top:1px solid var(--border);border-bottom:0"><span></span><span>Total</span><span>36 h</span><span>+ 6 h teacher preparation</span><span></span><span></span></div>';
+})();
 function subscribeNL(e){
   e.preventDefault();
   document.getElementById('nl-success').style.display='block';
