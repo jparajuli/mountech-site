@@ -1,20 +1,16 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# MounTech Solution website
 
-# Run and deploy your AI Studio app
+The website of MounTech Solution — Tech Consulting, Applied AI & Research, MounTech Academy and the MLDSN Nepal community.
 
-This contains everything you need to run your app locally.
+The whole site is a single self-contained file, `index.html` (HTML, CSS and vanilla JavaScript, no build step). Open it in a browser to view it locally, or serve the repository root with any static host (GitHub Pages, Netlify, Cloudflare Pages).
 
-View your app in AI Studio: https://ai.studio/apps/dfd7828f-a60d-45da-aaed-1c2b892fb289
+## Pages
 
-## Run Locally
+- **Home**
+- **Tech Consulting** — eight consulting engagements, how an engagement runs, engagement models, sectors
+- **Applied AI & Research** — demos for Nepali citizenship certificate extraction, German medical bill extraction and HS code classification; research on disaster management, Nepali speech-to-text, data centres and sovereign AI
+- **Academy** — courses with 40-hour syllabi
+- **Community** — MLDSN Nepal and the National Workshop on Machine Learning & Data Science
+- **About** — vision, mission and executive team
 
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+The sample certificate, medical bill and shipment used in the demos are synthetic.
