@@ -3086,6 +3086,8 @@ window.addEventListener('hashchange',dmRoute);
 const MAIL_MAIN='mountechsolutions@gmail.com';
 const MAIL_ACADEMY='aimldsn@gmail.com';
 const W3F_KEYS={'mountechsolutions@gmail.com':'','aimldsn@gmail.com':''};
+// Set to true once aimldsn@gmail.com has confirmed FormSubmit's activation email; Academy mail then goes there directly.
+const FS_ACTIVE={'aimldsn@gmail.com':false};
 function mailFor(topic){return /academy|community|mldsn/i.test(topic||'')?MAIL_ACADEMY:MAIL_MAIN;}
 async function sendMail(to,data){
   let r,j={};
@@ -3096,7 +3098,11 @@ async function sendMail(to,data){
       for(const k in data){if(k[0]!=='_')body[k]=data[k];}
       r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
     }else{
-      r=await fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+      // FormSubmit: only mountechsolutions@gmail.com is activated, so Academy mail is delivered
+      // there with a copy (CC) to aimldsn@gmail.com and an [Academy] subject tag.
+      let dest=to, payload=Object.assign({},data);
+      if(to===MAIL_ACADEMY&&!FS_ACTIVE[MAIL_ACADEMY]){dest=MAIL_MAIN;payload._cc=MAIL_ACADEMY;payload._subject='[Academy] '+(payload._subject||'Website message');}
+      r=await fetch('https://formsubmit.co/ajax/'+dest,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
     }
   }catch(x){throw new Error('Could not reach the email service ('+(x.message||'network error')+').');}
   try{j=await r.json();}catch(_){}
