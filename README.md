@@ -14,3 +14,7 @@ The whole site is a single self-contained file, `index.html` (HTML, CSS and vani
 - **About** — vision, mission and executive team
 
 The sample certificate, medical bill and shipment used in the demos are synthetic.
+
+## Courses and enrolment
+
+Course information is kept in MounTech Academy (https://academy.mountech.com.np). The page reads it from `/api/public/courses`, and shows the lists written in `index.html` (`COURSES` and `DOMAIN`) if the academy cannot be reached. "Enrol" opens the course in the academy.
