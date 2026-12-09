@@ -1850,7 +1850,6 @@ Rechnungsbetrag:                                                     62,91 €</
            <div style="display:flex;gap:10px;flex-wrap:wrap">
              <div style="text-align:center;padding:12px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-s)"><div style="font-family:var(--f-disp);font-weight:800;font-size:1.3rem;color:var(--sky)" id="courseCount">12</div><div style="font-family:var(--f-mono);font-size:.62rem;color:var(--muted);">Courses</div></div>
              <div style="text-align:center;padding:12px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-s)"><div style="font-family:var(--f-disp);font-weight:800;font-size:1.3rem;color:var(--sky)">40h</div><div style="font-family:var(--f-mono);font-size:.62rem;color:var(--muted);">Per Course</div></div>
-             <div style="text-align:center;padding:12px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-s)"><div style="font-family:var(--f-disp);font-weight:800;font-size:1.1rem;color:var(--sky)">NPR 10K</div><div style="font-family:var(--f-mono);font-size:.62rem;color:var(--muted);">/ USD 100</div></div>
            </div>
          </div>
          <div>
@@ -2223,7 +2222,7 @@ Rechnungsbetrag:                                                     62,91 €</
        <div class="mod-section"><div class="mod-label" id="modal-curriculum">Curriculum, 40 hours</div><div id="modal-modules"></div></div>
        <div class="achieve-box"><div style="font-family:var(--f-mono);font-size:.62rem;color:var(--green-l);margin-bottom:6px">By the end you will be able to</div><p id="modal-achieve"></p></div>
        <a class="btn btn-primary enr-go" id="enr-link" href="https://academy.mountech.com.np/courses" target="_blank" rel="noopener">Open this course in the Academy</a>
-       <p class="enr-alt">You create an account in MounTech Academy and register there. Registration stays pending until staff approve it. Do not send money until we contact you.<br>Questions? <a href="mailto:aimldsn@gmail.com">aimldsn@gmail.com</a></p>
+       <p class="enr-alt">Fees, dates and registration are on the course page in MounTech Academy. Registration stays pending until staff approve it. Do not send money until we contact you.<br>Questions? <a href="mailto:aimldsn@gmail.com">aimldsn@gmail.com</a></p>
      </div>
    </div>
  </div>
@@ -2718,7 +2717,6 @@ function renderCourses(){
       <div class="cc-num">${c.id?c.id+' · ':''}${c.hours}h</div>
       <div class="cc-title">${esc(c.title)}</div>
       <div class="cc-cat">${esc(c.cat)}</div>
-      <div class="cc-hours">${esc(c.price)}</div>
       <a class="cc-link" href="${c.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">View on the Academy</a>
     </div>`).join('');
 }
@@ -2732,7 +2730,7 @@ function openModal(i){
   const c=COURSES[i];
   document.getElementById('modal-cat').textContent=c.cat;
   document.getElementById('modal-title').textContent=c.title;
-  document.getElementById('modal-meta').textContent=`${c.hours} Hours · ${c.price}`;
+  document.getElementById('modal-meta').textContent=`${c.hours} hours`;
   document.getElementById('modal-instructor').textContent=c.instructor;
   document.getElementById('modal-methodology').textContent=c.method;
   document.getElementById('modal-curriculum').textContent=`Curriculum, ${c.hours} hours`;
@@ -3177,7 +3175,7 @@ function renderDomain(){
   el.innerHTML=`<div class="dm-d" id="dm-syllabus">
    <div class="dm-bar"><button class="dm-back" onclick="document.getElementById('dmGrid').scrollIntoView({behavior:'smooth',block:'start'})">↑ All professions</button>
     <div class="dm-link"><span>Link to this syllabus</span><input readonly value="${url}" onclick="this.select()" aria-label="Link to this syllabus"><button onclick="dmCopy(this)">Copy link</button></div></div>
-   <div class="dm-d-h"><span class="dm-ic big">${d.ic}</span><div><div class="ar-title" style="font-size:1.35rem">${d.t}</div><div class="dm-who">${d.who}</div></div><div class="dm-tags"><span>${d.hours}</span><span>${d.mods.length} modules</span><span>${d.level}</span><span>${d.fee}</span></div></div>
+   <div class="dm-d-h"><span class="dm-ic big">${d.ic}</span><div><div class="ar-title" style="font-size:1.35rem">${d.t}</div><div class="dm-who">${d.who}</div></div><div class="dm-tags"><span>${d.hours}</span><span>${d.mods.length} modules</span><span>${d.level}</span></div></div>
    <div class="dm-cols">
     <div><div class="ed-k">By the end, participants can</div><ul class="ed-checks one">${d.out.map(x=>`<li>${x}</li>`).join('')}</ul>
       ${d.guard.length?`<div class="dm-guard"><div class="ed-k" style="color:#D97706">Professional guardrails taught throughout</div><ul class="ar-ul">${d.guard.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
