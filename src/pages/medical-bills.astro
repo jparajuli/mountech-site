@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+const SAMPLE = `Praxis Dr. med. Anna Beispiel · Allgemeinmedizin · 80331 München
+Rechnung Nr. 2026-1187        Rechnungsdatum: 14.10.2026
+Patient: Max Mustermann, geb. 03.05.1979
+Diagnose: I10.90 Essentielle Hypertonie
+Datum       GOÄ   Leistung                                  Faktor   Betrag
+02.10.2026  1     Beratung                                  2,3      10,72 €
+02.10.2026  7     Untersuchung Organsystem                  2,3      21,45 €
+02.10.2026  250   Blutentnahme                              1,8       4,20 €
+02.10.2026  651   EKG in Ruhe                               1,8      26,54 €
+Rechnungsbetrag:                                                     62,91 €`;
+---
+<Base title="German medical bills" nav="/applied-ai" topic="Applied AI" contactTitle="Tell us about your claims work"
+  description="Reads German doctors’ bills (Arztrechnungen), extracts every GOÄ line and ICD-10 diagnosis, and checks the arithmetic against the fee schedule. Try it on a sample bill.">
+  <section class="open"><div class="wrap">
+    <span class="status">Demo</span>
+    <h1 style="margin-top:12px">Reading and checking German medical bills</h1>
+    <p class="lead">Private patients and civil servants in Germany pay doctors’ bills first, then claim them back from private health insurance or Beihilfe. Every bill follows the GOÄ fee schedule, but no two practices lay it out the same way, so claims handlers retype it line by line.</p>
+  </div></section>
+  <section class="section tint"><div class="wrap">
+    <h2>Try it</h2>
+    <p class="lead">This is the text of an invented bill. Change an amount or a factor, then check it again. Nothing leaves your browser.</p>
+    <div class="panel" style="margin-top:28px">
+      <label for="bill"><b>Bill text</b></label>
+      <textarea class="mono-in" id="bill" rows="11" wrap="off" spellcheck="false" set:text={SAMPLE}></textarea>
+      <button class="btn" id="bill-run">Read and check the bill</button>
+      <div id="bill-out" aria-live="polite" hidden></div>
+    </div>
+  </div></section>
+  <section class="section"><div class="wrap split">
+    <div><h2>What it reads and checks</h2><p class="lead">For reimbursement claims, expense audits and patients keeping track of their own bills.</p></div>
+    <ul class="ul">
+      <li><b>The details:</b> provider, patient, invoice number, dates, ICD-10 diagnoses, and for each line the GOÄ number, description, multiplier (Steigerungsfaktor) and amount.</li>
+      <li><b>The maths:</b> lines must add up to the invoice total. Multipliers above the standard 2.3 are flagged, because they need a written reason.</li>
+      <li><b>German habits:</b> decimal commas, dates such as 14.10.2026, umlauts, and long bills with carried-over subtotals.</li>
+      <li><b>The result:</b> structured data for a claims system, with each value linked to its place on the page.</li>
+    </ul>
+  </div></section>
+  <script>import '../scripts/bill.js';</script>
+</Base>

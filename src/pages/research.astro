@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Karnali from '../components/Karnali.astro';
+---
+<Base title="Research" nav="/research" topic="Research partnership" contactTitle="Work on this with us"
+  description="MounTech’s research in Nepal: early warning for floods and landslides, speech recognition for Nepali, data centres on hydropower, and language models that run inside the country.">
+  <section class="open"><div class="wrap">
+    <h1>Research on problems Nepal has to solve at home</h1>
+    <p class="lead">Four topics: <a href="#floods">floods and landslides</a>, <a href="#speech">Nepali speech</a>, <a href="#data-centres">data centres</a> and <a href="#sovereign-ai">sovereign AI</a>. We work on them with the MLDSN Nepal community and are looking for research partners and funders. If you want a demo to try, see <a href="/applied-ai">applied AI</a>.</p>
+  </div></section>
+  <figure class="band"><Pic name="imja-wide" sizes="100vw" alt="Satellite view of Imja glacial lake, a long turquoise lake between grey glaciers and snow peaks" /><figcaption class="wrap">Imja glacial lake, below Island Peak. Lakes like this one can burst through the loose rock that holds them. Sentinel-2, 17 December 2024.</figcaption></figure>
+
+  <section class="section" id="floods"><div class="wrap">
+    <span class="status">Research and design</span>
+    <h2 style="margin-top:8px">Early warning for floods and landslides</h2>
+    <div class="split" style="margin-top:24px">
+      <div class="text">
+        <p>Floods, landslides and glacial lake outbursts kill people in Nepal every monsoon, often in places where warnings arrive too late or in a language people don’t read.</p>
+        <p>We are designing one chain with three parts:</p>
+        <ol class="ol">
+          <li><b>Measure.</b> River levels from the Department of Hydrology and Meteorology (DHM), rain gauges, and Sentinel-1 radar, which sees through monsoon cloud.</li>
+          <li><b>Forecast.</b> Models that follow the physics of a river, compared with standard hydraulic simulation, and that say how sure they are.</li>
+          <li><b>Warn.</b> Alerts in the international CAP format, spoken in Nepali and sent by text message and radio.</li>
+        </ol>
+        <p><b>This is not a warning service.</b> For real flood warnings, follow DHM.</p>
+      </div>
+      <div>
+        <Karnali />
+        <dl class="record flat" style="margin-top:16px">
+          <div><dt>River level</dt><dd>10.9 m, rising</dd></div>
+          <div><dt>Status</dt><dd>Danger<span>The danger mark in this example is 10.8 m.</span></dd></div>
+          <div><dt>Alert</dt><dd>A spoken warning in Nepali, by text message, siren and radio</dd></div>
+        </dl>
+        <p class="small" style="margin-top:8px">An invented reading, to show what an alert would contain.</p>
+      </div>
+    </div>
+    <h3 class="sub">Project Shikhar: when one disaster sets off the next</h3>
+    <div class="text"><p>An earthquake can drop a landslide across a river. The dam it makes can burst days later and flood villages downstream. Warnings built for a single hazard miss this, and systems that need the internet fail when power and networks go down. Project Shikhar is our concept for one that keeps working:</p></div>
+    <dl class="pairs wide">
+      <div><dt>A risk map that stays current</dt><dd>Radar tracks ground movement and swelling glacial lakes, so the map doesn’t go stale each monsoon.</dd></div>
+      <div><dt>Sensors that decide on the spot</dt><dd>Soil-moisture probes and ground-movement gauges send a short alarm of under 1 KB instead of a stream of data.</dd></div>
+      <div><dt>Radio that skips failed towers</dt><dd>Low-power radio is meant to set off sirens up to 15 km downstream without a mobile network.</dd></div>
+      <div><dt>Villages that have practised</dt><dd>Hard-wired sirens and evacuation plans that work for everyone, made with the community and with equipment it can repair.</dd></div>
+    </dl>
+    <p class="text" style="margin-top:20px"><b>Open questions:</b> forecasting where there are few gauges, landslide risk from rainfall and terrain, mapping floods under cloud, and wording that people trust and act on.</p>
+  </div></section>
+
+  <section class="section tint" id="speech"><div class="wrap">
+    <span class="status">Research</span>
+    <h2 style="margin-top:8px">Speech recognition for Nepali</h2>
+    <div class="split" style="margin-top:24px">
+      <div class="text">
+        <p>Much of Nepal’s information is spoken: hotline calls, ward meetings, radio and interviews. Off-the-shelf tools struggle with Nepali, and fail on the everyday mix of Nepali and English.</p>
+        <ul class="ul">
+          <li>We fine-tune open multilingual speech models on curated Nepali audio, with output in correct Devanagari.</li>
+          <li>We test mixed speech, such as “meeting ma decision bhayo”, and noisy sound from phone lines and field recordings.</li>
+          <li>We are laying groundwork for Maithili, Bhojpuri, Tharu, Tamang and Newar, starting with recordings people have agreed to share.</li>
+        </ul>
+        <p>It could transcribe emergency calls, draft minutes of ward meetings and caption Nepali video. We also want open test sets, so anyone can measure how well a system handles Nepali.</p>
+      </div>
+      <figure class="fig"><Pic name="speech" alt="Spectrogram of the words meeting ma decision bhayo, with each word marked underneath in Devanagari" /><figcaption>“Meeting ma decision bhayo” as a speech model sees it: two English words inside a Nepali sentence. Spoken by a synthetic voice.</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section class="section" id="data-centres"><div class="wrap">
+    <span class="status">Research</span>
+    <h2 style="margin-top:8px">Data centres on Nepal’s hydropower</h2>
+    <div class="split" style="margin-top:24px">
+      <figure class="fig"><Pic name="kulekhani" alt="Satellite view of the dark, winding Kulekhani reservoir among green hills" /><figcaption>Kulekhani reservoir, which stores water for hydropower south-west of Kathmandu. Sentinel-2, 25 November 2025.</figcaption></figure>
+      <div class="text">
+        <p>Nepal has hydropower, a cool hill climate and good reasons to keep data at home. It also has dry-season shortages, earthquakes and expensive international bandwidth. We study what it takes to run AI computers here.</p>
+        <ul class="ul">
+          <li><b>Power:</b> matching the load to the wet-season surplus, with backup for the dry season.</li>
+          <li><b>Cooling:</b> outside air or liquid, so little extra power goes on cooling.</li>
+          <li><b>Safety:</b> sites, earthquake design, separate fibre routes and a second region.</li>
+          <li><b>Cost:</b> shared national machines or rented cloud, compared for each kind of work over five years.</li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="section tint" id="sovereign-ai"><div class="wrap">
+    <span class="status">Research</span>
+    <h2 style="margin-top:8px">Sovereign AI</h2>
+    <p class="lead">Sovereign AI means Nepal can run, adapt and inspect the models it depends on, with sensitive data staying inside the country. This is a research project, not a product. The questions we are working on:</p>
+    <dl class="pairs wide">
+      <div><dt>Can it run on local hardware?</dt><dd>How far open models can be shrunk (4-bit GPTQ, QLoRA) and still answer at a usable speed on one consumer graphics card, with no internet connection.</dd></div>
+      <div><dt>Can it learn Nepali well?</dt><dd>We fine-tune Llama and Mistral models on public Nepali text, such as government publications and academic writing, and measure what improves.</dd></div>
+      <div><dt>How would we know?</dt><dd>We are building tests for reading, summarising, and legal and administrative Nepali, so models are judged on our language and not only on English.</dd></div>
+      <div><dt>What would a ministry or bank need?</dt><dd>We are drafting a checklist of access control, audit logs and documentation.</dd></div>
+    </dl>
+  </div></section>
+</Base>

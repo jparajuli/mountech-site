@@ -1,0 +1,6 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../pictures/logo.png';
+const { alt = 'MounTech Solution' } = Astro.props;
+---
+<span class="logo"><Image src={logo} alt={alt} width={150} densities={[1, 2]} format="webp" quality={90} loading="eager" /></span>

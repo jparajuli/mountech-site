@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+// [name, scope, what the client receives, usual length]
+const MAIN = [
+  ['IT strategy and roadmap', 'Interviews across departments, an inventory of your systems and data flows, the gaps against your mandate, and a prioritised list of projects with costs, dependencies and quick wins.', ['Current-state report', 'Target architecture', 'Phased 3-year roadmap with budget ranges', 'Business cases for the top projects'], '6 to 10 weeks'],
+  ['AI readiness and adoption', 'Workshops to find candidate uses, scored on value, feasibility and risk. A review of whether your data is ready, including quality, labelling, Devanagari and consent. A decision on hosted services or models on your own computers.', ['Ranked list of uses', 'Data readiness scorecard', 'Draft policy on AI use and risk', 'Pilot design, with a way to measure success'], '4 to 6 weeks'],
+  ['Architecture and code review', 'An independent look at a system before you scale it, buy it or hand it over: architecture walkthroughs, code sampling, load and database profiling, dependency and licence checks, and a frank view of technical debt.', ['Architecture assessment', 'Findings in order of priority, with fixes', 'Performance test results', 'Refactoring plan'], '2 to 4 weeks'],
+];
+const MORE = [
+  ['Cloud, hosting and infrastructure', 'Where each workload should run, weighing data residency, response time, bandwidth cost and power cuts; a five-year cost model; and a migration sequence with a way back at each step.', ['Placement for each workload', '5-year cost model (spreadsheet)', 'Migration plan and runbooks', 'Backup and disaster-recovery design'], '4 to 8 weeks'],
+  ['Cybersecurity and compliance', 'Access control, network segmentation, patching, logging and incident response; how security fits into your software releases; and gaps against ISO/IEC 27001 and, for banks and financial institutions, Nepal Rastra Bank’s IT and cyber-resilience guidelines.', ['Risk register ranked by severity', 'Control gap analysis', '90-day fix plan', 'Summary for the board'], '3 to 6 weeks'],
+  ['Data strategy and governance', 'What data you hold and where, who owns it, how good it is and how personal data is handled under the Individual Privacy Act, 2075; then the warehouse, reporting and analytics you actually need.', ['Data catalogue and ownership map', 'Data quality baseline', 'Governance and retention policy', 'Reporting and analytics roadmap'], '5 to 8 weeks'],
+  ['IT procurement and vendor evaluation', 'Turning a need into clear specifications, drafting the technical sections of bid documents in line with public procurement rules, scoring proposals, running vendor demos and checking references.', ['Requirements specification', 'Technical bid sections and scoring sheet', 'Evaluation report with a recommendation', 'Notes on the contract and service levels'], '3 to 8 weeks'],
+  ['Project assurance', 'Your technical eyes on a project someone else delivers: milestone and test-plan reviews, witnessing acceptance tests, tracking defects and risks, and advice on sign-off and payment.', ['Monthly assurance reports', 'Go or no-go advice at each milestone', 'Acceptance test records', 'Handover and operations checklist'], 'as long as the project runs'],
+];
+---
+<Base title="Technology consulting" nav="/consulting" topic="Tech consulting" contactTitle="Book a scoping call"
+  description="Independent advice on IT strategy, AI adoption, architecture, cloud, security, data and procurement, written for Nepal’s budgets, regulations and infrastructure.">
+  <section class="open"><div class="wrap">
+    <h1>A second opinion before you commit the budget</h1>
+    <p class="lead">We help organisations decide what to build, what to buy and how to run it, and can stay on to see it delivered. The first call is free and takes 45 minutes.</p>
+    <div class="btns"><a class="btn" href="#contact">Book a scoping call</a></div>
+  </div></section>
+
+  <section class="section tint"><div class="wrap">
+    <h2>Where to start</h2>
+    <dl class="pairs wide">
+      {MAIN.map(([name, scope, get, time]) => <div><dt>{name}<span class="small" style="display:block;font-weight:400">Usually {time}</span></dt><dd><p>{scope}</p><p style="margin-top:10px"><b>You receive:</b> {get.join('; ').replace(/; (\w)/g, (_, c) => '; ' + c.toLowerCase())}.</p></dd></div>)}
+    </dl>
+    <h2 class="sub">We also take on</h2>
+    <div class="accs">
+      {MORE.map(([name, scope, get, time]) => <details class="acc" name="service"><summary><b>{name}</b></summary><div class="acc-b cols-2"><p>{scope}</p><div><h3>You receive</h3><ul class="ul">{get.map(x => <li>{x}</li>)}</ul><p class="small" style="margin-top:10px">Usually {time}</p></div></div></details>)}
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <h2>How a project runs</h2>
+    <ol class="steps">
+      <li><h3>Scope</h3><p>A free 45-minute call, then a short proposal with fixed deliverables, team and fee.</p></li>
+      <li><h3>Find out</h3><p>Interviews, documents, system walkthroughs and measurements, on site or remote. Usually weeks 1 and 2.</p></li>
+      <li><h3>Compare and recommend</h3><p>Options compared on cost, risk and effort. Your team reviews the draft before anything is final. Usually weeks 2 to 5.</p></li>
+      <li><h3>Hand over</h3><p>A written report your team keeps, a presentation to leadership, and support during the work if you want it.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="section"><div class="wrap split">
+    <div>
+      <h2>Ways to work with us</h2>
+      <dl class="pairs">
+        <div><dt>Fixed scope</dt><dd>One question, a fixed fee and a written answer</dd></div>
+        <div><dt>Monthly</dt><dd>A set number of advisory days for questions, reviews and board support</dd></div>
+        <div><dt>Part-time lead</dt><dd>A senior engineer inside your team, leading architecture and vendors until you hire</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h2>What you can hold us to</h2>
+      <ul class="ul" style="margin-top:20px">
+        <li><b>We don’t resell hardware or licences.</b> You pay for the recommendation, so it answers to you.</li>
+        <li><b>You can check our working.</b> Each recommendation traces back to an interview, a walkthrough, a measurement or a cost model you can open.</li>
+        <li><b>We plan for local conditions.</b> Power cuts, bandwidth costs, data-residency expectations and public procurement rules are in the design from the first week.</li>
+      </ul>
+    </div>
+  </div></section>
+</Base>

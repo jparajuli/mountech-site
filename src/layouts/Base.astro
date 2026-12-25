@@ -1,0 +1,91 @@
+---
+import '../styles/site.css';
+import serif from '@fontsource/source-serif-4/files/source-serif-4-latin-500-normal.woff2?url';
+import sans from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url';
+import ridge from '../pictures/ridge.svg?url';
+import Logo from '../components/Logo.astro';
+import Contact from '../components/Contact.astro';
+import { NAV, ACADEMY, MAIL, SOCIAL } from '../site.js';
+
+// title: the page's name. nav: the header link to mark. topic: what the contact form starts on; false leaves the form out.
+const { title, description, nav, topic, contactTitle, message, noindex = false } = Astro.props;
+const home = Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
+const path = home ? '/' : Astro.url.pathname.replace(/\.html$/, '');
+const full = home ? title : `${title} | MounTech Solution`;
+const url = new URL(path, Astro.site).href;
+const share = new URL('/share.png', Astro.site).href;
+const org = {
+  '@context': 'https://schema.org', '@type': 'Organization', name: 'MounTech Solution', url: 'https://mountech.com.np/', logo: 'https://mountech.com.np/apple-touch-icon.png',
+  email: MAIL.main, foundingDate: '2019',
+  address: { '@type': 'PostalAddress', streetAddress: 'Sanepa Heights', addressLocality: 'Lalitpur', addressCountry: 'NP' },
+  sameAs: SOCIAL.map(s => s[1]),
+};
+const here = h => (h === nav ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{full}</title>
+<meta name="description" content={description}>
+{noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={url}>}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MounTech Solution">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content={share}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MounTech Solution: technology consulting and applied AI, Kathmandu Valley. Beside it, a sample citizenship certificate and the record read from it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2c49">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href={serif} as="font" type="font/woff2" crossorigin>
+<link rel="preload" href={sans} as="font" type="font/woff2" crossorigin>
+<script is:inline>(function(r){try{var t=localStorage.getItem('mt-theme')}catch(e){}r.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')})(document.documentElement)</script>
+<slot name="head" />
+{home && <script type="application/ld+json" set:html={JSON.stringify(org)} />}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a href="/" class="top-logo" aria-label="MounTech Solution, home"><Logo alt="" /></a>
+    <nav aria-label="Main">{NAV.map(([h, t]) => <a href={h} aria-current={here(h)}>{t}</a>)}</nav>
+    <button class="icon" data-theme-button aria-label="Dark theme" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 010 17z" fill="currentColor"/></svg></button>
+    <a class="btn" href={topic === false ? '/#contact' : '#contact'}>Contact us</a>
+    <button class="icon menu-open" data-menu aria-haspopup="dialog" aria-label="Open menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+  </div>
+</header>
+<dialog id="menu" aria-label="Menu">
+  <div class="menu-top"><Logo alt="" /><button class="icon" data-menu-close aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <nav aria-label="Menu"><a href="/">Home</a>{NAV.map(([h, t]) => <a href={h} aria-current={here(h)}>{t}</a>)}</nav>
+  <a class="btn" href={topic === false ? '/#contact' : '#contact'}>Contact us</a>
+</dialog>
+<main id="main" tabindex="-1">
+  <slot />
+  {topic !== false && <Contact topic={topic} title={contactTitle} message={message} />}
+</main>
+<img class={`ridge${topic === false ? ' plain' : ''}`} src={ridge} width="1440" height="160" alt="" loading="lazy">
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div><Logo alt="MounTech Solution" />
+        <p>An engineering consultancy since 2019: technology advice, applied AI and MounTech Academy.</p>
+        <address>Sanepa Heights, Lalitpur, Nepal<br><a href={`mailto:${MAIL.main}`}>{MAIL.main}</a></address></div>
+      <div><h2>Consulting and AI</h2><ul>
+        <li><a href="/consulting">Technology consulting</a></li><li><a href="/documents">Nepali documents</a></li><li><a href="/customs">Customs papers</a></li><li><a href="/medical-bills">German medical bills</a></li><li><a href="/forecast">Forecast dashboard</a></li><li><a href="/research">Research</a></li></ul></div>
+      <div><h2>Academy</h2><ul>{ACADEMY.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul></div>
+      <div><h2>Elsewhere</h2><ul>{SOCIAL.map(([t, h]) => <li><a href={h} target="_blank" rel="noopener">{t}</a></li>)}<li><a href="https://mldsnnepal.org" target="_blank" rel="noopener">MLDSN Nepal</a></li></ul></div>
+    </div>
+    <p class="credits">The skyline is the Himalaya from Nagarkot, drawn from Mapzen elevation data. Satellite pictures contain modified Copernicus Sentinel data, 2024 and 2025. Dengue data from <a href="https://opendengue.org" target="_blank" rel="noopener">OpenDengue</a>, CC BY 4.0. District map from <a href="https://github.com/Acesmndr/nepal-geojson" target="_blank" rel="noopener">nepal-geojson</a>, MIT licence.</p>
+    <p class="foot-end"><span>© 2019–{new Date().getFullYear()} MounTech Solution Pvt. Ltd.</span><a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a></p>
+  </div>
+</footer>
+<script>import '../scripts/site.js';</script>
+</body>
+</html>

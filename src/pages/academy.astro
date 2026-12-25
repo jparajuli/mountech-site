@@ -1,0 +1,19 @@
+---
+import Academy from '../layouts/Academy.astro';
+import { courses, professions } from '../academy.js';
+---
+<Academy title="MounTech Academy" heading="AI training for schools, teams and professions"
+  lead="We teach online, at your office, or in a classroom in Kathmandu. Dates, fees and enrolment are kept in the Academy’s own site, where students also sign in."
+  description="Online masterclasses for engineers, an AI literacy programme for grades 7 to 12, training for organisations, and short courses built around one profession.">
+  <div class="btns" slot="open"><a class="btn" href="https://academy.mountech.com.np/courses" target="_blank" rel="noopener">Browse courses and dates</a><a class="btn line" href="https://academy.mountech.com.np/signin">Student sign-in</a></div>
+  <section class="section tint"><div class="wrap">
+    <h2>Who is it for?</h2>
+    <div class="rows">
+      <a class="row-link" href="/academy/courses"><h3>Engineers and researchers</h3><p>Technical online courses, self-paced or with a group. Most of the time goes on practical work.</p><span>{courses.length} courses, 40 hours each</span></a>
+      <a class="row-link" href="/academy/schools"><h3>Schools</h3><p>AI literacy and responsible use for grades 7 to 12, in Nepali or English. No coding.</p><span>36 hours, on site</span></a>
+      <a class="row-link" href="/academy/training"><h3>Organisations</h3><p>Government offices, companies, universities and NGOs. Three levels, matched to what people do.</p><span>2 to 5 days in our samples</span></a>
+      <a class="row-link" href="/academy/professions"><h3>One profession at a time</h3><p>Doctors, lawyers, bankers and others, each with cases, tools and rules from their own work.</p><span>{professions.filter(p => p.mods).length} professions, 24 to 32 hours</span></a>
+    </div>
+    <p style="margin-top:20px">Every programme ends with a <a href="/academy/certification">certificate that can be checked online</a>.</p>
+  </div></section>
+</Academy>

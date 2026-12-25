@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+---
+<Base title="Applied AI" nav="/applied-ai" topic="Applied AI" contactTitle="Tell us about your documents or data"
+  description="AI that reads Nepali certificates, customs papers and German medical bills, and forecasts demand. Four demos you can try, each marked with how far along it is.">
+  <section class="open"><div class="wrap">
+    <h1>AI that reads papers and forecasts demand</h1>
+    <p class="lead">For paper, the steps are the same each time: clean the picture, read the text, pull out the fields and check them against rules. A person looks at whatever the software isn’t sure of. Each project here says how far along it is.</p>
+  </div></section>
+
+  <section class="section tint"><div class="wrap">
+    <h2>Try these</h2>
+    <ul class="list work">
+      <li><Pic name="certificate" sizes="200px" alt="Photo of a sample citizenship certificate for an invented person, lying at an angle" /><div><h3><a href="/documents">Nepali citizenship certificates</a></h3><p>Takes a photo of a printed or typed certificate, fills in the record with Bikram Sambat and AD dates, and marks what a person should check. It runs on your own computers.</p></div><span class="status on">Works today, with a demo</span></li>
+      <li><Pic name="customs" sizes="200px" alt="Sample invoice, packing list and Letter of Credit for invented companies" /><div><h3><a href="/customs">HS codes and customs papers</a></h3><p>Suggests a tariff code for each product with reasons, and compares the papers with the Letter of Credit.</p></div><span class="status">Prototype, with a demo</span></li>
+      <li><Pic name="bill" sizes="200px" alt="Sample German medical bill for an invented patient" /><div><h3><a href="/medical-bills">German medical bills</a></h3><p>Reads each billing line and checks the maths against the GOÄ fee schedule.</p></div><span class="status">Demo</span></li>
+      <li><Pic name="dengue" sizes="200px" alt="Map of Nepal’s 77 districts shaded by reported dengue cases" /><div><h3><a href="/forecast">Forecast dashboard</a></h3><p>Dengue by district, shop sales with an order list, and electricity demand. It shows how often past forecasts were right.</p></div><span class="status">Demo</span></li>
+      <li><Pic name="sympsay" sizes="200px" alt="SympSay screens with a diary entry and a one-page summary for a sample patient" /><div><h3><a href="https://lowlight-diary.vercel.app/" target="_blank" rel="noopener">SympSay symptom diary</a></h3><p>For health problems that come and go, such as migraine, period pain or stomach trouble. Entries stay on the person’s device, and are locked before any sync, so we can’t read them. It doesn’t diagnose or give medical advice.</p></div><span class="status on">Free early version</span></li>
+    </ul>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <h2>What else the same methods can do</h2>
+    <p class="lead">There is no public demo of these. Ask us what exists and what would have to be built for you.</p>
+    <dl class="pairs wide">
+      <div><dt>Masking personal data</dt><dd>Finds and hides names, citizenship numbers, account numbers and amounts in mixed Nepali and English records before they are shared or analysed, without the data leaving the building.</dd></div>
+      <div><dt>Searching Nepali and English archives</dt><dd>Answers questions from circulars, directives and manuals, and cites the paragraph each answer came from.</dd></div>
+      <div><dt>Checking Letters of Credit for a bank</dt><dd>Compares the terms of the credit with the invoice, packing list and transport documents, and lists the discrepancies for the trade-finance desk before payment.</dd></div>
+      <div><dt>Hospital forecasts</dt><dd>Admissions, bed occupancy and medicine stock, to plan staff and supplies ahead of demand.</dd></div>
+      <div><dt>COVID-19 forecasts, 2020 to 2021</dt><dd>Past work: ten-day case forecasts for Nepal, with figures by district and a question-answering bot for the public.</dd></div>
+    </dl>
+  </div></section>
+</Base>

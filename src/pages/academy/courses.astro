@@ -1,0 +1,16 @@
+---
+import Academy from '../../layouts/Academy.astro';
+import { courses, courseRow, categories } from '../../academy.js';
+---
+<Academy title="Online courses" tab="/academy/courses" contactTitle="Ask about a course"
+  lead="Forty-hour technical courses for working engineers and researchers, self-paced or with a group. About 30% theory and 70% practical work, at university level."
+  description="Forty-hour online courses in machine learning, generative and agentic AI, MLOps, cloud, security, blockchain and quantum computing, with full syllabuses.">
+  <section class="section tint"><div class="wrap">
+    <h2><span data-count>{courses.length}</span> courses</h2>
+    <p class="lead" style="margin-bottom:24px">Open one for the instructor and syllabus.</p>
+    <label class="pick">Subject<select data-filter>{categories(courses).map(c => <option>{c}</option>)}</select></label>
+    <div class="accs" data-courses set:html={courses.map(courseRow).join('')} />
+    <p class="small" style="margin-top:20px">Registration stays pending until our staff approve it. Please don’t send money until we contact you.</p>
+  </div></section>
+  <script>import '../../scripts/academy.js';</script>
+</Academy>

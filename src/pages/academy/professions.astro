@@ -1,0 +1,29 @@
+---
+import Academy from '../../layouts/Academy.astro';
+import { professions, professionCard } from '../../academy.js';
+---
+<Academy title="AI for professions" tab="/academy/professions" contactTitle="Request a programme for your team"
+  lead="What can AI safely do in your own work, under your own rules? Each programme starts with a shared core, then works through one profession’s tasks, data and regulations with invented cases from Nepali practice."
+  description="AI courses built around one profession: doctors, lawyers, bankers, engineers, farmers’ advisers, journalists and more. 24 to 32 hours, with full syllabuses.">
+  <section class="section tint"><div class="wrap">
+    <h2>Choose a profession</h2>
+    <div class="rows two-up" data-professions set:html={professions.map(professionCard).join('')} />
+  </div></section>
+  <section class="section"><div class="wrap split">
+    <div>
+      <h2>Formats</h2>
+      <dl class="pairs">
+        <div><dt>Standard</dt><dd>24 hours: four full days, or eight 3-hour evenings</dd></div>
+        <div><dt>Executive briefing</dt><dd>3 hours for directors, partners and boards, on the decisions they have to make</dd></div>
+        <div><dt>In-house</dt><dd>At your organisation, with your own anonymised documents and policies</dd></div>
+        <div><dt>Open group</dt><dd>People from different organisations in one profession, online or in Kathmandu</dd></div>
+      </dl>
+    </div>
+    <div class="text">
+      <h2>Why the rules matter</h2>
+      <p>Nepal’s National AI Policy 2025 commits the country to building AI skills across sectors, and regulators are now setting rules for specific professions. The Supreme Court’s ICT Policy 2026 allows AI for legal research and case management but not for judgments. Nepal Rastra Bank has published draft AI guidelines for banks and payment providers.</p>
+      <p>People who don’t know both the tools and the rules risk invented citations, leaked client or patient data, and decisions they can’t explain.</p>
+    </div>
+  </div></section>
+  <script>import '../../scripts/academy.js';</script>
+</Academy>

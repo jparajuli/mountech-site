@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Event from '../components/Event.astro';
+const RECENT = [
+  ['Oct 2026', 'Beyond Generative AI: Agentic AI and Autonomous Systems', 'agentic-ai-webinar-2026', 'Online webinar, 4 October 2026.'],
+  ['Sep 2026', 'Free Webinar on Artificial Intelligence', 'ai-webinar-2026', 'Online.'],
+  ['2024', '1-Day National Workshop on AI and Emerging Technologies', 'ai-emerging-tech-workshop-2024', '20 April 2024.'],
+  ['2023', 'International Symposium on AI, Machine Learning and Data Science', 'ai-symposium-2023', '8 June 2023, Kathmandu.'],
+];
+---
+<Base title="MLDSN Nepal community" nav="/community" topic="Community / MLDSN" contactTitle="Write to MLDSN Nepal"
+  description="Machine Learning and Data Science Network Nepal: free webinars, national workshops and a network for students, researchers and engineers, with MounTech Solution as partner.">
+  <section class="open"><div class="wrap">
+    <h1>MLDSN Nepal, our community partner</h1>
+    <p class="lead">Machine Learning and Data Science Network Nepal is a non-profit network, started in 2018, with more than 1,000 members. It brings students, researchers and engineers together through open workshops, webinars and conferences.</p>
+    <div class="btns"><a class="btn" href="https://mldsnnepal.org/account" target="_blank" rel="noopener">Join MLDSN Nepal, free</a><a class="btn line" href="https://mldsnnepal.org" target="_blank" rel="noopener">Visit mldsnnepal.org</a></div>
+  </div></section>
+
+  <section class="section tint"><div class="wrap split">
+    <div><Event tag="h2" /><p class="small" style="margin-top:12px">Register on mldsnnepal.org. Registered people who attend can download a certificate of attendance.</p></div>
+    <div>
+      <h2>Recent events</h2>
+      <ol class="list dates">
+        {RECENT.map(([when, name, path, text]) => <li><span>{when}</span><div><h3><a href={`https://mldsnnepal.org/events/${path}`} target="_blank" rel="noopener">{name}</a></h3><p>{text}</p></div></li>)}
+      </ol>
+      <p><a class="go" href="https://mldsnnepal.org/events" target="_blank" rel="noopener">All events since 2018</a></p>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <h2>National Workshop on Machine Learning &amp; Data Science</h2>
+    <p class="lead">Held with MounTech Solution, the workshop brings Nepali researchers working at home and abroad together with students, faculty and practitioners. A fifth is planned; the date hasn’t been announced.</p>
+    <ol class="list dates">
+      <li><span>2021</span><div><h3>4th workshop, 15 to 19 September, online</h3><p>24 talks and 4 keynotes over five days, from “AI in Nepal” (Dr. Sameer Maskey) and “AI in Least Developed Countries: Are we ready?” (Prof. Dr. Manish Pokharel) to sessions on agriculture, medical imaging, Nepali language and quantum computing. <a href="https://mldsnnepal.org/events/national-workshop-2021" target="_blank" rel="noopener">See the programme</a></p></div></li>
+      <li><span>2020</span><div><h3>3rd workshop, 30 July to 3 August, online</h3><p>Moved online because of COVID-19, with peer-reviewed papers on machine learning, language, computer vision, big data and recommender systems.</p></div></li>
+      <li><span>2019</span><div><h3>2nd workshop, 10 to 14 July, KIST College, Kamalpokhari</h3><p>Five days of practical projects for computing students and faculty. Organised by MLDSN, KIST College &amp; SS and MounTech Solution, sponsored by Fusemachines, with speakers including Dr. Mahabir Pun and Prof. Dr. Sashidhar Ram Joshi.</p></div></li>
+    </ol>
+  </div></section>
+
+  <section class="section tint"><div class="wrap">
+    <h2>What else the network does</h2>
+    <dl class="pairs wide">
+      <div><dt>Research and publication</dt><dd>Helps students and researchers take work to peer-reviewed publication, and runs industry tracks with Nepali universities.</dd></div>
+      <div><dt>Beyond the Valley</dt><dd>Data-literacy sessions, Nepali-language tools, and programmes that reach people outside the Kathmandu Valley.</dd></div>
+    </dl>
+  </div></section>
+</Base>

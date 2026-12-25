@@ -1,8 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "npm install --omit=dev --no-audit --no-fund",
-  "buildCommand": "mkdir -p dist && cp index.html dist/index.html && cp -r demo dist/demo && cp -r assets dist/assets",
+  "installCommand": "npm ci --omit=dev --no-audit --no-fund",
+  "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    { "source": "/_astro/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ]
 }

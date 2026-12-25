@@ -1,0 +1,102 @@
+---
+import { SCHOOL_MODS } from '../../data/school.js';
+const BANDS = ['Grades 7–8', 'Grades 9–10', 'Grades 11–12'];
+---
+<!-- Grade bands -->
+       <h2 class="sub">Three grade bands, one connected pathway</h2>
+       <div class="cols-3">
+         <div class="panel"><div class="k">Grades 7–8, Explore</div><h3>AI Explorer</h3><p class="quote">“What is happening?”</p><p>Discovery, games, visual activities, everyday AI, basic prompting, safety and asking good questions.</p><div class="award">“I can recognise, safely use and question AI.”</div></div>
+         <div class="panel"><div class="k">Grades 9–10, Investigate</div><h3>AI Problem Solver</h3><p class="quote">“Why is this happening, and can we trust it?”</p><p>Adds training data, bias, evidence, prompt iteration, hallucinations, source verification and ethical dilemmas.</p><div class="award">“I can use, verify, critique and apply AI to learning and problems.”</div></div>
+         <div class="panel"><div class="k">Grades 11–12, Evaluate</div><h3>Responsible AI Innovator</h3><p class="quote">“Should we use AI here, and how would we design something better?”</p><p>Adds model limitations, reliability, intellectual property, social consequences, research methods and responsible innovation.</p><div class="award">“I can decide when AI is appropriate, evaluate its limits and design responsible solutions.”</div></div>
+       </div>
+
+       <!-- Syllabus -->
+       <h2 class="sub">36-hour syllabus</h2>
+       <div class="accs syl">{SCHOOL_MODS.map((m, i) => <details class="acc"><summary><span><b>{i + 1}</b><b>{m[1]}</b><small>{m[2]}</small></span></summary><div class="acc-b"><p><b>Activities:</b> {m[3]}</p><div class="cols-2"><div><h3>Students will</h3><ul class="ul">{m[4].map(x => <li>{x}</li>)}</ul></div><div><h3>How each grade band is assessed</h3>{m[5].map((a, j) => <p class="item"><b>{BANDS[j]}</b>{a}</p>)}</div></div></div></details>)}</div>
+       <p class="small">12 modules of 3 hours each, 36 hours in all, after 6 hours of teacher preparation.</p>
+
+       <!-- Lesson rhythm + toolkit -->
+       <div class="cols-2">
+         <div class="panel">
+           <div class="k">Every 3-hour module follows the same rhythm</div>
+           <div class="rhythm">
+             <div><b>20–30 min</b><span>Concept &amp; demonstration</span></div>
+             <div><b>35–45 min</b><span>Guided activity</span></div>
+             <div><b>10 min</b><span>Break</span></div>
+             <div><b>45–60 min</b><span>Team challenge / practical application</span></div>
+             <div><b>20–30 min</b><span>Discussion</span></div>
+             <div><b>20–30 min</b><span>Assessment &amp; reflection (exit ticket)</span></div>
+           </div>
+         </div>
+         <div class="panel">
+           <div class="k">Student AI toolkit, kept after the course</div>
+           <div class="item"><b>Prompt</b><span>Role, task, context, constraints, output</span></div>
+           <div class="item"><b>Verify</b><span>Stop, check, compare, verify, cite</span></div>
+           <div class="item"><b>Learn, don’t outsource</b><span>Attempt first, ask for a hint, question the response, check facts, explain it in your own words, disclose AI help</span></div>
+           <div class="item"><b>Safe &amp; responsible</b><span>Am I allowed? Am I sharing private information? Am I still doing the thinking? Can I verify it? Should I disclose it? Could it harm or mislead someone?</span></div>
+         </div>
+       </div>
+
+       <!-- Sample programmes -->
+       <h2 class="sub">Sample programmes for schools</h2>
+       <div class="cols-4">
+         <div class="panel"><div class="k">36 h, one term</div><h3>Full programme</h3><p>All 12 modules as weekly 3-hour sessions, ending with an AI Innovation Day for parents and the community.</p></div>
+         <div class="panel"><div class="k">6 days, 6 h/day</div><h3>Holiday bootcamp</h3><p>Two modules a day during winter or summer break. Same 36 hours and assessment, delivered intensively.</p></div>
+         <div class="panel"><div class="k">1 day, 6 h</div><h3>AI taster workshop</h3><p>AI or Not AI?, Predict the Next Word and AI Detective, for a school deciding whether to adopt the full programme.</p></div>
+         <div class="panel"><div class="k">6 h, before launch</div><h3>Teacher preparation</h3><p>Six one-hour sessions that prepare teachers to run the programme and set classroom AI rules.</p></div>
+       </div>
+       <details class="acc">
+         <summary><span>Sample session plan, Module 8 “Can You Trust AI?”, Grades 9–10, 3 hours</span></summary>
+         <div class="acc-b scroll" tabindex="0" role="region" aria-label="Session plan">
+           <table class="table"><thead><tr><th>Time</th><th>Activity</th><th>What happens</th></tr></thead><tbody>
+             <tr><td class="n">0:00–0:25</td><td>Hook &amp; concept</td><td>Teacher shows two fluent AI answers, one with an invented statistic. Class votes on which to trust, then learns what hallucinations, fabricated citations and outdated information are.</td></tr>
+             <tr><td class="n">0:25–1:05</td><td>Hallucination Hunt</td><td>Groups mark claims in five prepared AI answers as green (verified), amber (uncertain) or red (incorrect), using approved sources.</td></tr>
+             <tr><td class="n">1:05–1:15</td><td>Break</td><td>—</td></tr>
+             <tr><td class="n">1:15–2:10</td><td>Citation Detective</td><td>Teams check whether each cited source exists and whether it supports the claim, recording findings on the AI Fact-Checking Record.</td></tr>
+             <tr><td class="n">2:10–2:35</td><td>Fake or Real?</td><td>Discussion of manipulated and AI-generated images: what evidence would you need before sharing?</td></tr>
+             <tr><td class="n">2:35–3:00</td><td>Assessment</td><td>Each student verifies five claims and documents evidence; exit ticket: “One claim I would verify, and how.”</td></tr>
+           </tbody></table>
+           <p class="small">Takeaway for students: fluent doesn’t mean factual; confident doesn’t mean correct. Uses fictional, non-sensitive examples only.</p>
+         </div>
+       </details>
+
+       <!-- Assessment + teachers -->
+       <div class="cols-2">
+         <div class="panel">
+           <div class="k">Assessment, 100 points, no final exam</div>
+           <div class="scroll" tabindex="0" role="region" aria-label="Points by grade"><table class="table"><thead><tr><th>Evidence</th><th>7–8</th><th>9–10</th><th>11–12</th></tr></thead><tbody>
+             <tr><td>Participation &amp; teamwork</td><td class="n">15</td><td class="n">10</td><td class="n">10</td></tr>
+             <tr><td>Practical activities</td><td class="n">20</td><td class="n">15</td><td class="n">10</td></tr>
+             <tr><td>Prompting</td><td class="n">10</td><td class="n">10</td><td class="n">10</td></tr>
+             <tr><td>Subject application</td><td class="n">10</td><td class="n">10</td><td class="n">10</td></tr>
+             <tr><td>Verification &amp; research</td><td class="n">10</td><td class="n">15</td><td class="n">20</td></tr>
+             <tr><td>Ethics &amp; responsible AI</td><td class="n">10</td><td class="n">15</td><td class="n">15</td></tr>
+             <tr><td>Reflection portfolio</td><td class="n">10</td><td class="n">10</td><td class="n">10</td></tr>
+             <tr><td>Innovation Challenge</td><td class="n">15</td><td class="n">15</td><td class="n">15</td></tr>
+           </tbody></table></div>
+           <p class="small">Weight shifts from participation in Grades 7–8 toward verification and critical evaluation in Grades 11–12. Grades 11–12 teams must answer: “Why does this problem need AI at all?”</p>
+         </div>
+         <div class="panel">
+           <div class="k">Teacher preparation, 6 hours</div>
+           <ol class="ol">
+             <li><b>Understanding AI</b>: AI, ML, generative AI and LLM fundamentals</li>
+             <li><b>Experiencing AI</b>: prompting and hands-on experimentation</li>
+             <li><b>Teaching with AI</b>: lesson planning, tutoring, subject integration</li>
+             <li><b>When AI goes wrong</b>: hallucinations, bias, misinformation, verification</li>
+             <li><b>Safety &amp; academic integrity</b>: privacy, safeguarding, copyright, acceptable use</li>
+             <li><b>Running the classroom</b>: activities, assessment, projects, AI classroom rules</li>
+           </ol>
+           <div class="k">Classroom requirements</div>
+           <p>Teacher computer and projector, a school-approved AI tool, about one device per 2–4 students, printed activity cards, poster paper and markers. Machine-learning games, ethics court and prompt planning all work without devices.</p>
+         </div>
+       </div>
+
+       <div class="cols-2 panel">
+         <div><div class="k">On completion</div><h3>Certificate in AI Literacy &amp; Responsible AI</h3><p>Awarded at the student’s grade-band level. It recognises practical AI literacy, critical thinking and responsible use. It does not claim “AI expertise”.</p></div>
+         <ul class="checks"><li>80%+ attendance</li><li>Core practical activities completed</li><li>Safe, responsible AI use demonstrated</li><li>Verification activities completed</li><li>Portfolio submitted &amp; Innovation Challenge completed</li><li>Minimum 60/100 overall</li></ul>
+       </div>
+       <div class="text">
+         <p><b>Printable classroom pack included:</b> grade-band rubrics, module exit tickets, prompt design sheet, AI fact-checking record, responsible-AI decision sheet, AI-use disclosure slip, innovation team canvas, teacher observation record and student quick-reference cards.</p>
+         <a class="btn" href="#contact">Bring the programme to your school</a>
+       </div>
+     

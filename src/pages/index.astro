@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Event from '../components/Event.astro';
+// The site used to be one page with # links. Send old shared links to the right address.
+const OLD = { home: '/', consulting: '/consulting', research: '/research', documents: '/documents', forecast: '/forecast', customs: '/customs', academy: '/academy', community: '/community', about: '/about', privacy: '/privacy', terms: '/terms' };
+---
+<Base title="MounTech Solution: technology consulting and applied AI, Kathmandu" topic="Tech consulting"
+  description="An engineering consultancy in the Kathmandu Valley. Independent technology advice, AI that reads Nepali documents and customs papers, forecasting, and AI training.">
+  <script slot="head" is:inline define:vars={{ OLD }}>(function(h){var p=h.match(/^ai-for-([a-z0-9-]+)$/);if(p)location.replace('/academy/professions/'+p[1]);else if(h!=='home'&&Object.prototype.hasOwnProperty.call(OLD,h))location.replace(OLD[h])})(location.hash.slice(1))</script>
+
+  <section class="hero"><div class="wrap">
+    <div>
+      <h1>Technology consulting and applied AI in the Kathmandu Valley</h1>
+      <p class="lead">We advise organisations on technology decisions, build AI that works on their own documents and data, and train the staff who will run it.</p>
+      <div class="btns"><a class="btn" href="#work">See our work</a><a class="btn line" href="#contact">Talk to us</a></div>
+    </div>
+    <div>
+      <div class="paper">
+        <Pic name="certificate-sample" eager sizes="(max-width:900px) 100vw, 640px" alt="Photo of a worn sample citizenship certificate for an invented person, typed in Nepali" />
+        <i data-f="name" style="left:43.5%;top:29.5%;width:20%;height:6%"></i>
+        <i data-f="dob" style="left:49%;top:58.7%;width:39%;height:6%"></i>
+        <i data-f="addr" style="left:55.5%;top:52.3%;width:33.5%;height:6.2%"></i>
+        <i class="look" style="left:55.5%;top:39.8%;width:34.5%;height:6.6%"></i>
+      </div>
+      <dl class="record">
+        <div data-f="name"><dt>Full name</dt><dd lang="ne">विष्णु प्रसाद अधिकारी</dd></div>
+        <div data-f="dob"><dt>Date of birth</dt><dd>2038-08-16 BS (1981-12-01 AD)</dd></div>
+        <div data-f="addr"><dt>Address</dt><dd>Lalitpur, Thecho, Ward 3</dd></div>
+        <div><dt>Place of birth</dt><dd>Lalitpur, Lele, Ward 2<span>Needs a person. The paper says ward 6.</span></dd></div>
+      </dl>
+      <p class="under"><span class="small">Our certificate reader, on a sample for an invented person.</span><a class="go" href="/documents#try">Try it</a></p>
+    </div>
+  </div></section>
+
+  <section class="section tint"><div class="wrap">
+    <h2>What we do</h2>
+    <div class="rows">
+      <a class="row-link" href="/consulting"><h3>Technology consulting</h3><p>IT strategy, AI adoption, cloud, security, data and procurement. We don’t resell hardware or licences.</p></a>
+      <a class="row-link" href="/applied-ai"><h3>Applied AI</h3><p>Software that reads certificates, bills and customs papers, and forecasts demand. A person checks anything uncertain.</p></a>
+      <a class="row-link" href="/research"><h3>Research</h3><p>Flood early warning, speech recognition for Nepali, and running language models inside Nepal.</p></a>
+      <a class="row-link" href="/academy"><h3>MounTech Academy</h3><p>Courses for engineers, an AI literacy programme for schools, and training for organisations and professions.</p></a>
+      <a class="row-link" href="/community"><h3>MLDSN Nepal</h3><p>Our non-profit partner network for machine learning and data science. Webinars and workshops, many of them free.</p></a>
+    </div>
+  </div></section>
+
+  <section class="section" id="work"><div class="wrap">
+    <h2>Work you can look at</h2>
+    <article class="case">
+      <div>
+        <span class="status">Prototype, with a demo</span>
+        <h3>Customs papers, checked before you file</h3>
+        <p>A wrong tariff code can mean the wrong duty, delays at the border and penalties. The prototype reads the invoice, packing list and Letter of Credit, suggests a code from Nepal’s tariff with its reasons, and lists what doesn’t match.</p>
+        <p>In this invented shipment it found that the invoice says 500 phones and the packing list 480, and that the unit price is USD 142 on the invoice but USD 135 in the credit. A customs agent has to settle both before anything is released.</p>
+        <div class="btns"><a class="btn" href="/customs">Try the customs demo</a></div>
+      </div>
+      <Pic name="customs" sizes="(max-width:900px) 100vw, 640px" alt="Sample invoice, packing list and Letter of Credit for invented companies, with the details that disagree marked in amber" />
+    </article>
+    <ul class="list work">
+      <li><Pic name="dengue" sizes="200px" alt="Map of Nepal’s 77 districts shaded by reported dengue cases in September 2024" /><div><h3><a href="/forecast">Forecasts for dengue, shops and electricity</a></h3><p>Which districts are likely to have the most dengue next month, what a shop should order, and how much power a city will need, each with a likely range.</p></div><span class="status">Demo</span></li>
+      <li><Pic name="bill" sizes="200px" alt="Sample German medical bill for an invented patient" /><div><h3><a href="/medical-bills">Checking German medical bills</a></h3><p>Reads every line of a doctor’s bill and checks the arithmetic against the fee schedule.</p></div><span class="status">Demo</span></li>
+      <li><Pic name="sympsay" sizes="200px" alt="SympSay screens with a diary entry and a one-page summary for a sample patient" /><div><h3><a href="https://lowlight-diary.vercel.app/" target="_blank" rel="noopener">SympSay, a symptom diary you can speak to</a></h3><p>Say a sentence in English or Nepali and it becomes a diary entry, with one page a month for the doctor. We can’t read the diaries.</p></div><span class="status on">Free early version</span></li>
+      <li><Pic name="karnali" sizes="200px" alt="Satellite view of the Karnali river at Chisapani" /><div><h3><a href="/research#floods">Early warning for floods</a></h3><p>A design that joins river gauges and radar to forecasts, and forecasts to alerts in Nepali.</p></div><span class="status">Research</span></li>
+      <li><Pic name="speech" sizes="200px" alt="Spectrogram of a mixed Nepali and English sentence" /><div><h3><a href="/research#speech">Speech recognition for Nepali</a></h3><p>For the way people talk, including English words inside Nepali sentences.</p></div><span class="status">Research</span></li>
+    </ul>
+  </div></section>
+
+  <section class="section tint"><div class="wrap split">
+    <div class="text">
+      <h2>Founded in 2019, based in Sanepa</h2>
+      <p>We are engineers, researchers and teachers. When a project ends, your own staff should be able to run what we built and check what it says. Where records are sensitive, we design systems that keep them on your premises.</p>
+      <p><a class="go" href="/about">Who runs MounTech</a></p>
+      <Event />
+    </div>
+    <figure class="fig"><div class="sat"><Pic name="kathmandu" sizes="(max-width:860px) 100vw, 640px" alt="Satellite view of Kathmandu and Lalitpur, with the Bagmati river, the airport runway and a marker at Sanepa" /><span class="pin" style="left:32.2%;top:60%">Sanepa</span></div><figcaption>Kathmandu and Lalitpur. Sentinel-2, 17 December 2024.</figcaption></figure>
+  </div></section>
+</Base>

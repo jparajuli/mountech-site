@@ -1,0 +1,10 @@
+---
+import Base from './Base.astro';
+import { ACADEMY } from '../site.js';
+const { title, heading = title, lead, description, tab, contactTitle = 'Ask about a programme' } = Astro.props;
+---
+<Base title={title} description={description} nav="/academy" topic="Academy" contactTitle={contactTitle}>
+  <nav class="tabs" aria-label="MounTech Academy"><div class="wrap"><a href="/academy" aria-current={tab ? undefined : 'page'}>Academy</a>{ACADEMY.map(([h, t]) => <a href={h} aria-current={h === tab ? 'page' : undefined}>{t}</a>)}</div></nav>
+  <section class="open"><div class="wrap"><h1>{heading}</h1><p class="lead">{lead}</p><slot name="open" /></div></section>
+  <slot />
+</Base>

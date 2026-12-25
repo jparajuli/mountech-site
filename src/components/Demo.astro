@@ -1,0 +1,7 @@
+---
+// One of the demos in public/demo. Its styles and script load only on the page that shows it.
+const { css = [], js = [], mount, label = 'The demo needs JavaScript.', loading } = Astro.props;
+---
+{css.map(f => <link rel="stylesheet" href={`/demo/${f}`}>)}
+<div {...{ [`data-${mount}`]: '' }} class:list={[mount === 'forecast' && 'fd']}>{loading && <p>{loading}</p>}<noscript>{label}</noscript></div>
+{js.map(f => <script is:inline type="module" src={`/demo/${f}`} />)}

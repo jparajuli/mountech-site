@@ -1,0 +1,13 @@
+---
+import { EVENT } from '../site.js';
+const { tag: Tag = 'h3' } = Astro.props;
+---
+<div class="panel" data-event={EVENT.start}>
+  <p class="k">Next event</p>
+  <Tag><a href={EVENT.url} target="_blank" rel="noopener">{EVENT.title}</a></Tag>
+  <p>{EVENT.text}</p>
+</div>
+<script>
+  const e = document.querySelector('[data-event]');
+  if (Date.now() > Date.parse(e.dataset.event) + 2 * 3600e3) e.querySelector('.k').textContent = 'Recent event';
+</script>

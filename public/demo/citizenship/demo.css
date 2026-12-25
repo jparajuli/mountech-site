@@ -7,16 +7,16 @@
 .nc [hidden]{display:none!important}
 .nc-title{font-weight:600;margin:0 0 10px}
 .nc-samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.nc-samples button{font:inherit;font-size:.82rem;line-height:1.35;color:inherit;text-align:left;background:var(--b);border:1px solid var(--l);border-radius:7px;padding:6px;cursor:pointer}
+.nc-samples button{font:inherit;font-size:.875rem;line-height:1.35;color:inherit;text-align:left;background:var(--b);border:1px solid var(--l);border-radius:7px;padding:6px;cursor:pointer}
 .nc-samples button:hover{border-color:var(--a)}
 .nc-samples button[aria-pressed=true]{border-color:var(--a);box-shadow:0 0 0 1px var(--a)}
 .nc-samples img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;margin-bottom:6px}
 .nc-own{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.nc-own label{display:grid;gap:4px;font-weight:600;font-size:.85rem}
-.nc-own input{font:inherit;font-weight:400;font-size:.8rem;width:100%;min-width:0;color:var(--m)}
+.nc-own label{display:grid;gap:4px;font-weight:600;font-size:.875rem}
+.nc-own input{font:inherit;font-weight:400;font-size:.875rem;width:100%;min-width:0;color:var(--m)}
 .nc :focus-visible{outline:2px solid var(--a);outline-offset:2px}
 .nc button:disabled,.nc input:disabled{opacity:.6;cursor:default}
-.nc-note{color:var(--m);font-size:.82rem;margin:10px 0 0}
+.nc-note{color:var(--m);font-size:.875rem;margin:10px 0 0}
 .nc-status{margin:14px 0 0;font-weight:600}
 .nc-status:empty{display:none}
 .nc-status.bad{color:var(--look)}
@@ -32,9 +32,9 @@
 .nc-list li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--l)}
 .nc-list b{font-weight:600}
 .nc-list div{min-width:0;overflow-wrap:anywhere}
-.nc-read{color:var(--m);font-size:.84rem}
-.nc-why{color:var(--look);font-size:.84rem}
-.nc-ok{color:var(--good);font-size:.84rem}
+.nc-read{color:var(--m);font-size:.875rem}
+.nc-why{color:var(--look);font-size:.875rem}
+.nc-ok{color:var(--good);font-size:.875rem}
 .nc-fix{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .nc-fix input{flex:1 1 180px;min-width:0;font:inherit;color:inherit;background:var(--b);border:1px solid var(--m);border-radius:6px;padding:7px 9px}
 .nc-fix button{font:inherit;font-weight:600;color:var(--b);background:var(--a);border:0;border-radius:6px;padding:7px 14px;cursor:pointer}

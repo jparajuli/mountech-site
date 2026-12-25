@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Demo from '../components/Demo.astro';
+---
+<Base title="HS codes and customs papers" nav="/applied-ai" topic="Applied AI" contactTitle="Test it on your shipments"
+  description="A prototype that suggests HS codes with reasons from Nepal’s Customs Tariff 2026/27, and checks the invoice and packing list against the Letter of Credit.">
+  <section class="open"><div class="wrap">
+    <span class="status">Prototype, looking for a pilot partner</span>
+    <h1 style="margin-top:12px">Customs papers, checked before you file</h1>
+    <p class="lead">A wrong Harmonized System (HS) code can mean the wrong duty, delays at the border and penalties. This prototype reads the invoice, packing list and Letter of Credit, suggests a code for each product and lists what doesn’t match. A customs agent decides every line before a draft for ASYCUDA World is released.</p>
+  </div></section>
+  <section class="section tint"><div class="wrap">
+    <h2>Try it on an invented shipment</h2>
+    <p class="lead">These are recorded results from the prototype. The companies and shipments are invented.</p>
+    <div class="panel" style="margin-top:28px"><Demo mount="customs-demo" css={['citizenship/demo.css', 'customs/customs.css']} js={['customs/customs.js']} /></div>
+    <p class="small" style="margin-top:16px">It suggests codes in seven product groups so far, and hasn’t been tested on real customs papers or scans. A licensed customs agent must confirm every code and rate against the current tariff before a declaration.</p>
+  </div></section>
+  <section class="section"><div class="wrap split">
+    <div><h2>What to look for</h2><p class="lead">For customs brokers, importers and exporters, trading houses and freight forwarders.</p></div>
+    <ul class="ul">
+      <li><b>Codes with reasons.</b> Each suggestion shows why it fits, the codes it ruled out, and the line and duty rate in Nepal’s Customs Tariff 2026/27.</li>
+      <li><b>Questions instead of guesses.</b> “Pashmina shawl” doesn’t say what the shawl is made of, so it asks.</li>
+      <li><b>Papers compared.</b> Quantities, prices, currency and wording are checked against the Letter of Credit by fixed rules.</li>
+    </ul>
+  </div></section>
+</Base>

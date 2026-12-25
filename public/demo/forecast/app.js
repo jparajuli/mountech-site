@@ -5,7 +5,8 @@ import * as Dg from "./dengue.js";
 import { T, MON, BSM, DAY } from "./text.js";
 
 const root = document.querySelector("[data-forecast]");
-const S = { tab: "shop", lang: 0, item: -1, at: null, h: 14, range: 365, service: .9, align: "cal", shift: 0, stock: {}, own: null };
+// /forecast#dengue opens on that tab.
+const S = { tab: ["shop", "power", "dengue"].find(x => location.hash === `#${x}`) || "shop", lang: 0, item: -1, at: null, h: 14, range: 365, service: .9, align: "cal", shift: 0, stock: {}, own: null };
 let D, draw = [], memo = new Map();
 const css = n => getComputedStyle(root).getPropertyValue(n).trim();
 const t = (k, v = {}) => Object.entries(v).reduce((s, [a, b]) => s.replaceAll(`{${a}}`, b), (T[k] || [k, k])[S.lang]);
@@ -226,8 +227,6 @@ async function read(file) {
 }
 
 // ---- Events ------------------------------------------------------------------
-// Links elsewhere on the site can open a tab: <a href="#forecast" data-dash="dengue">
-document.addEventListener("click", e => { const v = e.target.closest?.("[data-dash]")?.dataset.dash; if (v && v !== S.tab) { Object.assign(S, { tab: v, at: null, item: -1, shift: 0, align: "cal" }); if (D) render(); } });
 root?.addEventListener("click", e => {
   const b = e.target.closest("[data-set],[data-do]"); if (!b) return; const k = b.dataset.set, v = b.dataset.v;
   if (k === "tab" && v !== S.tab) Object.assign(S, { tab: v, at: null, item: -1, shift: 0, align: "cal", h: v === "power" ? 7 : 14 }); else if (k === "lang") { S.lang = +v; msg = ""; } else if (k === "range") S.range = +v; else if (k === "align") S.align = v; else Dg.click(k, v);

@@ -1,0 +1,40 @@
+---
+import { MAIL, TOPICS, isAcademy } from '../site.js';
+const { topic = 'Tech consulting', title = 'Tell us what you’re working on', message = '' } = Astro.props;
+if (!TOPICS.includes(topic)) throw new Error(`Unknown contact topic: ${topic}`);
+---
+<section class="section tint" id="contact">
+  <div class="wrap split">
+    <div>
+      <h2>{title}</h2>
+      <p class="lead">A few lines are enough to start. We reply within one working day, and can set up a call if it’s easier to talk.</p>
+      <dl class="pairs">
+        <div><dt>Business enquiries</dt><dd><a href={`mailto:${MAIL.main}`}>{MAIL.main}</a></dd></div>
+        <div><dt>Academy and MLDSN</dt><dd><a href={`mailto:${MAIL.academy}`}>{MAIL.academy}</a></dd></div>
+        <div><dt>Office</dt><dd><a href="https://maps.google.com/?q=Sanepa+Heights+Lalitpur+Nepal" target="_blank" rel="noopener">Sanepa Heights, Lalitpur, Nepal</a></dd></div>
+        <div><dt>Hours</dt><dd>Sunday to Friday, 9:00 to 18:00 Nepal time</dd></div>
+      </dl>
+    </div>
+    <form class="form" data-contact>
+      <fieldset>
+        <legend>What is it about?</legend>
+        <div class="chips">
+          {TOPICS.map(t => <label><input type="radio" name="topic" value={t} checked={t === topic}><span>{t}</span></label>)}
+        </div>
+      </fieldset>
+      <div class="form-row">
+        <label>Full name<input name="name" autocomplete="name" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="An address such as name@organisation.com" required></label>
+        <label>Organisation (optional)<input name="organisation" autocomplete="organization"></label>
+        <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
+      </div>
+      <label>Message<textarea name="message" rows="5" placeholder="What do you need, and by when?" required set:text={message}></textarea></label>
+      <input class="off" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="small">Your message goes to <b data-to>{isAcademy(topic) ? MAIL.academy : MAIL.main}</b>.</p>
+      <button class="btn">Send message</button>
+      <p class="form-msg" role="status" data-msg></p>
+      <noscript><p class="small">The form needs JavaScript. You can write to the address above instead.</p></noscript>
+    </form>
+  </div>
+</section>
+<script>import '../scripts/contact.js';</script>

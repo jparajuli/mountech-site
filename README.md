@@ -1,29 +1,36 @@
 # MounTech Solution website
 
-The website of MounTech Solution — Tech Consulting, Applied AI & Research, MounTech Academy and the MLDSN Nepal community.
+The website of MounTech Solution: technology consulting, applied AI, research, MounTech Academy and the MLDSN Nepal community. The look and the writing rules are in [DESIGN.md](DESIGN.md).
 
-The site is one file, `index.html` (HTML, CSS and vanilla JavaScript, no build step), plus `assets/` (design system styles, logo, home page picture) and the demos in `demo/citizenship/` and `demo/customs/`. The look and the writing rules are in [DESIGN.md](DESIGN.md). Serve the repository root with any static host (GitHub Pages, Netlify, Cloudflare Pages) or locally with `python3 -m http.server`; opened directly as a file, the page works but those demos do not.
+Built with [Astro](https://astro.build) as plain HTML pages. You need Node 22.
 
-## Pages
+```bash
+npm install
+npm run dev
+```
 
-- **Home**
-- **Tech Consulting** — eight consulting engagements, how an engagement runs, engagement models, sectors
-- **Applied AI & Research** — demos for German medical bill extraction and customs papers (`#customs`); research on disaster management, Nepali speech-to-text, data centres and sovereign AI
-- **Nepali documents** (`#documents`) — citizenship certificate demo, customer file check (prototype), what works today, pilots we want, and test results
-- **Academy** — courses with 40-hour syllabi
-- **Community** — MLDSN Nepal and the National Workshop on Machine Learning & Data Science
-- **About** — vision, mission and executive team
+`npm run build` writes the site to `dist/`, and `npm test` then checks every page for accessibility, broken links, sideways scrolling and text under 14px (it needs Playwright). Vercel builds and publishes `main`; other branches get a preview.
 
-The sample certificate, medical bill and shipment used in the demos are synthetic.
+| Where | What |
+|---|---|
+| `src/pages/` | One file per page |
+| `src/site.js` | Navigation, contact topics, next event, social links |
+| `src/data/` | Courses, school syllabus, professions |
+| `src/layouts/`, `src/components/`, `src/styles/` | Shared page frame, pieces and styles |
+| `src/pictures/` | Pictures, resized when the site is built |
+| `public/demo/` | The demos, served as they are |
+| `api/send.js` | Sends the contact form |
+
+The certificate, medical bill, shop and shipments used in the demos are invented.
 
 ## Citizenship certificate demo
 
-`demo/citizenship/` is copied from `browser/` in [nepali-citizenship-extraction](https://github.com/jparajuli/nepali-citizenship-extraction), where it is tested. Make changes there and copy them here. Photos are read in the visitor's browser; nothing is uploaded.
+`public/demo/citizenship/` is copied from `browser/` in [nepali-citizenship-extraction](https://github.com/jparajuli/nepali-citizenship-extraction), where it is tested. Make changes there and copy them here. Photos are read in the visitor's browser; nothing is uploaded.
 
 ## Customs demo
 
-`demo/customs/` shows recorded output of the trade compliance prototype, which is kept in a private repository. `results.json` is generated there with `python -m tcagents.export_web <path to results.json>`; don't edit it by hand. It holds results for invented shipments only, with no source code. The page uses the colours in `demo/citizenship/demo.css`.
+`public/demo/customs/` shows recorded output of the trade compliance prototype, which is kept in a private repository. `results.json` is generated there with `python -m tcagents.export_web <path to results.json>`; don't edit it by hand. It holds results for invented shipments only, with no source code. The page uses the colours in `public/demo/citizenship/demo.css`.
 
 ## Courses and enrolment
 
-Course information is kept in MounTech Academy (https://academy.mountech.com.np). The page reads it from `/api/public/courses`, and shows the lists written in `index.html` (`COURSES` and `DOMAIN`) if the academy cannot be reached. "Enrol" opens the course in the academy.
+Course information is kept in MounTech Academy (https://academy.mountech.com.np). The pages are built with the lists in `src/data/`, then update themselves from `/api/public/courses` when the academy can be reached. Enrolment happens in the academy.

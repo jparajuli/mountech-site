@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+const PEOPLE = [
+  ['Dr. Tej Bahadur Shahi', 'Chief Executive Officer', 'Sets direction, and leads our deep-learning and sovereign-AI work and national partnerships.'],
+  ['Reg Bhandari', 'Chief Operating Officer', 'Runs operations and project delivery.'],
+  ['Surya Basnet', 'Chief Financial Officer', 'Looks after finance, and advises on cloud platforms and infrastructure.'],
+  ['Dr. Sarbagya R. Shakya', 'Director of AI', 'Leads applied AI research and the technical courses in the Academy.'],
+  ['Dilip Yogi', 'Director of IT', 'Builds and secures our servers and the way we release software.'],
+  ['Dr. Jhanak Parajuli', 'Director of Education', 'Leads AI in School, workforce training and curriculum design.'],
+];
+---
+<Base title="About" nav="/about" topic="Tech consulting"
+  description="MounTech Solution is an engineering consultancy founded in Kathmandu in 2019. Who runs it, how we work and where to find us.">
+  <section class="open"><div class="wrap">
+    <h1>Who we are</h1>
+    <p class="lead">MounTech Solution is an engineering consultancy, founded in Kathmandu in 2019. We advise on technology, build AI, teach through MounTech Academy, and support the MLDSN Nepal community. Our motto is “Elevating Intelligence. Empowering People.”</p>
+  </div></section>
+  <section class="section tint"><div class="wrap">
+    <h2>The people responsible</h2>
+    <ul class="list people">{PEOPLE.map(([n, r, f]) => <li><h3>{n}</h3><p class="small">{r}</p><p>{f}</p></li>)}</ul>
+  </div></section>
+  <section class="section"><div class="wrap">
+    <h2>How we work</h2>
+    <dl class="pairs wide">
+      <div><dt>Leave skills behind</dt><dd>Your own staff should be able to run and improve what we built. That is why we have an Academy as well as a consulting practice.</dd></div>
+      <div><dt>Build systems people can check</dt><dd>We prefer methods whose output can be traced, and we put a person in the loop wherever a wrong answer would matter.</dd></div>
+      <div><dt>Keep sensitive data at home</dt><dd>Where records are sensitive, we design for processing on your own premises, so they stay inside the institution and the country.</dd></div>
+    </dl>
+    <figure class="fig" style="margin-top:clamp(40px,5vw,72px)"><div class="sat"><Pic name="kathmandu-wide" sizes="(max-width:1240px) 100vw, 1160px" alt="Satellite view of Kathmandu and Lalitpur, with the Bagmati river, the airport runway and a marker at Sanepa" /><span class="pin" style="left:21.5%;top:50%">Sanepa</span></div><figcaption>Kathmandu and Lalitpur, with our neighbourhood marked. Sentinel-2, 17 December 2024.</figcaption></figure>
+  </div></section>
+</Base>

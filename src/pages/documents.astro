@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Demo from '../components/Demo.astro';
+const TEST = 'We would like to test the reader on 50 of our documents.\nKind of document: \nRoughly how many we handle: ';
+---
+<Base title="Nepali documents" nav="/applied-ai" topic="Applied AI" contactTitle="Ask for a test on your documents" message={TEST}
+  description="Software that reads Nepali citizenship certificates from a photo, fills in the record in BS and AD dates, and marks what a person should check. Try it in your browser.">
+  <section class="open"><div class="wrap">
+    <span class="status on">Works today, with a demo</span>
+    <h1 style="margin-top:12px">Old Nepali paper, turned into records you can check</h1>
+    <p class="lead">We read worn and typed Nepali documents, fill in the record, and mark each value the reader isn’t sure of, so your staff check those instead of retyping everything.</p>
+    <div class="btns"><a class="btn" href="#try">Try the demo</a><a class="btn line" href="#contact">Test it on 50 of your documents</a></div>
+  </div></section>
+
+  <section class="section tint" id="try"><div class="wrap split">
+    <div class="text">
+      <h2>See what it does when it isn’t sure</h2>
+      <p>Pick the older, worn certificate. The ward number in the place of birth comes back wrong, and flagged. Compare it with the picture, type the right number and confirm.</p>
+      <ul class="ul">
+        <li><b>Dates</b> are read in Bikram Sambat and converted to AD.</li>
+        <li><b>Villages</b> that were merged in 2073 BS are recognised, not only today’s municipalities.</li>
+        <li><b>Fields are compared</b> with each other, such as the issuing office with the home district.</li>
+      </ul>
+      <p class="small">The people are invented. Your own photo is read inside your browser and isn’t uploaded.</p>
+    </div>
+    <div class="panel"><Demo mount="citizenship-demo" css={['citizenship/demo.css', 'citizenship/kyc.css']} js={['citizenship/demo.js', 'citizenship/kyc.js']} /></div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <h2>How well it works so far</h2>
+    <dl class="pairs wide">
+      <div><dt>About 95 in 100</dt><dd>fields read correctly on invented certificates in the two harder layouts: 32 typed and 28 overprinted.</dd></div>
+      <div><dt>Fewer than 1 in 100</dt><dd>fields were wrong without being flagged in the same tests.</dd></div>
+      <div><dt>Not measured yet</dt><dd>on real certificates. We have tuned it on two, and expect lower results and more flags. That is what a test on your documents is for.</dd></div>
+    </dl>
+    <p style="margin-top:20px">The code and the way we measured are <a href="https://github.com/jparajuli/nepali-citizenship-extraction" target="_blank" rel="noopener">public on GitHub</a>, so your own technical staff can check them.</p>
+  </div></section>
+
+  <section class="section tint" id="customer-files"><div class="wrap split">
+    <div class="text">
+      <span class="status">Prototype, looking for a pilot partner</span>
+      <h2 style="margin-top:8px">Check a customer file before you call the customer</h2>
+      <p>Banks and insurers have to keep customer (KYC) details up to date. This prototype compares a typed form with the citizenship certificate and puts the lines that need a person first, with both strips of paper side by side.</p>
+      <ul class="ul">
+        <li><b>Names</b> are compared across Nepali and English letters: <span lang="ne">विष्णु</span> and Bishnu agree, <span lang="ne">कमल</span> and Kamala don’t.</li>
+        <li><b>Missing answers</b> are listed, so you can ask the customer once.</li>
+        <li><b>Your staff decide.</b> It doesn’t approve customers, check government registers or sanctions lists, or detect forgeries.</li>
+      </ul>
+      <p class="small">The company, the form and the people are invented. Each real form needs its own setup, and handwritten forms don’t work yet.</p>
+    </div>
+    <div class="panel"><Demo mount="kyc-demo" /></div>
+  </div></section>
+
+  <section class="section"><div class="wrap split">
+    <div class="text">
+      <h2>What it can’t do, and what comes next</h2>
+      <p>It doesn’t detect forgeries or check a government register, and handwriting isn’t reliable yet.</p>
+      <p>We are looking for a pilot partner for <b>land and municipal archives</b>: old registers made searchable by name, place and year, with the original page one click away. Staff would make every decision about ownership. Many registers are handwritten, so we would start with a small trial.</p>
+      <p>For invoices and Letters of Credit, see <a href="/customs">customs papers</a>.</p>
+    </div>
+    <div>
+      <h2>Test it on 50 of your documents</h2>
+      <ol class="ol" style="margin-top:16px">
+        <li>You choose 50 typical documents that you are allowed to use, including bad ones.</li>
+        <li>We run the reader at your office, on your computer. It needs no cloud service, and no copies leave with us.</li>
+        <li>You get the share it read correctly, the share it flagged, any mistakes it missed, and the time per document compared with typing.</li>
+      </ol>
+      <a class="btn" href="#contact" style="margin-top:22px">Ask for a test</a>
+    </div>
+  </div></section>
+</Base>

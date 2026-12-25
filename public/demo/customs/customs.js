@@ -35,10 +35,10 @@ function results(s, signed) {
     : signed === "held"
       ? `<p><span class="BLOCKER">Held. Nothing was exported.</span></p><ul>${s.held.map(r => `<li>${dots(r.replace(/^\S+ is unresolved: /, ""))}</li>`).join("")}</ul>${s.signed ? '<button type="button" class="cx-act" data-sign="done">Settle every item, then sign</button>' : "<p>This shipment needs its papers corrected before anyone can sign.</p>"}`
       : `<p>A customs agent has to decide every line and settle every item. See what happens if they don’t.</p><button type="button" class="cx-act" data-sign="held">Sign without deciding anything</button>`;
-  return `<h4>Codes</h4>${s.lines.map(c => goods(c) + (c.questions.length ? `<p class="cx-small">It asks:</p>${asked(c)}` : "")).join("")}
-    <h4>Invoice, packing list and Letter of Credit compared</h4>${flags.join("") || '<p class="good">The three documents agree.</p>'}
+  return `<h3>Codes</h3>${s.lines.map(c => goods(c) + (c.questions.length ? `<p class="cx-small">It asks:</p>${asked(c)}` : "")).join("")}
+    <h3>Invoice, packing list and Letter of Credit compared</h3>${flags.join("") || '<p class="good">The three documents agree.</p>'}
     ${s.unread.map(u => item("WARNING", `${DOCS[u.doc]}${u.line ? `, line ${u.line}` : ""}: ${u.detail}`)).join("")}
-    ${checks.length ? `<h4>Permits and code checks</h4>${checks.join("")}` : ""}<h4>Sign-off</h4><div data-gate tabindex="-1">${gate}</div>`;
+    ${checks.length ? `<h3>Permits and code checks</h3>${checks.join("")}` : ""}<h3>Sign-off</h3><div data-gate tabindex="-1">${gate}</div>`;
 }
 
 function mount(root, data) {

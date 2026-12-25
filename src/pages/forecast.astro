@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Demo from '../components/Demo.astro';
+---
+<Base title="Forecast dashboard" nav="/applied-ai" topic="Applied AI" contactTitle="Tell us what you need to plan for"
+  description="Forecasts for dengue by district, shop sales and electricity demand in Nepal, each with a likely range and a record of how past forecasts did. Try it with your own sales file.">
+  <section class="open"><div class="wrap">
+    <span class="status">Demo</span>
+    <h1 style="margin-top:12px">See what is likely to happen next, and how sure we are</h1>
+    <p class="lead">One dashboard for a shop, a power grid and dengue. Look at the past, get a forecast with a likely range, and check how often that range has been right.</p>
+  </div></section>
+  <section class="section"><div class="wrap">
+    <h2 class="off">Dashboard</h2>
+    <Demo mount="forecast" css={['forecast/dash.css']} js={['forecast/app.js']} loading="Loading the dashboard…" />
+  </div></section>
+  <section class="section tint" id="electricity"><div class="wrap">
+     <h2>How electricity demand could be forecast for Nepal</h2>
+     <p class="lead">The Nepal Electricity Authority needs four forecasts, not one. Each supports a different decision and needs different data. This is our proposal. MounTech has not done this work for the authority.</p>
+     <table class="pw-t pw-w"><thead><tr><th scope="col">Looking ahead</th><th scope="col">Decision it supports</th><th scope="col">What drives it</th></tr></thead><tbody>
+       <tr><th scope="row">Next 1 to 3 days, hour by hour</th><td>Which plants to run, and how much to buy or sell on the Indian exchange</td><td>Recent demand, weather forecast, hour, Saturday or holiday</td></tr>
+       <tr><th scope="row">Next 2 weeks</th><td>Maintenance, crews, festival evenings</td><td>Weather, Dashain and Tihar counted by the Nepali calendar</td></tr>
+       <tr><th scope="row">Next season</th><td>Winter imports, reservoir use at Kulekhani</td><td>Usual temperatures, growth in connections, river flow for supply</td></tr>
+       <tr><th scope="row">Next 5 to 20 years</th><td>New plants, lines and substations</td><td>Scenarios for income, industry, electric vehicles and electric cooking</td></tr>
+     </tbody></table>
+     <div class="pw-grid">
+       <div>
+         <h3>Festivals need their own model</h3>
+         <p>Highest demand on Laxmi Puja evening. The authority expected about 1,700 MW in 2026, and the grid reached 1,813 MW.</p>
+         <div class="fd-lp" data-lp-chart></div>
+         <p class="small">Published figures, reported by The Kathmandu Post on 8 November 2026: <a href="https://kathmandupost.com/national/2026/11/08/nepal-expects-peak-electricity-demand-to-reach-1-700mw-on-laxmi-puja" target="_blank" rel="noopener">2022 to 2025 and the forecast</a>, <a href="https://kathmandupost.com/money/2026/11/08/nepal-s-peak-electricity-demand-hits-1-813mw-on-laxmi-puja-evening" target="_blank" rel="noopener">2026</a>.</p>
+       </div>
+       <div>
+         <h3>Weather is worth adding</h3>
+         <p>Nepal’s hourly records aren’t public, so we tested this dashboard’s method on real demand from Victoria, Australia. We forecast the daily peak 1 to 7 days ahead, from 85 dates in 2013 and 2014.</p>
+         <table class="pw-t"><thead><tr><th scope="col">Method</th><th scope="col" class="n">Average miss</th></tr></thead><tbody>
+           <tr><th scope="row">Repeat last week</th><td class="n">8.0%</td></tr>
+           <tr><th scope="row">Average of three simple methods</th><td class="n">6.8%</td></tr>
+           <tr><th scope="row">Weather model, usual temperatures for the season</th><td class="n">6.0%</td></tr>
+           <tr><th scope="row">Weather model, if the temperature were known exactly</th><td class="n">4.2%</td></tr>
+         </tbody></table>
+         <p>With a real weather forecast, the result should fall between the last two rows. Nepal’s climate and grid differ, so these numbers show the method works, not what it would score here. Data: Australian Energy Market Operator, from the <a href="https://github.com/tidyverts/tsibbledata" target="_blank" rel="noopener">tsibbledata</a> collection.</p>
+       </div>
+     </div>
+     <div class="pw-grid">
+       <div><h3>What we would need</h3>
+         <ul class="pw-list"><li>Three or more years of hourly load from the Load Dispatch Centre, by substation if possible.</li><li>A record of every power cut and load limit. Measured load is lower than real demand when supply was cut.</li><li>Exports kept separate. The system peak includes power sold to India, and the national peak doesn’t.</li><li>Past weather and weather forecasts for several cities, from the Department of Hydrology and Meteorology.</li><li>New connections, large industrial users and electric vehicle charging, by month.</li></ul></div>
+       <div><h3>How we would start</h3>
+         <ul class="pw-list"><li>Test on past data against the authority’s own forecasts, with the same information it had each day.</li><li>Run beside the current method for one full winter and one Dashain and Tihar, without changing operations.</li><li>Report the average miss, the miss at the evening peak, and how often the range was right.</li><li>Adopt it only if it beats the current method.</li></ul>
+         <p><a class="btn" href="#contact">Talk to us about forecasting</a></p></div>
+     </div>
+   </div>
+ </section>
+</Base>

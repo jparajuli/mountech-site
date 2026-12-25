@@ -1,0 +1,19 @@
+---
+import Academy from '../../../layouts/Academy.astro';
+import { ACADEMY_URL, professions, professionDetail } from '../../../academy.js';
+export const getStaticPaths = () => professions.filter(p => p.mods).map(p => ({ params: { id: p.id }, props: { p } }));
+const { p } = Astro.props;
+---
+<Academy title={p.t} tab="/academy/professions" contactTitle="Ask about this programme"
+  lead={`${p.short}. ${p.hours.replace(' h', ' hours')}${p.level ? `, ${p.level.toLowerCase()}` : ''}.`}
+  description={`${p.t}: ${p.short.charAt(0).toLowerCase()}${p.short.slice(1)}. Full syllabus of a ${p.hours.replace(' h', '-hour')} programme from MounTech Academy.`}>
+  <div slot="open">
+    <p style="margin-top:14px"><b>For:</b> {p.who}</p>
+    <div class="btns"><a class="btn" href={`${ACADEMY_URL}/courses/${p.slug}`} target="_blank" rel="noopener">Dates and enrolment</a><button class="btn line" data-copy>Copy a link to this syllabus</button></div>
+  </div>
+  <section class="section tint"><div class="wrap">
+    <div data-profession={p.id} set:html={professionDetail(p)} />
+    <p class="small" style="margin-top:24px">Taught only with invented cases and anonymised examples. <a href="/academy/professions">All professions</a></p>
+  </div></section>
+  <script>import '../../../scripts/academy.js';</script>
+</Academy>

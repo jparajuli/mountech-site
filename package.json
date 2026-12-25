@@ -1,9 +1,27 @@
 {
   "name": "mountech-site",
   "private": true,
-  "description": "MounTech Solution website: static index.html plus one email function (api/send.js).",
-  "engines": { "node": ">=18" },
+  "description": "MounTech Solution website: static pages built with Astro, plus one email function (api/send.js).",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node tests/check.mjs"
+  },
   "dependencies": {
-    "nodemailer": "10.5.0"
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/ibm-plex-sans": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "@fontsource/noto-sans-devanagari": "^6.0.0",
+    "@fontsource/source-serif-4": "^6.0.0",
+    "astro": "^7.5.3",
+    "nodemailer": "^10.5.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1"
   }
 }
