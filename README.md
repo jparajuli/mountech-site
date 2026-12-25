@@ -2,7 +2,7 @@
 
 The website of MounTech Solution — Tech Consulting, Applied AI & Research, MounTech Academy and the MLDSN Nepal community.
 
-The whole site is a single self-contained file, `index.html` (HTML, CSS and vanilla JavaScript, no build step). Open it in a browser to view it locally, or serve the repository root with any static host (GitHub Pages, Netlify, Cloudflare Pages).
+The site is one file, `index.html` (HTML, CSS and vanilla JavaScript, no build step), plus the citizenship certificate demo in `demo/citizenship/`. Serve the repository root with any static host (GitHub Pages, Netlify, Cloudflare Pages) or locally with `python3 -m http.server`; opened directly as a file, the page works but that demo does not.
 
 ## Pages
 
@@ -14,6 +14,10 @@ The whole site is a single self-contained file, `index.html` (HTML, CSS and vani
 - **About** — vision, mission and executive team
 
 The sample certificate, medical bill and shipment used in the demos are synthetic.
+
+## Citizenship certificate demo
+
+`demo/citizenship/` is copied from `browser/` in [nepali-citizenship-extraction](https://github.com/jparajuli/nepali-citizenship-extraction), where it is tested. Make changes there and copy them here. Photos are read in the visitor's browser; nothing is uploaded.
 
 ## Courses and enrolment
 

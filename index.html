@@ -713,7 +713,6 @@ h1,h2,h3,h4{font-family:var(--f-disp);letter-spacing:-.02em;text-wrap:balance;li
 .ar-ul b,.ar-use b{color:var(--text)}
 .ar-use{font-size:.82rem;color:var(--muted);background:var(--bg3);border-radius:8px;padding:10px 12px;line-height:1.6}
 .ar-item .pii-demo{background:var(--bg3)}
-.ar-dev{font-family:'Noto Sans Devanagari',var(--f-mono);line-height:1.7}
 .pii-input{width:100%;box-sizing:border-box;resize:vertical}
 .ar-pre{white-space:pre;overflow-x:auto;font-size:.72rem;line-height:1.6}
 .ar-out>.ar-warn{font-size:.82rem}
@@ -1147,6 +1146,8 @@ h1,h2,h3,h4{letter-spacing:-.012em;font-weight:600}
 .footer-links a,.footer-links button,#footer [style*="color:#64748B"],.footer-desc,.footer-copy,.footer-bar-links a{color:#B9CFE2!important}
 .footer-links a:hover,.footer-links button:hover,.footer-bar-links a:hover{color:#fff!important}
 </style>
+<link rel="stylesheet" href="demo/citizenship/demo.css">
+<script type="module" src="demo/citizenship/demo.js"></script>
 </head>
 <body>
 
@@ -1566,23 +1567,7 @@ h1,h2,h3,h4{letter-spacing:-.012em;font-weight:600}
            <a class="work-link" style="display:inline-block;margin-top:12px" href="https://github.com/jparajuli/nepali-citizenship-extraction" target="_blank" rel="noopener">View project on GitHub</a>
          </div>
          <div class="pii-demo">
-           <div class="pii-label">Try it · synthetic sample certificate (OCR text)</div>
-           <textarea class="pii-input ar-dev" id="czIn" rows="11" spellcheck="false">नेपाल सरकार
-नागरिकताको प्रमाणपत्र
-ना.प्र.नं.: २७-०१-७५-०४५२१
-नाम थर: सीता कुमारी श्रेष्ठ
-लिङ्ग: महिला
-जन्म स्थान: जिल्ला ललितपुर, ललितपुर महानगरपालिका, वडा नं. ५
-स्थायी बासस्थान: जिल्ला ललितपुर, गोदावरी नगरपालिका, वडा नं. ३
-जन्म मिति: साल २०५५ महिना ०४ गते १२
-बाबुको नाम थर: राम बहादुर श्रेष्ठ
-आमाको नाम थर: गीता श्रेष्ठ
-जारी मिति: २०७५/०६/१८</textarea>
-           <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center">
-             <button class="btn-sm" onclick="runCitizen()">Extract fields</button>
-             <label class="ar-chk"><input type="checkbox" id="czMask" onchange="runCitizen()">Mask identifiers</label>
-           </div>
-           <div id="czOut" class="ar-out" hidden></div>
+           <div data-citizenship-demo><noscript>The demo needs JavaScript.</noscript></div>
          </div>
        </div>
      </div>
@@ -2883,52 +2868,7 @@ tickTele(); setInterval(tickTele,2500);
 function arJump(id){
   setTimeout(()=>{const el=document.getElementById(id);if(el){el.classList.add('vis');el.scrollIntoView({behavior:'smooth',block:'start'});}},60);
 }
-const DEVD='०१२३४५६७८९';
-function dev2lat(s){return (s||'').replace(/[०-९]/g,d=>DEVD.indexOf(d));}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-function bsToAdApprox(y,m,d){
-  // approximate: 1 Baisakh ≈ 14 April of (BS−57); average month lengths
-  const ml=[31,31,32,31,31,30,30,29,30,29,30,30];
-  let days=d-1; for(let i=0;i<m-1;i++)days+=ml[i];
-  const dt=new Date(Date.UTC(y-57,3,14)); dt.setUTCDate(dt.getUTCDate()+days);
-  return dt.toISOString().slice(0,10);
-}
-function runCitizen(){
-  const t=document.getElementById('czIn').value, mask=document.getElementById('czMask').checked;
-  const g=re=>{const m=t.match(re);return m?m[1].trim():''};
-  const sexMap={'महिला':'Female','पुरुष':'Male','अन्य':'Other'};
-  const no=g(/ना\.?\s*प्र\.?\s*नं\.?\s*[:：]?\s*([०-९0-9\-\/]+)/);
-  const name=g(/नाम\s*थर\s*[:：]\s*(.+)/), sex=g(/लिङ्ग\s*[:：]\s*(\S+)/);
-  const birth=g(/जन्म\s*स्थान\s*[:：]\s*(.+)/), perm=g(/स्थायी\s*बासस्थान\s*[:：]\s*(.+)/);
-  const dob=t.match(/जन्म\s*मिति\s*[:：]?\s*साल\s*([०-९0-9]{4})\s*महिना\s*([०-९0-9]{1,2})\s*गते\s*([०-९0-9]{1,2})/);
-  const fa=g(/बाबुको\s*नाम\s*थर\s*[:：]\s*(.+)/), mo=g(/आमाको\s*नाम\s*थर\s*[:：]\s*(.+)/);
-  const iss=t.match(/जारी\s*मिति\s*[:：]\s*([०-९0-9]{4})[\/\-.]([०-९0-9]{1,2})[\/\-.]([०-९0-9]{1,2})/);
-  const dist=s=>{const m=(s||'').match(/जिल्ला\s*([^\s,]+)/);return m?m[1]:''};
-  const ward=s=>{const m=(s||'').match(/वडा\s*नं\.?\s*([०-९0-9]+)/);return m?dev2lat(m[1]):''};
-  const pad=n=>String(n).padStart(2,'0');
-  let dobBS='',dobAD='',issBS='',dy=0,iy=0;
-  if(dob){dy=+dev2lat(dob[1]);const m=+dev2lat(dob[2]),d=+dev2lat(dob[3]);dobBS=`${dy}-${pad(m)}-${pad(d)} BS`;dobAD='≈ '+bsToAdApprox(dy,m,d)+' AD';}
-  if(iss){iy=+dev2lat(iss[1]);const m=+dev2lat(iss[2]),d=+dev2lat(iss[3]);issBS=`${iy}-${pad(m)}-${pad(d)} BS`;}
-  let noL=dev2lat(no);
-  if(mask&&noL)noL=noL.replace(/\d(?=[\d\-]*\d{4}$)/g,'•');
-  const rows=[
-    ['Certificate no.',no,noL],['Full name',name,''],['Sex',sex,sexMap[sex]||''],
-    ['Birth district',dist(birth),birth?'Ward '+ward(birth):''],['Permanent address',perm,perm?dist(perm)+', ward '+ward(perm):''],
-    ['Date of birth',dob?dob[0].replace(/^जन्म\s*मिति\s*[:：]?\s*/,''):'',mask&&dobBS?'••••-••-•• BS':(dobBS+(dobAD?' · '+dobAD:''))],
-    ["Father's name",fa,''],["Mother's name",mo,''],['Issue date',iss?iss[0].replace(/^जारी\s*मिति\s*[:：]\s*/,''):'',issBS]
-  ];
-  const shown=r=>mask&&(r[0]==='Certificate no.'||r[0]==='Date of birth')?'<span style="color:var(--muted)">masked</span>':esc(r[1]||'—');
-  let html='<table><thead><tr><th>Field</th><th>Read (Devanagari)</th><th>Normalised</th></tr></thead><tbody>'+
-    rows.map(r=>`<tr><td>${r[0]}</td><td class="dv">${r[1]?shown(r):'<span class="ar-bad">not found</span>'}</td><td class="n">${esc(r[2]||'')}</td></tr>`).join('')+'</tbody></table>';
-  const found=rows.filter(r=>r[1]).length;
-  const checks=[];
-  checks.push(/^\d{2}-\d{2}-\d{2}-\d{4,6}$/.test(dev2lat(no))?['ok','Certificate number matches district-office format (DD-DD-YY-NNNNN)']:['warn','Certificate number format unusual — send to reviewer']);
-  if(dy&&iy)checks.push(iy-dy>=16?['ok',`Age at issue ${iy-dy} years (≥ 16 for citizenship by descent)`]:['bad',`Age at issue ${iy-dy} years — below 16, flag for review`]);
-  checks.push(dist(birth)&&dist(perm)?['ok','Birth and permanent districts recognised']:['warn','District missing — check scan']);
-  checks.push([found===rows.length?'ok':'warn',`${found}/${rows.length} fields extracted`]);
-  html+='<div class="ar-checks">'+checks.map(c=>`<div class="ar-${c[0]}">${c[0]==='ok'?'✓':c[0]==='warn'?'⚠':'✕'} ${c[1]}</div>`).join('')+'</div>';
-  const o=document.getElementById('czOut');o.innerHTML=html;o.hidden=false;
-}
 const GOAE={'1':80,'3':150,'5':80,'7':160,'8':260,'250':40,'651':253,'3511':90,'410':200};
 const GOAE_PW=0.0582873;
 function deNum(s){return parseFloat(String(s).replace(/\./g,'').replace(',','.'));}
