@@ -102,10 +102,6 @@ body{line-height:1.62;overflow-x:clip}
 .ex-rec dd b{font-weight:inherit;white-space:nowrap}
 .ex-rec dt{color:var(--muted)}.ex-rec dd{margin:0;font-weight:500}
 .ex-rec .look dd span{display:block;font-weight:400;font-size:.9rem;color:var(--flag)}
-.ex-plain{background:var(--bg3);border-radius:var(--radius);padding:clamp(20px,3vw,32px) clamp(20px,3vw,32px) 60px}
-.ex-plain h2{font-size:1.02rem;font-weight:600;margin-bottom:12px}
-.ex-plain svg{display:block;width:100%;height:auto}
-.ex-plain p{color:var(--sub);font-size:.97rem}
 .ex-note{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:0 18px;justify-content:space-between;align-items:center;color:var(--muted);font-size:.9rem}
 .lines{list-style:none;padding:0}
 .lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:11px 0;border-top:1px solid var(--rule);font-size:.96rem}
@@ -245,6 +241,28 @@ body{line-height:1.62;overflow-x:clip}
 .pillar-tabs{justify-content:flex-start}
 .ptab.on,.filt.on{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}
 
+/* Pictures. Every one shows the real subject or is marked as a sample. See DESIGN.md. */
+.band{margin:0;background:var(--bg3)}
+.band img{width:100%;height:clamp(240px,36vw,540px);object-fit:cover;object-position:62% 55%}
+.band figcaption,.fig figcaption{color:var(--muted);font-size:.9rem;padding-top:12px}
+.fig{margin:0}
+.fig img{width:100%;height:auto;border-radius:var(--radius)}
+.fig.strip{margin:0 0 32px}.fig.strip img{height:clamp(200px,28vw,380px);object-fit:cover}
+.fig.strip.whole img{height:auto}
+.fig.half{max-width:620px;margin-bottom:28px}
+.sat{position:relative}
+.pin{position:absolute;transform:translate(-14px,-50%);display:flex;align-items:center;gap:7px;padding:4px 11px 4px 8px;border-radius:14px;background:#0f2c49;color:#fff;font-size:.9rem;font-weight:600;line-height:1.3}
+.pin::before{content:"";width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #6fcf9a}
+.job{overflow:hidden}
+.job>img{margin:calc(-1*clamp(22px,2.2vw,28px)) calc(-1*clamp(22px,2.2vw,28px)) 22px;width:calc(100% + 2*clamp(22px,2.2vw,28px));max-width:none;height:auto;aspect-ratio:8/5;object-fit:cover;border-bottom:1px solid var(--rule)}
+.lead-job .rec{padding-top:0}
+.lead-job .rec>img{display:block;width:calc(100% + 2*clamp(24px,4vw,52px));max-width:none;height:auto;margin:0 calc(-1*clamp(24px,4vw,52px)) 28px}
+.topics a{grid-template-columns:132px minmax(0,1fr) 16px;align-items:center}
+.topics img{grid-row:1/3;width:132px;height:88px;object-fit:cover;border-radius:var(--radius-s)}
+.topics h3{align-self:end}.topics p{grid-column:2;align-self:start}.topics .go{grid-column:3;grid-row:1/3}
+.vals{margin-top:36px}
+.credits{max-width:none!important;margin-top:36px!important;font-size:.85rem!important;color:#a9bccd}
+
 /* 12. Phones and tablets */
 @media(max-width:980px){
   .area,.area.wide{grid-column:span 3}
@@ -257,7 +275,7 @@ body{line-height:1.62;overflow-x:clip}
 @media(max-width:640px){
   .areas,.jobs,.people{grid-template-columns:minmax(0,1fr)}
   .area,.area.wide{grid-column:auto}
-  .topics a{grid-template-columns:minmax(0,1fr) 16px}.topics p{grid-column:1/-1;grid-row:2}
+  .topics a{grid-template-columns:96px minmax(0,1fr)}.topics img{width:96px;height:72px;grid-row:1}.topics h3{align-self:center}.topics p{grid-column:1/-1}.topics .go{display:none}
 }
 
 /* 13. Motion. Content is only hidden while the script is running to reveal it. */

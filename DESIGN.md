@@ -65,3 +65,25 @@ Sections fade up 12px once. Arrows move 4px and borders darken on hover. Pointin
 
 - Edit the next event on both Home (`#nextEvent`, with its `data-start`) and Community.
 - Page links are `#consulting`, `#research`, `#documents`, `#customs`, `#academy`, `#community` and `#about`. Add `data-jump="section-id"` to open a page at a section, or `data-pillar` for an Academy programme.
+
+## Pictures
+
+Every picture shows the real subject, or is a sample that says it is one. No stock photos, no generated scenes. If a picture could sit on any other company's site, leave it out.
+
+| File in `assets/pictures` | What it is | Source |
+| --- | --- | --- |
+| `karnali`, `karnali-wide` | Karnali river at Chisapani, 28 November 2025 | Copernicus Sentinel-2 |
+| `imja`, `imja-wide` | Imja glacial lake, 17 December 2024 | Copernicus Sentinel-2 |
+| `kulekhani` | Kulekhani hydropower reservoir, 25 November 2025 | Copernicus Sentinel-2 |
+| `kathmandu`, `kathmandu-wide` | Kathmandu and Lalitpur, 17 December 2024 | Copernicus Sentinel-2 |
+| `customs` | The papers of the "Phones and solar panels" sample in `demo/customs/results.json`; the amber marks are the differences the prototype recorded | Drawn from the sample |
+| `certificate` | Sample certificate from the citizenship demo, invented person | `demo/citizenship/samples/tilted.jpg` |
+| `bill` | The sample German bill on the research page, invented patient | Drawn from the sample |
+| `sympsay` | Screens from SympSay's public page, with its sample notes | Screen capture |
+| `speech` | Spectrogram of "meeting ma decision bhayo", synthetic voice | eSpeak NG |
+| `covid` | New confirmed cases a day in Nepal, 7-day average | Johns Hopkins CSSE, CC BY 4.0 |
+| `sovereign` | The word Nepali, split into its written syllables | Type |
+
+The footer skyline is the Himalaya from Nagarkot, worked out from Mapzen elevation tiles. The credits line in the footer must stay while these pictures are used.
+
+Save new pictures as WebP, 960 by 600 for cards, with alt text that says what is shown. Real photos of workshops, the team and the office are the best next addition.
