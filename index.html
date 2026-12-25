@@ -1145,6 +1145,30 @@ h1,h2,h3,h4{letter-spacing:-.012em;font-weight:600}
 [data-theme="dark"] .btn-ghost:hover{border-color:#7DD3FC;color:#7DD3FC}
 .footer-links a,.footer-links button,#footer [style*="color:#64748B"],.footer-desc,.footer-copy,.footer-bar-links a{color:#B9CFE2!important}
 .footer-links a:hover,.footer-links button:hover,.footer-bar-links a:hover{color:#fff!important}
+/* Nepali documents page */
+.dc-intro{max-width:760px}.dc-intro .lead{margin-top:14px}
+.dc-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.dc-ba{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;margin-top:44px;align-items:start}
+.dc-ba figure{margin:0;min-width:0}
+.dc-ba figcaption{font-weight:600;margin-bottom:10px}
+.dc-ba img{display:block;width:100%;height:auto;border-radius:var(--radius)}
+.dc-rec{margin:0;border-top:1px solid var(--rule)}
+.dc-rec>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:2px 14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.dc-rec dt{color:var(--muted)}.dc-rec dd{margin:0;font-weight:600}
+.dc-rec .look{--look:#8a5300;background:rgba(217,119,6,.1);padding:14px;border-radius:0 0 var(--radius) var(--radius);border-bottom:0}
+:root[data-theme="dark"] .dc-rec .look{--look:#f0b65a}
+.dc-rec .look span{display:block;font-weight:400;font-size:.88rem;color:var(--look);margin-top:4px}
+.dc-rows{margin-top:28px;border-top:1px solid var(--rule)}
+.dc-rows>div{display:grid;grid-template-columns:220px minmax(0,1fr);gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.dc-rows p{margin:6px 0 0;max-width:680px;color:var(--sub)}
+.dc-rows .dc-state{margin:2px 0 0;font-weight:600;font-size:.9rem;color:var(--muted)}
+.dc-rows .dc-state.on{color:var(--green-l)}
+.dc-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:28px}
+.dc-nums b{font-size:1.35rem;line-height:1.25;color:var(--text)}
+.dc-nums p{margin:8px 0 0;color:var(--sub)}
+.dc-a{color:var(--ink-accent);text-decoration:underline;text-underline-offset:3px}
+#dc-try .ar-ul{list-style:none;padding:0}
+@media(max-width:760px){.dc-ba,.dc-nums{grid-template-columns:minmax(0,1fr)}.dc-rows>div,.dc-rec>div{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="demo/citizenship/demo.css">
 <script type="module" src="demo/citizenship/demo.js"></script>
@@ -1287,7 +1311,7 @@ h1,h2,h3,h4{letter-spacing:-.012em;font-weight:600}
             <h3>Reading Nepali citizenship certificates</h3>
             <p>Takes a phone photo of a नागरिकताको प्रमाणपत्र and returns the certificate number, names, address and Bikram Sambat dates as checked, structured data for KYC and onboarding.</p>
           </div>
-          <button class="work-link" onclick="showPage('airesearch');arJump('ar-citizen')">Try the demo</button>
+          <button class="work-link" onclick="showPage('documents');arJump('dc-try')">Try the demo</button>
         </article>
         <article class="work">
           <div class="work-meta"><span class="work-kind">Document AI, German</span><span class="work-where">Insurers and claims teams</span></div>
@@ -1554,22 +1578,8 @@ h1,h2,h3,h4{letter-spacing:-.012em;font-weight:600}
          <div><div class="ar-tag">Devanagari · Information retrieval</div><h3 class="ar-title">Nepali citizenship certificate extraction</h3></div>
          <div class="ar-stack">Devanagari OCR · Layout parsing · NER · BS date normalisation · On-premise</div>
        </div>
-       <div class="g2 ar-cols">
-         <div>
-           <p class="ar-p">The नागरिकताको प्रमाणपत्र is the identity document behind almost every bank account, SIM card, land transaction and government service in Nepal. It is usually handwritten or typed in Devanagari, uses Nepali numerals and Bikram Sambat dates, and arrives as a phone photo. Manual data entry is slow and error-prone.</p>
-           <ul class="ar-ul">
-             <li><b>Reads</b> both sides: certificate number, full name, sex, place of birth, permanent address (district, municipality, ward), date of birth, father’s and mother’s names, issuing office and issue date.</li>
-             <li><b>Normalises</b> Nepali digits (०–९) to Latin, Bikram Sambat dates to a standard format with AD conversion, and district names to official spellings.</li>
-             <li><b>Validates</b> fields against each other (district vs. issuing office, date ranges) and flags low-confidence fields for review.</li>
-             <li><b>Protects</b> personal data: runs fully on-premise, with optional masking of identifiers before data leaves the KYC team.</li>
-           </ul>
-           <div class="ar-use"><b>Used for:</b> bank & cooperative KYC · telecom onboarding · land & revenue offices · social-security enrolment</div>
-           <a class="work-link" style="display:inline-block;margin-top:12px" href="https://github.com/jparajuli/nepali-citizenship-extraction" target="_blank" rel="noopener">View project on GitHub</a>
-         </div>
-         <div class="pii-demo">
-           <div data-citizenship-demo><noscript>The demo needs JavaScript.</noscript></div>
-         </div>
-       </div>
+       <p class="ar-p" style="max-width:760px">Banks, cooperatives and public offices still hold citizenship certificates on paper. The reader takes a photo of a printed or typed one, fills in the record with Bikram Sambat and AD dates, and marks what a person should check. It runs on your own computers.</p>
+       <button class="btn btn-primary" onclick="showPage('documents');arJump('dc-try')">Try the demo</button>
      </div>
 
      <!-- German medical bills -->
@@ -1809,6 +1819,96 @@ Rechnungsbetrag:                                                     62,91 €</
    </div>
  </section>
  <div id="contact-airesearch"></div>
+</div>
+
+<!-- ═══════════ DOCUMENTS ═══════════ -->
+<div class="page" id="page-documents">
+ <section class="section dc-hero">
+   <div class="wrap">
+     <div class="dc-intro">
+       <span class="eyebrow">Nepali documents</span>
+       <h1 class="h1">Old Nepali paper, turned into records you can check</h1>
+       <p class="lead">We read worn and typed Nepali documents, fill in the record, and mark each value the reader isn’t sure of, so your staff check those instead of retyping everything.</p>
+       <div class="dc-btns">
+         <button class="btn btn-primary" onclick="docTest()">Test it on 50 of your documents</button>
+         <button class="btn btn-ghost" onclick="arJump('dc-try')">Try the demo</button>
+       </div>
+     </div>
+     <div class="dc-ba">
+       <figure>
+         <figcaption>The paper</figcaption>
+         <img src="demo/citizenship/samples/worn.jpg" width="1950" height="1372" loading="lazy" alt="Photo of an invented older citizenship certificate, typed in Nepali on dotted lines, with a stamp and a signature across it">
+       </figure>
+       <figure>
+         <figcaption>The record</figcaption>
+         <dl class="dc-rec">
+           <div><dt>Full name</dt><dd lang="ne">विष्णु प्रसाद अधिकारी</dd></div>
+           <div><dt>Date of birth</dt><dd>2038-08-16 BS (1981-12-01 AD)</dd></div>
+           <div><dt>Permanent address</dt><dd>Lalitpur, Thecho, Ward 3</dd></div>
+           <div class="look"><dt>Place of birth</dt><dd>Lalitpur, Lele, Ward 2<span>Needs a person: the readings differ. The paper says ward 6.</span></dd></div>
+         </dl>
+       </figure>
+     </div>
+     <p class="ar-note">Four of the ten fields, as our reader returned them. The person is invented. We chose this photo because the reader gets a number wrong and flags it.</p>
+   </div>
+ </section>
+
+ <section class="section" id="dc-try" style="scroll-margin-top:60px">
+   <div class="wrap g2 ar-cols">
+     <div>
+       <h2 class="h2">See what it does when it isn’t sure</h2>
+       <p class="ar-p" style="margin-top:14px">Pick the older, worn certificate. The ward number in the place of birth comes back wrong, and flagged. Compare it with the picture, type the right number and confirm.</p>
+       <ul class="ar-ul">
+         <li><b>Dates</b> are read in Bikram Sambat and converted to AD.</li>
+         <li><b>Villages</b> that were merged in 2073 BS are recognised, not only today’s municipalities.</li>
+         <li><b>Fields are compared</b> with each other, such as the issuing office with the home district.</li>
+       </ul>
+     </div>
+     <div class="pii-demo"><div data-citizenship-demo><noscript>The demo needs JavaScript.</noscript></div></div>
+   </div>
+ </section>
+
+ <section class="section">
+   <div class="wrap">
+     <h2 class="h2">What we can read, and what we want to build next</h2>
+     <div class="dc-rows">
+       <div><p class="dc-state on">Works today</p><div><h3 class="h3">Citizenship certificates</h3><p>Printed and typed certificates, old and new layouts. For member files at cooperatives, older customer files at banks, and archives. It doesn’t detect forgeries or check a government register, and handwriting isn’t reliable yet.</p></div></div>
+       <div><p class="dc-state">Looking for a pilot partner</p><div><h3 class="h3">Customs papers</h3><p>Compare the invoice, packing list and Letter of Credit, and list what doesn’t match before the declaration is filed. For customs brokers and importers.</p></div></div>
+       <div><p class="dc-state">Looking for a pilot partner</p><div><h3 class="h3">Land and municipal archives</h3><p>Make old registers searchable by name, place and year, with the original page always one click away. Staff make every decision about ownership. Many registers are handwritten, so we would start with a small trial.</p></div></div>
+     </div>
+   </div>
+ </section>
+
+ <section class="section">
+   <div class="wrap">
+     <h2 class="h2">How well it works so far</h2>
+     <div class="dc-nums">
+       <div><b>About 95 in 100</b><p>fields read correctly on invented certificates in the two harder layouts: 32 typed and 28 overprinted.</p></div>
+       <div><b>Fewer than 1 in 100</b><p>fields were wrong without being flagged in the same tests.</p></div>
+       <div><b>Not measured yet</b><p>on real certificates. We have tuned it on two, and expect lower results and more flags. That is what a test on your documents is for.</p></div>
+     </div>
+     <p class="ar-p" style="margin-top:22px">The code and the way we measured are <a class="dc-a" href="https://github.com/jparajuli/nepali-citizenship-extraction" target="_blank" rel="noopener">public on GitHub</a>, so your own technical staff can check them.</p>
+   </div>
+ </section>
+
+ <section class="section">
+   <div class="wrap g2">
+     <div>
+       <h2 class="h2">Your documents stay with you</h2>
+       <p class="ar-p" style="margin-top:14px">The demo on this page reads photos inside your browser and doesn’t upload them. For your office, the reader runs on your own computer and needs no cloud service. Personal details can be masked before a record is shared.</p>
+     </div>
+     <div>
+       <h2 class="h2">Test it on 50 of your documents</h2>
+       <ol class="ar-ul" style="margin-top:14px">
+         <li>You choose 50 typical documents that you are allowed to use, including bad ones.</li>
+         <li>We run the reader at your office, on your computer. No copies leave with us.</li>
+         <li>You get the share it read correctly, the share it flagged, any mistakes it missed, and the time per document compared with typing.</li>
+       </ol>
+       <button class="btn btn-primary" onclick="docTest()">Ask for a test</button>
+     </div>
+   </div>
+ </section>
+ <div id="contact-documents"></div>
 </div>
 
 <!-- ═══════════ ACADEMY PAGE ═══════════ -->
@@ -2408,7 +2508,7 @@ Rechnungsbetrag:                                                     62,91 €</
      <p>Research projects described here, including our work on early warning, speech recognition, data centres and sovereign AI, are research in progress. They are not finished products and carry no guarantee of results.</p>
 
      <h2>The demos</h2>
-     <p>The demos on the Applied AI page run in your browser on synthetic sample data. They show how a system works. Do not use their output for a real identity check, insurance claim or customs declaration, and do not paste real personal documents into them.</p>
+     <p>The demos on this website run in your browser and use invented sample data. They show how a system works. Do not use their output for a real identity check, insurance claim or customs declaration. The citizenship certificate demo can also read a photo you choose. The photo is read on your device and is not sent to us. Only use a certificate that is yours or that you have permission to use. Do not paste real personal documents into the other demos.</p>
 
      <h2>Acceptable use</h2>
      <p>Please do not misuse the website: for example by sending spam or harmful code through the forms, trying to break into or overload the site, or copying the site to pass it off as your own.</p>
@@ -2513,7 +2613,7 @@ Rechnungsbetrag:                                                     62,91 €</
        <div class="footer-links">
          <button onclick="showPage('consulting')">IT Strategy &amp; Advisory</button>
          <button onclick="showPage('consulting')">Security &amp; Compliance</button>
-         <button onclick="showPage('airesearch');arJump('ar-citizen')">Document AI</button>
+         <button onclick="showPage('documents')">Nepali documents</button>
          <button onclick="showPage('airesearch');arJump('ar-hs')">HS Code Agents</button>
          <button onclick="showPage('airesearch');arJump('ar-research')">Research</button>
        </div>
@@ -2579,10 +2679,12 @@ function showPage(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page-'+id).classList.add('active');
   document.querySelectorAll('.nav-links button').forEach(b=>b.classList.remove('on'));
-  const nb=document.getElementById('nl-'+id);
+  const nb=document.getElementById('nl-'+(id==='documents'?'airesearch':id));
   if(nb)nb.classList.add('on');
   window.scrollTo({top:0,behavior:'instant'});
   curPage=id;
+  // The documents page has its own link to share: mountech.com.np/#documents
+  if((id==='documents')!==(location.hash==='#documents'))history.replaceState(null,'',id==='documents'?'#documents':location.pathname+location.search);
   injectContact(id);
   if(id==='academy')renderCourses();
   initReveal();
@@ -2865,6 +2967,13 @@ function tickTele(){
 tickTele(); setInterval(tickTele,2500);
 
 /* ── Applied AI & Research demos ── */
+function docTest(){
+  scrollContact();
+  const c=document.getElementById('contact-documents');
+  selTopic([...c.querySelectorAll('.topic-chip')].find(x=>x.textContent==='Applied AI'),'Applied AI');
+  const m=c.querySelector('textarea');
+  if(!m.value)m.value='We would like to test the reader on 50 of our documents.\nKind of document: \nRoughly how many we handle: ';
+}
 function arJump(id){
   setTimeout(()=>{const el=document.getElementById(id);if(el){el.classList.add('vis');el.scrollIntoView({behavior:'smooth',block:'start'});}},60);
 }
@@ -3173,7 +3282,7 @@ function dmRoute(){
 }
 renderDomain();
 window.addEventListener('hashchange',dmRoute);
-function legalRoute(){const m=(location.hash||'').match(/^#(privacy|terms)$/);if(m)showPage(m[1]);}
+function legalRoute(){const m=(location.hash||'').match(/^#(privacy|terms|documents)$/);if(m)showPage(m[1]);}
 window.addEventListener('hashchange',legalRoute);
 
 /* ── Courses from MounTech Academy ──
@@ -3327,7 +3436,7 @@ async function submitContact(e){
 const HP=[
  {tag:'Document AI · Devanagari',title:'Citizenship certificate → clean data',
   inp:'<span class="dv">ना.प्र.नं.: २७-०१-७५-०४५२१<br>जन्म मिति: साल २०५५ महिना ०४ गते १२</span>',
-  out:'<b>certificate_no</b> 27-01-75-04521<br><b>dob_bs</b> 2055-04-12<br><b>dob_ad</b> ≈ 1998-07-28',link:'ar-citizen',cta:'Try the extractor'},
+  out:'<b>certificate_no</b> 27-01-75-04521<br><b>dob_bs</b> 2055-04-12<br><b>dob_ad</b> ≈ 1998-07-28',page:'documents',link:'dc-try',cta:'Try the extractor'},
  {tag:'Disaster AI · Early warning',title:'River gauge reading → flood alert',
   inp:'Karnali @ Chisapani<br>level 10.9 m ▲ rising<br>danger mark 10.8 m',
   out:'<b>status</b> DANGER<br><b>alert</b> CAP warning in Nepali<br><b>to</b> SMS · siren · radio',link:'ar-disaster',cta:'See the early-warning research'},
@@ -3341,7 +3450,7 @@ function hpShow(i){
   hpI=(i+HP.length)%HP.length; const s=HP[hpI];
   card.querySelector('.hp-slide').outerHTML=`<div class="hp-slide" aria-live="polite"><div class="hp-tag">${s.tag}</div><div class="hp-title">${s.title}</div>
    <div class="hp-io"><div class="hp-in"><span class="hp-lbl">Input · example</span>${s.inp}</div><div class="hp-arrow">→</div><div class="hp-out"><span class="hp-lbl">Output</span>${s.out}</div></div>
-   <button class="hp-link" onclick="showPage('airesearch');arJump('${s.link}')">${s.cta}</button></div>`;
+   <button class="hp-link" onclick="showPage('${s.page||'airesearch'}');arJump('${s.link}')">${s.cta}</button></div>`;
   card.querySelectorAll('.hp-dots button').forEach((b,j)=>b.setAttribute('aria-selected',j===hpI?'true':'false'));
 }
 function hpStart(){clearInterval(hpT);if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;hpT=setInterval(()=>{if(!document.hidden&&document.getElementById('page-home').classList.contains('active'))hpShow(hpI+1);},6000);}
