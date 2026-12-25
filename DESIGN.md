@@ -72,7 +72,9 @@ Lives in `demo/forecast` and opens at `#forecast`. Everything runs in the visito
 
 - `engine.js` holds the methods. Add new Dashain and Laxmi Puja dates to `FESTIVALS` each year, once announced.
 - `text.js` holds every phrase in English and Nepali. `app.js` is the page, `charts.js` draws, `dash.css` styles.
-- `data.json`: the shop and the hourly electricity demand are invented and must stay labelled as sample data. Real parts: Kathmandu temperatures (NOAA GSOD, station 44454), COVID-19 cases (Johns Hopkins University, CC BY 4.0).
+- `data.json`: the shop and the hourly electricity demand are invented and must stay labelled as sample data. The real part is Kathmandu temperatures (NOAA GSOD, station 44454).
+- `dengue.json`: reported cases by district and month, January 2022 to November 2024 (OpenDengue V1.3, CC BY 4.0). December 2024 is left out because its district data is incomplete. `dengue-engine.js` ranks districts, `dengue.js` draws the tab. Always call it a demonstration until current data is connected.
+- The district map must show Nepal’s official 2020 boundary, with Limpiyadhura, Lipulekh and Kalapani in Darchula. Many public map files don’t. Licence in `MAP-LICENSE.txt`.
 - Charts use two colours, blue for what happened and green for the forecast. Amber circles mark unusual days.
 
 ## Pictures

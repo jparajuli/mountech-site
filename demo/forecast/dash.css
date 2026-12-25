@@ -104,3 +104,27 @@
 .pw-list{margin:0;padding-left:20px;list-style:disc;color:var(--sub)}.pw-list li{margin-bottom:9px}
 @media(max-width:900px){.pw-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.pw-w thead{display:none}.pw-w tr,.pw-w :is(th,td){display:block}.pw-w tr{padding:14px 0;border-bottom:1px solid var(--rule)}.pw-w :is(th,td){border:0;padding:2px 0}}
+/* Dengue tab */
+.dg-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0 20px;align-items:start}
+#dg-map svg{width:100%;height:auto;display:block}
+#dg-map path{stroke:var(--bg2);stroke-width:1.5;cursor:pointer;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#dg-map path.on{stroke:var(--flag);stroke-width:2}
+#dg-map path.sel{stroke:var(--text);stroke-width:3}
+#dg-map text{font-weight:700;text-anchor:middle;fill:var(--text);stroke:var(--bg2);paint-order:stroke;stroke-linejoin:round;pointer-events:none}
+.fd .b0{fill:var(--h0)}.fd .b1{fill:color-mix(in oklab,var(--h1) 20%,var(--h0))}.fd .b2{fill:color-mix(in oklab,var(--h1) 40%,var(--h0))}.fd .b3{fill:color-mix(in oklab,var(--h1) 60%,var(--h0))}.fd .b4{fill:color-mix(in oklab,var(--h1) 80%,var(--h0))}.fd .b5{fill:var(--h1)}
+.dg-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:.84rem;color:var(--muted)}
+.dg-leg span{display:inline-flex;align-items:center;gap:6px}
+.dg-leg i{width:16px;height:12px;border-radius:2px;border:1px solid var(--rule)}
+.dg-leg .b0{background:var(--h0)}.dg-leg .b1{background:color-mix(in oklab,var(--h1) 20%,var(--h0))}.dg-leg .b2{background:color-mix(in oklab,var(--h1) 40%,var(--h0))}.dg-leg .b3{background:color-mix(in oklab,var(--h1) 60%,var(--h0))}.dg-leg .b4{background:color-mix(in oklab,var(--h1) 80%,var(--h0))}.dg-leg .b5{background:var(--h1)}.dg-leg .on{border:2px solid var(--flag)}
+.dg-list .fd-t{margin-top:10px;font-size:.88rem}.dg-list .fd-t :is(th,td){padding:4px 6px}.dg-list .fd-t :is(th,td):first-child{padding-left:0}.dg-list .fd-t :is(th,td):last-child{padding-right:0}
+.dg-list td{white-space:nowrap}.dg-list tr.on td{background:color-mix(in oklab,var(--accent) 9%,transparent)}
+.dg-b{background:none;border:0;padding:6px 0;min-height:36px;text-align:left;cursor:pointer;font-weight:600!important;white-space:normal}.dg-b:hover{text-decoration:underline;text-underline-offset:3px}.dg-b span{display:inline-block;min-width:20px;color:var(--muted);font-weight:400}
+.dg-tag{color:var(--flag);font-weight:600}
+.dg-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 18px;align-items:end;margin:6px 0 16px}
+.dg-in input{width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg)}
+.fd-cap{caption-side:top;text-align:left;color:var(--sub);padding-bottom:8px}
+.dg-lim{margin-top:8px;font-size:.92rem}.fd .dg-scroll{grid-template-columns:minmax(0,1fr)}
+@media(max-width:1000px){.dg-main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.dg-b{min-height:44px}.fd-o .fd-cap{display:block}.dg-scroll .fd-t{font-size:.82rem}.dg-scroll .fd-t :is(th,td){padding:7px 5px}}
+.fd-ch>.fd-seg{align-self:start}
+@media(max-width:380px){.dg-list .fd-t{font-size:.76rem}.dg-list .fd-t :is(th,td){padding:4px 3px}.dg-list.fd-card{padding-inline:10px}.dg-b span{min-width:15px}}

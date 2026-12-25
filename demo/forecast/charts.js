@@ -7,7 +7,7 @@ export function ticks(lo, hi, n = 4) {
   return out;
 }
 const W = el => Math.max(260, Math.round(el.clientWidth));
-const tip = (el, html, x, y) => {
+export const tip = (el, html, x, y) => {
   let t = el.querySelector(".fd-tip"); if (!t) { t = document.createElement("div"); t.className = "fd-tip"; el.append(t); }
   if (!html) { t.hidden = true; return; }
   t.hidden = false; t.innerHTML = html;

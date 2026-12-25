@@ -1,6 +1,7 @@
 // Forecast dashboard: <div data-forecast></div> plus dash.css and this module. Everything is worked out in the browser.
 import * as F from "./engine.js";
 import { lines, bars, heat, dots, row, esc } from "./charts.js";
+import * as Dg from "./dengue.js";
 import { T, MON, BSM, DAY } from "./text.js";
 
 const root = document.querySelector("[data-forecast]");
@@ -19,7 +20,6 @@ const cached = (k, f) => { if (!memo.has(k)) memo.set(k, f()); return memo.get(k
 
 // ---- The chosen data ---------------------------------------------------------
 function source() {
-  if (S.tab === "covid") return { id: "covid", start: D.covid.start, y: D.covid.y, unit: t("cases"), kind: "real", note: t("covidNote"), festivals: false, step: 5, method: "average", ahead: [7, 10, 14], methods: ["plain", "smoothing", "theta", "average"] };
   if (S.tab === "power") return { id: "power", start: D.power.start, y: D.power.peak, unit: t("mw"), kind: "sample", note: t("powerNote"), festivals: true, step: 7, method: "weather", ahead: [7, 14], methods: ["plain", "average", "weather"] };
   const s = S.own || D.shop, priced = s.items.every(i => i.price > 0), one = s.items[S.item];
   const y = one ? one.y : cached("all" + !!S.own, () => s.items[0].y.map((_, k) => F.sum(s.items.map(i => i.y[k] * (priced ? i.price : 1)))));
@@ -37,12 +37,11 @@ function solveFor(s, h) {
   const end = S.at == null ? s.y.length : Math.min(s.y.length, S.at - s.start + 1);
   return cached([s.id, h, end, S.shift, s.y.length].join(), () => {
     const y = s.y.slice(0, end), pred = run(s, y, h, S.tab === "power" ? S.shift : 0);
-    const tests = cached(["tests", s.id, h, end, s.y.length].join(), () => F.backtest(y, h, o => run(s, y.slice(0, o), h), { step: s.step, count: s.id === "covid" ? 60 : 30, min: s.id === "covid" ? 90 : Math.min(120, Math.max(42, y.length - h * 4)) }));
+    const tests = cached(["tests", s.id, h, end, s.y.length].join(), () => F.backtest(y, h, o => run(s, y.slice(0, o), h), { step: s.step, count: 30, min: Math.min(120, Math.max(42, y.length - h * 4)) }));
     return { end, y, pred, tests, later: s.y.slice(end, end + h) };
   });
 }
 const presets = s => {
-  if (s.id === "covid") return [["latest", null], ["c1", F.day("2021-04-13")], ["c2", F.day("2021-05-08")], ["c3", F.day("2022-01-10")]];
   if (s.id === "power") return [["latest", null], ["pJune", F.day("2025-06-03")], ["pWinter", F.day("2025-01-10")], ["pTihar", F.day("2024-10-27")]];
   if (S.own) return [["latest", null]];
   return [["latest", null], ["beforeDashain", F.day("2026-10-11")], ["beforeTihar", F.day("2026-11-02")]];
@@ -60,12 +59,23 @@ const tile = (l, v, s, cls = "") => `<div class="fd-tile"><span>${l}</span><stro
 const card = (id, title, sub, extra = "", cls = "") => `<section class="fd-card ${cls}"><div class="fd-ch"><div><h4>${title}</h4><p>${sub}</p></div>${extra}</div><div class="fd-plot" id="fd-${id}"></div></section>`;
 const key = (c, l, k = "") => `<span class="fd-key ${k}"><i style="--c:${c}"></i>${l}</span>`;
 
+const header = () => `<div class="fd-top"><div class="fd-tabs" role="group" aria-label="${t("which")}">${["shop", "power", "dengue"].map(k => `<button type="button" data-set="tab" data-v="${k}" aria-pressed="${S.tab === k}">${t(k)}</button>`).join("")}</div>
+    <div class="fd-seg" role="group" aria-label="${t("lang")}"><button type="button" data-set="lang" data-v="0" aria-pressed="${!S.lang}" lang="en">English</button><button type="button" data-set="lang" data-v="1" aria-pressed="${!!S.lang}" lang="ne">नेपाली</button></div></div>`;
+function dengue(keep) {
+  draw = [];
+  if (!Dg.ready()) { root.innerHTML = `${header()}<p class="fd-src" role="status">${t("loading")}</p>`; Dg.load().then(() => { if (S.tab === "dengue") render(); }).catch(e => { console.error(e); if (S.tab === "dengue") root.innerHTML = `${header()}<p class="fd-src">${t("fail")}</p>`; }); return; }
+  const fid = keep && focusId(), v = Dg.view({ root, S, t, num, pct, digits, tile, opt, seg, key, css, render, add: f => { draw.push(f); f(); } });
+  root.innerHTML = `${header()}<p class="fd-src"><b class="real">${t("real")}</b> ${t("dengueNote")}</p>${v.body}`; root.lang = S.lang ? "ne" : "en"; v.charts(); refocus(fid);
+}
+const focusId = () => { const f = root.contains(document.activeElement) ? document.activeElement : null; return f && (f.id || f.dataset.set && `[data-set="${f.dataset.set}"][data-v="${f.dataset.v}"]`); };
+const refocus = fid => { if (fid) (fid[0] === "[" ? root.querySelector(fid) : document.getElementById(fid))?.focus({ preventScroll: true }); };
 function render(keep) {
-  const s = source(); if (!s.ahead.includes(S.h)) S.h = s.ahead.includes(10) ? 10 : s.ahead[s.ahead.length > 2 ? 1 : 0];
+  if (S.tab === "dengue") return dengue(keep);
+  const s = source(); if (!s.ahead.includes(S.h)) S.h = s.ahead[s.ahead.length > 2 ? 1 : 0];
   const h = S.h, R = solveFor(s, h), { y, pred, tests, later, end } = R, p = pred[s.method], d0 = s.start + end, band = F.band(tests, s.method, p);
   const C = { a: css("--act"), f: css("--fc"), m: css("--muted") }; draw = [];
   const unit = s.unit === "NPR" ? S.lang ? "रु." : "NPR" : s.unit, val = v => s.unit === "NPR" ? `${S.lang ? "रु." : "NPR"} ${num(v)}` : `${fmt(v)} ${esc(unit)}`;
-  const focus = keep && root.contains(document.activeElement) ? document.activeElement : null, fid = focus && (focus.id || focus.dataset.set && `[data-set="${focus.dataset.set}"][data-v="${focus.dataset.v}"]`);
+  const fid = keep && focusId();
 
   // headline numbers
   const isP = s.id === "power", of = isP ? F.top : F.sum, [lo, tot, hi] = F.totalBand(tests, s.method, p, h, of), mx = p.indexOf(Math.max(...p)), before = F.sum(y.slice(-h)), cov = F.coverage(tests, s.method, h, s.step, of);
@@ -88,8 +98,7 @@ function render(keep) {
   const htiles = [tile(t(isP ? "avgPk" : "avg"), val(F.mean(hy)), yo == null ? t("noYoy") : `${yo >= 0 ? "+" : "−"}${pct(Math.abs(yo), 1)} ${t("yoy")}`), tile(t("mid"), `${num(q[0])}–${num(q[2])}`, t("midS")), tile(t("top"), val(hy[hm]), dated(h0 + hm)), tile(t("odd"), num(odd.length), s.festivals && fest ? t("oddS", { f: num(fest) }) : t("oddC"))];
 
   root.innerHTML = `
-  <div class="fd-top"><div class="fd-tabs" role="group" aria-label="${t("which")}">${["shop", "power", "covid"].map(k => `<button type="button" data-set="tab" data-v="${k}" aria-pressed="${S.tab === k}">${t(k)}</button>`).join("")}</div>
-    <div class="fd-seg" role="group" aria-label="${t("lang")}"><button type="button" data-set="lang" data-v="0" aria-pressed="${!S.lang}" lang="en">English</button><button type="button" data-set="lang" data-v="1" aria-pressed="${!!S.lang}" lang="ne">नेपाली</button></div></div>
+  ${header()}
   <p class="fd-src"><b class="${s.kind}">${t(s.kind === "yours" ? "yours" : s.kind)}</b> ${s.note}</p>
   <div class="fd-bar">
     ${s.items ? `<label>${t("series")}<select id="fd-item">${opt(-1, t("all"), S.item < 0)}${s.items.map((i, k) => opt(k, S.lang && i.ne || i.name, S.item === k)).join("")}</select></label>` : ""}
@@ -107,12 +116,12 @@ function render(keep) {
   ${card("daily", t("daily"), t("dailyS"))}
   <div class="fd-two">
     ${card("years", t("years"), `<span class="fd-legend" id="fd-yl"></span>`, s.festivals ? seg("align", [["cal", t("cal")], ["dashain", t("dashain")], ["tihar", t("tihar")]], S.align) : "", "wide")}
-    ${isP ? card("heat", t("heatH"), t("heatHS")) : s.id === "covid" ? "" : card("heat", t("heat"), t("heatS"))}
-    ${card("spread", t("spread"), t("spreadS"), "", s.id === "covid" ? "wide" : "")}
+    ${isP ? card("heat", t("heatH"), t("heatHS")) : card("heat", t("heat"), t("heatS"))}
+    ${card("spread", t("spread"), t("spreadS"))}
     ${isP ? card("temp", t("temp"), t("tempS"), "", "wide") : ""}
   </div>
   <h3 class="fd-h">${t("trust")}</h3>
-  <section class="fd-card">${tests.length >= 4 ? `<p>${t("trustS", { n: num(tests.length), h: num(h) })}</p>${errors(s, tests, isP)}<p class="fd-fine">${s.kind === "yours" ? "" : t(s.id === "covid" ? "trustCovid" : "trustSample")}</p>` : `<p>${t("few")}</p>`}</section>
+  <section class="fd-card">${tests.length >= 4 ? `<p>${t("trustS", { n: num(tests.length), h: num(h) })}</p>${errors(s, tests, isP)}<p class="fd-fine">${s.kind === "yours" ? "" : t("trustSample")}</p>` : `<p>${t("few")}</p>`}</section>
   ${s.items ? upload() : ""}
   <details class="fd-card fd-det"><summary>${t("table")}</summary><div class="fd-scroll" tabindex="0"><table class="fd-t"><thead><tr><th>${t("date")}</th><th>${t("low")}</th><th>${t("fc")}</th><th>${t("high")}</th>${later.length ? `<th>${t("later")}</th>` : ""}</tr></thead><tbody>${p.map((v, i) => `<tr><td>${dated(d0 + i)}</td><td>${num(band[i][0])}</td><td><b>${num(v)}</b></td><td>${num(band[i][1])}</td>${later.length ? `<td>${later[i] == null ? "–" : num(later[i])}</td>` : ""}</tr>`).join("")}</tbody></table>
     <table class="fd-t"><thead><tr><th>${t("date")}</th><th>${t("actual")}</th><th>${t("avg7")}</th></tr></thead><tbody>${hy.map((v, i) => i).reverse().slice(0, 400).map(i => `<tr><td>${dated(h0 + i)}</td><td>${num(hy[i])}</td><td>${num(F.mean(y.slice(Math.max(0, end - n + i - 6), end - n + i + 1)))}</td></tr>`).join("")}</tbody></table></div></details>`;
@@ -159,7 +168,7 @@ function render(keep) {
     bars(el("spread"), { items: c.map((v, i) => ({ t: num(a + w * i), v })), fmt, color: C.a, unit: t("daysN"), height: 260, every: Math.ceil(K / 4), label: `${t("spread")}: ${t("mid")} ${num(q[0])}–${num(q[2])}`, rule: [{ at: at(q[1]), t: `${t("mdn")} ${num(q[1])}`, left: at(q[1]) > .6 }], tipFor: i => `<em>${num(a + w * i)}–${num(a + w * (i + 1))} ${esc(unit)}</em>` + row(C.a, num(c[i]), t("daysN")) });
   });
   if (isP) add(() => { const tt = D.power.temp.slice(end - n, end), pts = hy.map((v, i) => ({ x: tt[i], y: v })); dots(el("temp"), { pts, xl: t("tempX"), yl: unit, fmt, fx: v => num(v), color: C.a, label: t("tempS"), tipFor: i => `<em>${dated(h0 + i)}</em>` + row(C.a, val(pts[i].y), `${num(pts[i].x, 1)}°C`) }); });
-  if (fid) (fid[0] === "[" ? root.querySelector(fid) : document.getElementById(fid))?.focus({ preventScroll: true });
+  refocus(fid);
 }
 
 function errors(s, tests, daily) {
@@ -219,7 +228,7 @@ async function read(file) {
 // ---- Events ------------------------------------------------------------------
 root?.addEventListener("click", e => {
   const b = e.target.closest("[data-set],[data-do]"); if (!b) return; const k = b.dataset.set, v = b.dataset.v;
-  if (k === "tab" && v !== S.tab) Object.assign(S, { tab: v, at: null, item: -1, shift: 0, align: "cal", h: v === "power" ? 7 : v === "covid" ? 10 : 14 }); else if (k === "lang") { S.lang = +v; msg = ""; } else if (k === "range") S.range = +v; else if (k === "align") S.align = v;
+  if (k === "tab" && v !== S.tab) Object.assign(S, { tab: v, at: null, item: -1, shift: 0, align: "cal", h: v === "power" ? 7 : 14 }); else if (k === "lang") { S.lang = +v; msg = ""; } else if (k === "range") S.range = +v; else if (k === "align") S.align = v; else Dg.click(k, v);
   if (k) return render(true);
   const a = b.dataset.do, s = S.own || D.shop;
   if (a === "sample") { S.own = null; S.stock = {}; S.item = -1; msg = ""; memo.clear(); render(); }
@@ -228,7 +237,7 @@ root?.addEventListener("click", e => {
 });
 root?.addEventListener("change", e => {
   const x = e.target, v = x.value;
-  if (x.id === "fd-item") S.item = +v; else if (x.id === "fd-at") S.at = v === "" ? null : +v; else if (x.id === "fd-h") S.h = +v; else if (x.id === "fd-shift") S.shift = +v; else if (x.id === "fd-service") S.service = +v; else if (x.dataset.stock) S.stock[x.dataset.stock] = Math.max(0, Math.round(+v) || 0); else if (x.id === "fd-file") { if (x.files[0]) read(x.files[0]); return; } else return;
+  if (x.id === "fd-item") S.item = +v; else if (x.id === "fd-at") S.at = v === "" ? null : +v; else if (x.id === "fd-h") S.h = +v; else if (x.id === "fd-shift") S.shift = +v; else if (x.id === "fd-service") S.service = +v; else if (x.dataset.stock) S.stock[x.dataset.stock] = Math.max(0, Math.round(+v) || 0); else if (x.id === "fd-file") { if (x.files[0]) read(x.files[0]); return; } else if (!Dg.change(x)) return;
   setTimeout(() => render(true));                 // after focus has moved on, so it can be put back
 });
 
