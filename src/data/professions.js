@@ -169,6 +169,6 @@ export const PROFESSIONS=[
   ],
   guard:['No hiring or disciplinary decision is made by AI alone','Employee personal data stays out of public tools','Policies are checked against current labour law'],
   src:'Aligned with Nepal’s Labour Act, 2074 and Individual Privacy Act, 2075.'},
- {id:'teachers',t:'AI for Teachers & Lecturers',short:'See the Educator AI Certification',link:'training'},
- {id:'public',t:'AI for Public Servants',short:'See Tier 1 public-sector training',link:'training'}
+ {id:'teachers',t:'AI for Teachers & Lecturers',short:'See certification for educators',link:'training'},
+ {id:'public',t:'AI for Public Servants',short:'See tier 1 of our training for organisations',link:'training'}
 ];

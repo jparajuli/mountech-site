@@ -78,7 +78,7 @@ const here = h => (h === nav ? 'page' : undefined);
         <p>An engineering consultancy since 2019: technology advice, applied AI and MounTech Academy.</p>
         <address>Sanepa Heights, Lalitpur, Nepal<br><a href={`mailto:${MAIL.main}`}>{MAIL.main}</a></address></div>
       <div><h2>Consulting and AI</h2><ul>
-        <li><a href="/consulting">Technology consulting</a></li><li><a href="/documents">Nepali documents</a></li><li><a href="/customs">Customs papers</a></li><li><a href="/medical-bills">German medical bills</a></li><li><a href="/forecast">Forecast dashboard</a></li><li><a href="/research">Research</a></li></ul></div>
+        <li><a href="/consulting">Technology consulting</a></li><li><a href="/documents">Nepali documents</a></li><li><a href="/customs">Customs papers</a></li><li><a href="/forecast">Forecast dashboard</a></li><li><a href="/research">Research</a></li></ul></div>
       <div><h2>Academy</h2><ul>{ACADEMY.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul></div>
       <div><h2>Elsewhere</h2><ul>{SOCIAL.map(([t, h]) => <li><a href={h} target="_blank" rel="noopener">{t}</a></li>)}<li><a href="https://mldsnnepal.org" target="_blank" rel="noopener">MLDSN Nepal</a></li></ul></div>
     </div>

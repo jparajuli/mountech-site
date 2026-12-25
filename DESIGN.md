@@ -72,7 +72,7 @@ Each project appears once on a page. Details belong on the project's own page.
 ## Writing
 
 - Say what a thing does, for whom, and how far along it is.
-- Every project carries a status: Works today, Free early version, Demo, Prototype, Research or Delivered. A filled green dot means people can use it now.
+- Every project carries a status: Free early version, Demo, Prototype, Research or Delivered. A filled green dot means people can use it now for real work, so a demo never gets one.
 - Say when a sample or value is invented, recorded or illustrative.
 - No clients, numbers, awards or quotes that we can't show.
 - A goal is a goal. Don't set it in large numbers that look like results.
@@ -108,7 +108,6 @@ Every picture shows the real subject, or is a sample that says it is one. No sto
 | `kathmandu`, `kathmandu-wide` | Kathmandu and Lalitpur, 17 December 2024 | Copernicus Sentinel-2 |
 | `customs` | The papers of the "Phones and solar panels" sample in `public/demo/customs/results.json`; the amber marks are the differences the prototype recorded | Drawn from the sample |
 | `certificate` | Sample certificate from the citizenship demo, invented person | `public/demo/citizenship/samples/tilted.jpg` |
-| `bill` | The sample German bill on the medical bills page, invented patient | Drawn from the sample |
 | `sympsay` | Screens from SympSay's public page, with its sample notes | Screen capture |
 | `speech` | Spectrogram of "meeting ma decision bhayo", synthetic voice | eSpeak NG |
 | `dengue` | Reported dengue cases by district, September 2024 | Drawn from `public/demo/forecast/dengue.json` (OpenDengue, CC BY 4.0) |

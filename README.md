@@ -21,7 +21,7 @@ npm run dev
 | `public/demo/` | The demos, served as they are |
 | `api/send.js` | Sends the contact form |
 
-The certificate, medical bill, shop and shipments used in the demos are invented.
+The certificate, shop and shipments used in the demos are invented.
 
 ## Citizenship certificate demo
 

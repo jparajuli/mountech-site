@@ -1,20 +1,19 @@
 ---
-import { SCHOOL_MODS } from '../../data/school.js';
+import Academy from '../../../layouts/Academy.astro';
+import { SCHOOL_MODS } from '../../../data/school.js';
 const BANDS = ['Grades 7–8', 'Grades 9–10', 'Grades 11–12'];
 ---
-<!-- Grade bands -->
-       <h2 class="sub">Three grade bands, one connected pathway</h2>
-       <div class="cols-3">
-         <div class="panel"><div class="k">Grades 7–8, Explore</div><h3>AI Explorer</h3><p class="quote">“What is happening?”</p><p>Discovery, games, visual activities, everyday AI, basic prompting, safety and asking good questions.</p><div class="award">“I can recognise, safely use and question AI.”</div></div>
-         <div class="panel"><div class="k">Grades 9–10, Investigate</div><h3>AI Problem Solver</h3><p class="quote">“Why is this happening, and can we trust it?”</p><p>Adds training data, bias, evidence, prompt iteration, hallucinations, source verification and ethical dilemmas.</p><div class="award">“I can use, verify, critique and apply AI to learning and problems.”</div></div>
-         <div class="panel"><div class="k">Grades 11–12, Evaluate</div><h3>Responsible AI Innovator</h3><p class="quote">“Should we use AI here, and how would we design something better?”</p><p>Adds model limitations, reliability, intellectual property, social consequences, research methods and responsible innovation.</p><div class="award">“I can decide when AI is appropriate, evaluate its limits and design responsible solutions.”</div></div>
-       </div>
-
+<Academy title="AI in School: full syllabus" tab="/academy/schools" contactTitle="Bring the programme to your school"
+  lead="For principals and teachers: what each module covers, how a session runs, how students are assessed and what your school needs."
+  description="Full syllabus of the 36-hour AI in School programme for grades 7 to 12: 12 modules, a sample session plan, assessment and teacher preparation.">
+  <p slot="open" style="margin-top:14px"><a href="/academy/schools">Back to the overview</a></p>
+  <section class="section tint"><div class="wrap"><div class="flow">
        <!-- Syllabus -->
-       <h2 class="sub">36-hour syllabus</h2>
+       <h2 class="sub">The 12 modules</h2>
        <div class="accs syl">{SCHOOL_MODS.map((m, i) => <details class="acc"><summary><span><b>{i + 1}</b><b>{m[1]}</b><small>{m[2]}</small></span></summary><div class="acc-b"><p><b>Activities:</b> {m[3]}</p><div class="cols-2"><div><h3>Students will</h3><ul class="ul">{m[4].map(x => <li>{x}</li>)}</ul></div><div><h3>How each grade band is assessed</h3>{m[5].map((a, j) => <p class="item"><b>{BANDS[j]}</b>{a}</p>)}</div></div></div></details>)}</div>
        <p class="small">12 modules of 3 hours each, 36 hours in all, after 6 hours of teacher preparation.</p>
 
+       <h2 class="sub">How a session runs</h2>
        <!-- Lesson rhythm + toolkit -->
        <div class="cols-2">
          <div class="panel">
@@ -36,15 +35,6 @@ const BANDS = ['Grades 7–8', 'Grades 9–10', 'Grades 11–12'];
            <div class="item"><b>Safe &amp; responsible</b><span>Am I allowed? Am I sharing private information? Am I still doing the thinking? Can I verify it? Should I disclose it? Could it harm or mislead someone?</span></div>
          </div>
        </div>
-
-       <!-- Sample programmes -->
-       <h2 class="sub">Sample programmes for schools</h2>
-       <div class="cols-4">
-         <div class="panel"><div class="k">36 h, one term</div><h3>Full programme</h3><p>All 12 modules as weekly 3-hour sessions, ending with an AI Innovation Day for parents and the community.</p></div>
-         <div class="panel"><div class="k">6 days, 6 h/day</div><h3>Holiday bootcamp</h3><p>Two modules a day during winter or summer break. Same 36 hours and assessment, delivered intensively.</p></div>
-         <div class="panel"><div class="k">1 day, 6 h</div><h3>AI taster workshop</h3><p>AI or Not AI?, Predict the Next Word and AI Detective, for a school deciding whether to adopt the full programme.</p></div>
-         <div class="panel"><div class="k">6 h, before launch</div><h3>Teacher preparation</h3><p>Six one-hour sessions that prepare teachers to run the programme and set classroom AI rules.</p></div>
-       </div>
        <details class="acc">
          <summary><span>Sample session plan, Module 8 “Can You Trust AI?”, Grades 9–10, 3 hours</span></summary>
          <div class="acc-b scroll" tabindex="0" role="region" aria-label="Session plan">
@@ -60,6 +50,7 @@ const BANDS = ['Grades 7–8', 'Grades 9–10', 'Grades 11–12'];
          </div>
        </details>
 
+       <h2 class="sub">Assessment and preparation</h2>
        <!-- Assessment + teachers -->
        <div class="cols-2">
          <div class="panel">
@@ -90,13 +81,6 @@ const BANDS = ['Grades 7–8', 'Grades 9–10', 'Grades 11–12'];
            <p>Teacher computer and projector, a school-approved AI tool, about one device per 2–4 students, printed activity cards, poster paper and markers. Machine-learning games, ethics court and prompt planning all work without devices.</p>
          </div>
        </div>
-
-       <div class="cols-2 panel">
-         <div><div class="k">On completion</div><h3>Certificate in AI Literacy &amp; Responsible AI</h3><p>Awarded at the student’s grade-band level. It recognises practical AI literacy, critical thinking and responsible use. It does not claim “AI expertise”.</p></div>
-         <ul class="checks"><li>80%+ attendance</li><li>Core practical activities completed</li><li>Safe, responsible AI use demonstrated</li><li>Verification activities completed</li><li>Portfolio submitted &amp; Innovation Challenge completed</li><li>Minimum 60/100 overall</li></ul>
-       </div>
-       <div class="text">
-         <p><b>Printable classroom pack included:</b> grade-band rubrics, module exit tickets, prompt design sheet, AI fact-checking record, responsible-AI decision sheet, AI-use disclosure slip, innovation team canvas, teacher observation record and student quick-reference cards.</p>
-         <a class="btn" href="#contact">Bring the programme to your school</a>
-       </div>
-     
+       <div class="text"><p><b>Printable classroom pack included:</b> grade-band rubrics, module exit tickets, prompt design sheet, AI fact-checking record, responsible-AI decision sheet, AI-use disclosure slip, innovation team canvas, teacher observation record and student quick-reference cards.</p></div>
+  </div></div></section>
+</Academy>

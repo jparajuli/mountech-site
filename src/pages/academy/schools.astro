@@ -1,15 +1,41 @@
 ---
 import Academy from '../../layouts/Academy.astro';
-import School from '../../components/academy/School.astro';
+import { SCHOOL_MODS } from '../../data/school.js';
 ---
 <Academy title="AI in School" heading="AI literacy for grades 7 to 12" tab="/academy/schools" contactTitle="Bring the programme to your school"
   lead="A 36-hour programme in 12 modules of three hours, taught at your school in Nepali or English. It isn’t a programming course. Students learn to understand AI, use it well, question it and apply it across their subjects."
-  description="AI in School: a 36-hour AI literacy and responsible use programme for grades 7 to 12 in Nepal. Full syllabus, session plan, assessment and teacher preparation.">
+  description="AI in School: a 36-hour AI literacy and responsible use programme for grades 7 to 12 in Nepal. What students learn, ways to run it, and what your school needs.">
   <section class="section tint"><div class="wrap">
-    <p class="lead" style="margin-bottom:28px"><b>The rule we teach by:</b> learn with AI, don’t outsource learning to AI. About 20% of the time goes on concepts, 60% on activities and 20% on reflection.</p>
-    <div class="flow"><School /></div>
+    <div class="flow">
+      <h2>What students learn</h2>
+      <p class="lead">The rule we teach by: learn with AI, don’t outsource learning to it. Most of the time goes on activities. Each age group works at its own level.</p>
+      <dl class="pairs wide">
+        <div><dt>Grades 7 to 8</dt><dd>What AI is, how to ask it good questions and how to stay safe, mostly through games.</dd></div>
+        <div><dt>Grades 9 to 10</dt><dd>Why AI makes mistakes, how to check its answers and sources, and where bias comes from.</dd></div>
+        <div><dt>Grades 11 to 12</dt><dd>When AI should and shouldn’t be used, its effects on society, and how to design something better.</dd></div>
+      </dl>
+      <h2 class="sub">12 modules</h2>
+      <ol class="ol two">{SCHOOL_MODS.map(m => <li><b>{m[1]}</b></li>)}</ol>
+      <p><a class="go" href="/academy/schools/syllabus">See the full syllabus, a sample session and the assessment</a></p>
+    </div>
   </div></section>
   <section class="section"><div class="wrap split">
+    <div>
+      <h2>Ways to run it</h2>
+      <dl class="pairs">
+        <div><dt>One term</dt><dd>A 3-hour session each week, 36 hours in all</dd></div>
+        <div><dt>Holiday camp</dt><dd>The same 36 hours in six days</dd></div>
+        <div><dt>Taster</dt><dd>One day, for a school that is still deciding</dd></div>
+      </dl>
+    </div>
+    <div class="text">
+      <h2>What your school needs</h2>
+      <p>A computer and projector for the teacher, an AI tool the school has approved, and one device for every two to four students. Your teachers get six hours of preparation first.</p>
+      <p>There is no final exam. Students earn the certificate with 80% attendance, a portfolio, a team project and at least 60 points out of 100.</p>
+      <a class="btn" href="#contact">Bring it to your school</a>
+    </div>
+  </div></section>
+  <section class="section tint"><div class="wrap split">
     <div class="text">
       <span class="status">Proposal</span>
       <h2 style="margin-top:8px">A national programme for AI in education</h2>
