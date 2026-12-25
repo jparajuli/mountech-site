@@ -1,0 +1,67 @@
+# MounTech design guide
+
+The look of mountech.com.np: plain, exact and checkable. Styles are in `assets/site.css`, loaded after the older page styles in `index.html`.
+
+## Direction
+
+White pages, one deep navy, serif headings and plenty of space. The picture on the home page is a real piece of work: a sample certificate, the record read from it, and the one value a person still has to check. From naamii.org we took the generous spacing, short headlines, a calm single-colour identity and clear section breaks. We didn't take its red, blob shapes, notched cards or carousels.
+
+## Colour
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--navy` | `#0f2c49` | same | Main button, lead project, footer |
+| `--navy-2` | `#163d63` | same | Second navy surface |
+| `--text` | `#101a26` | `#eef2f6` | Headings and strong text |
+| `--sub` | `#3a4654` | `#c3ccd6` | Paragraphs |
+| `--muted` | `#5b6673` | `#94a1af` | Labels |
+| `--bg` | `#ffffff` | `#0b1622` | Page |
+| `--bg3` | `#f5f6f4` | `#0f1c2a` | Alternate sections |
+| `--rule` | `#dfe3e6` | `#22323f` | Lines and borders |
+| `--accent` | `#1c734c` | `#6fcf9a` | The one accent, from the logo: current page, focus, "you can use this now" |
+| `--flag` | `#8a5300` | `#f0b65a` | Only for something a person must check |
+
+Navy matches MounTech Academy. Don't add other colours or gradients.
+
+## Type
+
+- **Headings:** Source Serif 4, weight 500. Page titles 35 to 60px, section titles 28 to 40px.
+- **Text and buttons:** IBM Plex Sans. Body text is 16px; intros are 17px.
+- **Codes only:** IBM Plex Mono, for HS codes and pipeline steps, never for labels or decoration.
+- **Nepali:** Noto Sans Devanagari.
+
+## Space, lines and shape
+
+- Content is up to 1240px wide, with side margins of 40px, or 20px on phones.
+- Sections have 64 to 112px above and below (`--band`). Grid gaps are 20 to 32px (`--gap`).
+- Corners are 8px on cards and 6px on buttons and fields.
+- Cards have a 1px border and no shadow. The only shadow is on the record laid over the certificate.
+- Breakpoints are 980px (tablet) and 640px (phone). Touch targets are at least 44px.
+
+## Movement
+
+Sections fade up 12px once. Arrows move 4px and borders darken on hover. Pointing at a line of the record outlines the same line on the certificate. All movement stops when the visitor's device asks for less motion, and content shows without JavaScript.
+
+## Home page order
+
+1. **Header:** five links and one button, Contact us.
+2. **Opening:** what we do, two buttons, three examples.
+3. **What we do:** consulting, enterprise AI, trade compliance, research and speech, Academy.
+4. **Selected work:** customs prototype first, then six projects, each with its status, the problem and what it does.
+5. **Research and community:** four research topics, MLDSN Nepal and the next event.
+6. **Academy:** five programmes.
+7. **About:** who we are, how we work, the team.
+8. **Contact and footer.**
+
+## Writing
+
+- Say what a thing does, for whom, and how far along it is.
+- Every project carries a status: Works today, Free early version, Demo, Prototype, Research or Delivered. A filled green dot means people can use it now.
+- Say when a sample or value is invented, recorded or illustrative.
+- No clients, numbers, awards or quotes that we can't show.
+- Sentence case. No slogans in headings.
+
+## When you change things
+
+- Edit the next event on both Home (`#nextEvent`, with its `data-start`) and Community.
+- Page links are `#consulting`, `#research`, `#documents`, `#customs`, `#academy`, `#community` and `#about`. Add `data-jump="section-id"` to open a page at a section, or `data-pillar` for an Academy programme.

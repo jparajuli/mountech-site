@@ -2,7 +2,7 @@
 
 The website of MounTech Solution — Tech Consulting, Applied AI & Research, MounTech Academy and the MLDSN Nepal community.
 
-The site is one file, `index.html` (HTML, CSS and vanilla JavaScript, no build step), plus the demos in `demo/citizenship/` and `demo/customs/`. Serve the repository root with any static host (GitHub Pages, Netlify, Cloudflare Pages) or locally with `python3 -m http.server`; opened directly as a file, the page works but those demos do not.
+The site is one file, `index.html` (HTML, CSS and vanilla JavaScript, no build step), plus `assets/` (design system styles, logo, home page picture) and the demos in `demo/citizenship/` and `demo/customs/`. The look and the writing rules are in [DESIGN.md](DESIGN.md). Serve the repository root with any static host (GitHub Pages, Netlify, Cloudflare Pages) or locally with `python3 -m http.server`; opened directly as a file, the page works but those demos do not.
 
 ## Pages
 
