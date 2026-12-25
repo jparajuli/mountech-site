@@ -9,7 +9,7 @@ The site is one file, `index.html` (HTML, CSS and vanilla JavaScript, no build s
 - **Home**
 - **Tech Consulting** — eight consulting engagements, how an engagement runs, engagement models, sectors
 - **Applied AI & Research** — demos for German medical bill extraction and HS code classification; research on disaster management, Nepali speech-to-text, data centres and sovereign AI
-- **Nepali documents** (`#documents`) — citizenship certificate demo, what works today, pilots we want, and test results
+- **Nepali documents** (`#documents`) — citizenship certificate demo, customer file check (prototype), what works today, pilots we want, and test results
 - **Academy** — courses with 40-hour syllabi
 - **Community** — MLDSN Nepal and the National Workshop on Machine Learning & Data Science
 - **About** — vision, mission and executive team

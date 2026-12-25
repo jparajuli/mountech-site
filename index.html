@@ -1161,17 +1161,19 @@ h1,h2,h3,h4{letter-spacing:-.012em;font-weight:600}
 .dc-rows{margin-top:28px;border-top:1px solid var(--rule)}
 .dc-rows>div{display:grid;grid-template-columns:220px minmax(0,1fr);gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--rule)}
 .dc-rows p{margin:6px 0 0;max-width:680px;color:var(--sub)}
-.dc-rows .dc-state{margin:2px 0 0;font-weight:600;font-size:.9rem;color:var(--muted)}
+.dc-state,.dc-rows .dc-state{margin:2px 0 6px;font-weight:600;font-size:.9rem;color:var(--muted)}
 .dc-rows .dc-state.on{color:var(--green-l)}
 .dc-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:28px}
 .dc-nums b{font-size:1.35rem;line-height:1.25;color:var(--text)}
 .dc-nums p{margin:8px 0 0;color:var(--sub)}
 .dc-a{color:var(--ink-accent);text-decoration:underline;text-underline-offset:3px}
-#dc-try .ar-ul{list-style:none;padding:0}
+#dc-try .ar-ul,#dc-kyc .ar-ul{list-style:none;padding:0}
 @media(max-width:760px){.dc-ba,.dc-nums{grid-template-columns:minmax(0,1fr)}.dc-rows>div,.dc-rec>div{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="demo/citizenship/demo.css">
+<link rel="stylesheet" href="demo/citizenship/kyc.css">
 <script type="module" src="demo/citizenship/demo.js"></script>
+<script type="module" src="demo/citizenship/kyc.js"></script>
 </head>
 <body>
 
@@ -1868,11 +1870,31 @@ Rechnungsbetrag:                                                     62,91 €</
    </div>
  </section>
 
+ <section class="section" id="dc-kyc" style="scroll-margin-top:60px">
+   <div class="wrap">
+     <div class="g2 ar-cols">
+       <div>
+         <p class="dc-state">Prototype</p>
+         <h2 class="h2">Check a customer file before you call the customer</h2>
+         <p class="ar-p" style="margin-top:14px">Banks and insurers have to keep customer (KYC) details up to date. This prototype compares a typed form with the citizenship certificate and puts the lines that need a person first, with both strips of paper side by side.</p>
+         <ul class="ar-ul">
+           <li><b>Names</b> are compared across Nepali and English letters: विष्णु and Bishnu agree, कमल and Kamala don’t.</li>
+           <li><b>Missing answers</b> are listed, so you can ask the customer once.</li>
+           <li><b>Your staff decide.</b> It doesn’t approve customers, check government registers or sanctions lists, or detect forgeries.</li>
+         </ul>
+         <p class="ar-note">The company, the form and the people are invented. Each real form needs its own setup, and handwritten forms don’t work yet.</p>
+       </div>
+       <div class="pii-demo"><div data-kyc-demo><noscript>The demo needs JavaScript.</noscript></div></div>
+     </div>
+   </div>
+ </section>
+
  <section class="section">
    <div class="wrap">
      <h2 class="h2">What we can read, and what we want to build next</h2>
      <div class="dc-rows">
        <div><p class="dc-state on">Works today</p><div><h3 class="h3">Citizenship certificates</h3><p>Printed and typed certificates, old and new layouts. For member files at cooperatives, older customer files at banks, and archives. It doesn’t detect forgeries or check a government register, and handwriting isn’t reliable yet.</p></div></div>
+       <div><p class="dc-state">Prototype, looking for a pilot partner</p><div><h3 class="h3">Customer (KYC) files</h3><p>Find missing answers and details that don’t match the certificate in existing files. For insurers, banks and cooperatives with typed or digital forms. <button class="work-link" onclick="arJump('dc-kyc')">Try the prototype</button></p></div></div>
        <div><p class="dc-state">Looking for a pilot partner</p><div><h3 class="h3">Customs papers</h3><p>Compare the invoice, packing list and Letter of Credit, and list what doesn’t match before the declaration is filed. For customs brokers and importers.</p></div></div>
        <div><p class="dc-state">Looking for a pilot partner</p><div><h3 class="h3">Land and municipal archives</h3><p>Make old registers searchable by name, place and year, with the original page always one click away. Staff make every decision about ownership. Many registers are handwritten, so we would start with a small trial.</p></div></div>
      </div>
