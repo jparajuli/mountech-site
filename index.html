@@ -462,20 +462,6 @@ h1,h2,h3,h4{font-family:var(--f-disp);letter-spacing:-.02em;text-wrap:balance;li
 .dtier-stack{font-size:.8rem;color:var(--muted);line-height:2;font-family:var(--f-mono)}
 
 /* Agent simulation */
-.agent-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
-@media(max-width:600px){.agent-steps{grid-template-columns:1fr 1fr}}
-.astep{
-  background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-s);
-  padding:16px;text-align:center;transition:all .3s;
-}
-.astep.running{border-color:var(--sky);background:rgba(91,200,232,.07)}
-.astep.done{border-color:var(--green-l);background:rgba(76,175,114,.07)}
-.astep-num{font-family:var(--f-mono);font-size:.65rem;color:var(--muted);margin-bottom:6px}
-.astep-name{font-family:var(--f-disp);font-weight:700;font-size:.82rem;color:var(--text);margin-bottom:4px}
-.astep-status{font-size:.72rem;color:var(--muted)}
-.astep.running .astep-status{color:var(--sky)}
-.astep.done .astep-status{color:var(--green-l)}
-.agent-log{font-family:var(--f-mono);font-size:.7rem;color:#94A3B8;min-height:28px;padding:9px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:7px;margin-top:12px}
 
 /* PII sandbox */
 .pii-demo{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
@@ -735,8 +721,6 @@ h1,h2,h3,h4{font-family:var(--f-disp);letter-spacing:-.02em;text-wrap:balance;li
 .ar-uses b{font-size:.88rem;color:var(--text)}
 .ar-uses span{font-size:.82rem;color:var(--muted);line-height:1.55}
 .ar-dc .h3{margin:0 0 6px}
-.hs-bar{height:6px;border-radius:3px;background:var(--border);overflow:hidden;margin-top:4px;min-width:80px}
-.hs-bar i{display:block;height:100%;background:var(--sky)}
 
 /* ── Academy: school & training ── */
 .ed-head{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:start;margin-bottom:22px}
@@ -1174,6 +1158,8 @@ h1,h2,h3,h4{letter-spacing:-.012em;font-weight:600}
 <link rel="stylesheet" href="demo/citizenship/kyc.css">
 <script type="module" src="demo/citizenship/demo.js"></script>
 <script type="module" src="demo/citizenship/kyc.js"></script>
+<link rel="stylesheet" href="demo/customs/customs.css">
+<script type="module" src="demo/customs/customs.js"></script>
 </head>
 <body>
 
@@ -1326,8 +1312,8 @@ h1,h2,h3,h4{letter-spacing:-.012em;font-weight:600}
         <article class="work">
           <div class="work-meta"><span class="work-kind">Trade compliance</span><span class="work-where">Customs brokers, importers</span></div>
           <div class="work-body">
-            <h3>HS code classification for customs</h3>
-            <p>Agents that read an invoice, propose an HS code with the reasoning behind it, and reconcile values against the Letter of Credit before the declaration goes into ASYCUDA.</p>
+            <h3>HS codes and customs papers</h3>
+            <p>A prototype that suggests an HS code and Nepal tariff line with reasons, and checks the invoice and packing list against the Letter of Credit. A customs agent signs before anything is released.</p>
           </div>
           <button class="work-link" onclick="showPage('airesearch');arJump('ar-hs')">Try the demo</button>
         </article>
@@ -1624,48 +1610,21 @@ Rechnungsbetrag:                                                     62,91 €</
      <!-- HS codes -->
      <div id="ar-hs" class="ar-item reveal">
        <div class="ar-head">
-         <div><div class="ar-tag">Trade compliance · Multi-agent</div><h3 class="ar-title">HS code classification & customs agents</h3></div>
-         <div class="ar-stack">Retrieval over HS explanatory notes · LLM agents · Rule checks · ASYCUDA-ready output</div>
+         <div><div class="ar-tag">Trade compliance · Prototype</div><h3 class="ar-title">HS codes and customs papers, checked before you file</h3></div>
        </div>
-       <div class="g2 ar-cols">
+       <div class="g2 ar-cols" style="margin-bottom:26px">
          <div>
-           <p class="ar-p">Every import and export through Nepal’s customs, processed in ASYCUDA World, needs a Harmonized System (HS) code. The wrong code means the wrong duty, delays at Birgunj or Bhairahawa, and penalties. Our agents read the commercial invoice and packing list, propose codes with reasons, and reconcile values against the Letter of Credit.</p>
-           <ul class="ar-ul">
-             <li><b>Classifies</b> product descriptions to the 6-digit international HS code using retrieval over the HS nomenclature and explanatory notes, then suggests the national tariff line.</li>
-             <li><b>Explains</b> each suggestion with the heading text it matched, so a customs agent can accept or correct it in seconds.</li>
-             <li><b>Reconciles</b> invoice quantities and values against the L/C and packing list, and flags mismatches before declaration.</li>
-           </ul>
-           <div class="ar-use"><b>Used for:</b> customs brokers · importers & exporters · trading houses · freight forwarders</div>
-           <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:18px">
-             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-               <div style="font-family:var(--f-mono);font-size:.68rem;color:var(--sky)">AGENT PIPELINE</div>
-               <button class="btn-sm" onclick="runAgentSim()" id="agent-run-btn">Run pipeline</button>
-             </div>
-             <div class="agent-steps">
-               <div class="astep" id="as-0"><div class="astep-num">01</div><div class="astep-name">Document intake</div><div class="astep-status">OCR invoice</div></div>
-               <div class="astep" id="as-1"><div class="astep-num">02</div><div class="astep-name">HS classifier</div><div class="astep-status">Code + reason</div></div>
-               <div class="astep" id="as-2"><div class="astep-num">03</div><div class="astep-name">L/C reconcile</div><div class="astep-status">Value matching</div></div>
-               <div class="astep" id="as-3"><div class="astep-num">04</div><div class="astep-name">Compliance gate</div><div class="astep-status">Human sign-off</div></div>
-             </div>
-             <div class="agent-log" id="agent-log">Pipeline ready. Click “Run pipeline” to simulate.</div>
-           </div>
+           <p class="ar-p">A wrong Harmonized System (HS) code can mean the wrong duty, delays at the border and penalties. This prototype reads the invoice, packing list and Letter of Credit, suggests a code for each product, and lists what doesn’t match. A customs agent decides every line before a draft for ASYCUDA World is released.</p>
+           <div class="ar-use"><b>For:</b> customs brokers · importers and exporters · trading houses · freight forwarders</div>
          </div>
-         <div class="pii-demo">
-           <div class="pii-label">Try it · describe a product</div>
-           <input class="pii-input" id="hsIn" style="min-height:0" value="Orthodox black tea in 250 g packets" onkeydown="if(event.key==='Enter')runHS()">
-           <div class="ar-chips">
-             <button onclick="hsTry('Large cardamom, whole, dried')">Large cardamom</button>
-             <button onclick="hsTry('Hand-knotted woollen carpet')">Woollen carpet</button>
-             <button onclick="hsTry('Pashmina shawl')">Pashmina shawl</button>
-             <button onclick="hsTry('Solar PV panel module 550W')">Solar panel</button>
-             <button onclick="hsTry('Smartphone, Android')">Smartphone</button>
-             <button onclick="hsTry('Paracetamol 500 mg tablets')">Paracetamol</button>
-           </div>
-           <div style="margin-top:12px"><button class="btn-sm" onclick="runHS()">Suggest HS code</button></div>
-           <div id="hsOut" class="ar-out" hidden></div>
-           <p class="ar-note">Demo uses a small built-in table of HS 2022 headings. Real classification also weighs material, function and Nepal’s national tariff lines, and is confirmed by a licensed customs agent.</p>
-         </div>
+         <ul class="ar-ul">
+           <li><b>Codes with reasons.</b> Each suggestion shows why it fits, the codes it ruled out, and the line and duty rate in Nepal’s Customs Tariff 2026/27.</li>
+           <li><b>Questions instead of guesses.</b> “Pashmina shawl” doesn’t say what the shawl is made of, so it asks.</li>
+           <li><b>Papers compared.</b> Quantities, prices, currency and wording are checked against the Letter of Credit by fixed rules.</li>
+         </ul>
        </div>
+       <p class="ar-use" style="margin-bottom:14px"><b>Demo only.</b> These are recorded results from the prototype, for invented companies and shipments. It suggests codes in seven product groups so far, and it hasn’t been tested on real customs papers or scans. A licensed customs agent must confirm every code and rate against the current tariff before a declaration.</p>
+       <div class="pii-demo"><div data-customs-demo><noscript>The demo needs JavaScript.</noscript></div></div>
      </div>
 
      <!-- Other projects -->
@@ -1895,7 +1854,7 @@ Rechnungsbetrag:                                                     62,91 €</
      <div class="dc-rows">
        <div><p class="dc-state on">Works today</p><div><h3 class="h3">Citizenship certificates</h3><p>Printed and typed certificates, old and new layouts. For member files at cooperatives, older customer files at banks, and archives. It doesn’t detect forgeries or check a government register, and handwriting isn’t reliable yet.</p></div></div>
        <div><p class="dc-state">Prototype, looking for a pilot partner</p><div><h3 class="h3">Customer (KYC) files</h3><p>Find missing answers and details that don’t match the certificate in existing files. For insurers, banks and cooperatives with typed or digital forms. <button class="work-link" onclick="arJump('dc-kyc')">Try the prototype</button></p></div></div>
-       <div><p class="dc-state">Looking for a pilot partner</p><div><h3 class="h3">Customs papers</h3><p>Compare the invoice, packing list and Letter of Credit, and list what doesn’t match before the declaration is filed. For customs brokers and importers.</p></div></div>
+       <div><p class="dc-state">Prototype, looking for a pilot partner</p><div><h3 class="h3">Customs papers</h3><p>Compare the invoice, packing list and Letter of Credit, and list what doesn’t match before the declaration is filed. For customs brokers and importers. <button class="work-link" onclick="showPage('airesearch');arJump('ar-hs')">Try the prototype</button></p></div></div>
        <div><p class="dc-state">Looking for a pilot partner</p><div><h3 class="h3">Land and municipal archives</h3><p>Make old registers searchable by name, place and year, with the original page always one click away. Staff make every decision about ownership. Many registers are handwritten, so we would start with a small trial.</p></div></div>
      </div>
    </div>
@@ -2898,38 +2857,6 @@ function setAiTab(id){
 }
 
 /* ═══════════════════════════════════
-   AGENT SIMULATION
-═══════════════════════════════════ */
-let agentRunning=false;
-const agentMsgs=[
-  'Intake: OCR read commercial invoice INV-2026-0412 (3 lines) and packing list ✓',
-  'HS classifier: “Orthodox black tea, 250 g packets” → 0902.30 (black tea, packings ≤ 3 kg) · reason attached',
-  'L/C reconcile: invoice total USD 18,400 within L/C amount USD 20,000 ✓ · quantities match packing list ✓',
-  'Compliance gate: declaration draft ready for ASYCUDA — awaiting customs agent sign-off ✓'
-];
-function runAgentSim(){
-  if(agentRunning)return;
-  agentRunning=true;
-  const btn=document.getElementById('agent-run-btn');
-  btn.textContent='Running…';btn.disabled=true;
-  for(let i=0;i<4;i++)document.getElementById('as-'+i).className='astep';
-  document.getElementById('agent-log').textContent='Initialising pipeline...';
-  let step=0;
-  function next(){
-    if(step>0)document.getElementById('as-'+(step-1)).className='astep done';
-    if(step<4){
-      document.getElementById('as-'+step).className='astep running';
-      document.getElementById('agent-log').textContent=agentMsgs[step];
-      step++;
-      setTimeout(next,900);
-    }else{
-      agentRunning=false;btn.textContent='Run Again →';btn.disabled=false;
-    }
-  }
-  next();
-}
-
-/* ═══════════════════════════════════
    PII REDACTION
 ═══════════════════════════════════ */
 function runPiiRedact(){
@@ -3027,32 +2954,6 @@ function runBill(){
   if(/[A-Z]\d{2}(\.\d+)?/.test(g(/Diagnose\s*[:：]\s*(.+)/)))checks.push(['ok','ICD-10 code present']);
   html+='<div class="ar-checks">'+checks.map(c=>`<div class="ar-${c[0]}">${c[0]==='ok'?'✓':c[0]==='warn'?'⚠':'✕'} ${c[1]}</div>`).join('')+'</div>';
   const o=document.getElementById('biOut');o.innerHTML=html;o.hidden=false;
-}
-const HS=[
- {c:'0902.30',d:'Black tea (fermented), in immediate packings ≤ 3 kg',k:['tea','black','orthodox','ctc','packet','packets','pack','g','sachet','bag']},
- {c:'0902.40',d:'Black tea (fermented), other — bulk packings > 3 kg',k:['tea','black','orthodox','ctc','bulk','kg','sack','chest']},
- {c:'0902.10',d:'Green tea, in immediate packings ≤ 3 kg',k:['tea','green','packet','g']},
- {c:'0908.31',d:'Cardamoms, neither crushed nor ground',k:['cardamom','large','big','black','whole','dried','alaichi']},
- {c:'0910.11',d:'Ginger, neither crushed nor ground',k:['ginger','fresh','dried','whole']},
- {c:'5701.10',d:'Carpets, knotted, of wool or fine animal hair',k:['carpet','rug','knotted','hand','woollen','wool','tibetan']},
- {c:'6214.20',d:'Shawls, scarves, mufflers, of wool or fine animal hair',k:['shawl','pashmina','scarf','stole','muffler','cashmere','wool']},
- {c:'8541.43',d:'Photovoltaic cells assembled in modules or made up into panels',k:['solar','pv','panel','module','photovoltaic','w','watt']},
- {c:'8517.13',d:'Smartphones',k:['smartphone','phone','mobile','android','iphone','cellular']},
- {c:'8471.30',d:'Portable data-processing machines ≤ 10 kg (laptops)',k:['laptop','notebook','computer','portable']},
- {c:'3004.90',d:'Medicaments in measured doses / retail packing (other)',k:['paracetamol','tablet','tablets','capsule','medicine','mg','syrup','drug']},
- {c:'2523.29',d:'Portland cement (other than white)',k:['cement','portland','opc','ppc']}
-];
-function hsTry(s){document.getElementById('hsIn').value=s;runHS();}
-function runHS(){
-  const q=document.getElementById('hsIn').value.toLowerCase();
-  const toks=q.replace(/(\d+)\s*(g|kg|w|mg)\b/g,' $2 ').split(/[^a-z]+/).filter(Boolean);
-  const sc=HS.map(h=>{const hit=h.k.filter(k=>toks.includes(k));return {...h,hit,s:hit.length?hit.length+(toks.includes(h.k[0])?1.5:0):0}}).filter(h=>h.s>0).sort((a,b)=>b.s-a.s).slice(0,3);
-  const o=document.getElementById('hsOut');
-  if(!sc.length){o.innerHTML='<div class="ar-warn">⚠ No confident match in the demo table — this would be routed to a customs agent.</div>';o.hidden=false;return;}
-  const top=sc[0].s;
-  o.innerHTML='<table><thead><tr><th>HS code</th><th>Heading</th><th>Match</th></tr></thead><tbody>'+sc.map((h,i)=>`<tr><td class="n"${i===0?' style="color:var(--sky);font-weight:700"':''}>${h.c}</td><td>${esc(h.d)}<div style="font-size:.7rem;color:var(--muted);margin-top:2px">matched: ${h.hit.join(', ')}</div></td><td><div class="hs-bar"><i style="width:${Math.round(h.s/top*100)}%"></i></div></td></tr>`).join('')+'</tbody></table>'+
-    `<div class="ar-checks"><div class="ar-ok">✓ Suggested: ${sc[0].c} — confirm national tariff line in ASYCUDA</div></div>`;
-  o.hidden=false;
 }
 
 /* ── AI in School syllabus ── */
@@ -3304,7 +3205,8 @@ function dmRoute(){
 }
 renderDomain();
 window.addEventListener('hashchange',dmRoute);
-function legalRoute(){const m=(location.hash||'').match(/^#(privacy|terms|documents)$/);if(m)showPage(m[1]);}
+function legalRoute(){const m=(location.hash||'').match(/^#(privacy|terms|documents)$/);if(m)showPage(m[1]);
+  else if(location.hash==='#customs'){showPage('airesearch');arJump('ar-hs');}}
 window.addEventListener('hashchange',legalRoute);
 
 /* ── Courses from MounTech Academy ──
@@ -3464,7 +3366,7 @@ const HP=[
   out:'<b>status</b> DANGER<br><b>alert</b> CAP warning in Nepali<br><b>to</b> SMS · siren · radio',link:'ar-disaster',cta:'See the early-warning research'},
  {tag:'Trade AI · Customs',title:'Product description → HS code',
   inp:'“Orthodox black tea,<br>250 g packets”',
-  out:'<b>HS</b> 0902.30<br>Black tea, packings ≤ 3 kg<br><b>next</b> agent confirms',link:'ar-hs',cta:'Try the HS code finder'}
+  out:'<b>Nepal line</b> 0902.30.00<br>Black tea, packings ≤ 3 kg<br><b>next</b> agent confirms',link:'ar-hs',cta:'Try the customs demo'}
 ];
 let hpI=0,hpT=null;
 function hpShow(i){
