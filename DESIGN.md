@@ -64,7 +64,16 @@ Sections fade up 12px once. Arrows move 4px and borders darken on hover. Pointin
 ## When you change things
 
 - Edit the next event on both Home (`#nextEvent`, with its `data-start`) and Community.
-- Page links are `#consulting`, `#research`, `#documents`, `#customs`, `#academy`, `#community` and `#about`. Add `data-jump="section-id"` to open a page at a section, or `data-pillar` for an Academy programme.
+- Page links are `#consulting`, `#research`, `#documents`, `#forecast`, `#customs`, `#academy`, `#community` and `#about`. Add `data-jump="section-id"` to open a page at a section, or `data-pillar` for an Academy programme.
+
+## Forecast dashboard
+
+Lives in `demo/forecast` and opens at `#forecast`. Everything runs in the visitor's browser.
+
+- `engine.js` holds the methods. Add new Dashain and Laxmi Puja dates to `FESTIVALS` each year, once announced.
+- `text.js` holds every phrase in English and Nepali. `app.js` is the page, `charts.js` draws, `dash.css` styles.
+- `data.json`: the shop and the hourly electricity demand are invented and must stay labelled as sample data. Real parts: Kathmandu temperatures (NOAA GSOD, station 44454), COVID-19 cases (Johns Hopkins University, CC BY 4.0).
+- Charts use two colours, blue for what happened and green for the forecast. Amber circles mark unusual days.
 
 ## Pictures
 

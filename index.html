@@ -847,7 +847,9 @@ h1,h2,h3,h4{letter-spacing:-.012em;font-weight:600}
 <script type="module" src="demo/citizenship/kyc.js"></script>
 <link rel="stylesheet" href="demo/customs/customs.css">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="demo/forecast/dash.css">
 <script type="module" src="demo/customs/customs.js"></script>
+<script type="module" src="demo/forecast/app.js"></script>
 </head>
 <body>
 <a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Skip to content</a>
@@ -884,6 +886,7 @@ h1,h2,h3,h4{letter-spacing:-.012em;font-weight:600}
    <a href="#consulting">Consulting</a>
    <a href="#research">Applied AI &amp; Research</a>
    <a href="#documents">Nepali documents</a>
+   <a href="#forecast">Forecast dashboard</a>
    <a href="#academy">Academy</a>
    <a href="#community">Community</a>
    <a href="#about">About</a>
@@ -1004,7 +1007,7 @@ h1,h2,h3,h4{letter-spacing:-.012em;font-weight:600}
         <article class="job"><img src="assets/pictures/karnali.webp" width="960" height="600" loading="lazy" alt="Satellite view of the green Karnali river leaving forested hills at Chisapani and splitting into pale, braided channels"><span class="status">Research</span><h3>Early warning for floods</h3><p class="who">With universities and agencies</p>
           <p><b>The problem.</b> Warnings often arrive too late, or in a language people don’t read.</p><p><b>What we are doing.</b> Designing one chain from river gauges and radar to forecasts, and then to alerts in Nepali that people hear.</p><a class="go" href="#research" data-jump="ar-disaster">Read the research</a></article>
         <article class="job"><img src="assets/pictures/covid.webp" width="960" height="600" loading="lazy" alt="Line chart of new confirmed COVID-19 cases a day in Nepal from March 2020 to December 2021, peaking at about 9,000 in May 2021"><span class="status">Delivered 2020–21</span><h3>COVID-19 tracking and forecasts for Nepal</h3><p class="who">Public health</p>
-          <p><b>The problem.</b> The pandemic response needed to see what was likely to happen next.</p><p><b>What it did.</b> Gave ten-day case forecasts, district-level analytics and a bot for public questions. The same methods suit hospital capacity and electricity demand.</p><a class="go" href="#research" data-jump="ar-other">Read more</a></article>
+          <p><b>The problem.</b> The pandemic response needed to see what was likely to happen next.</p><p><b>What it did.</b> Gave ten-day case forecasts, district-level analytics and a bot for public questions. The same methods suit shops, hospital capacity and electricity demand.</p><a class="go" href="#forecast">Try the forecast dashboard</a></article>
       </div>
       <p class="more"><a class="go" href="#research">All applied AI and research</a></p>
     </div>
@@ -1369,7 +1372,9 @@ Rechnungsbetrag:                                                     62,91 €</
              <li><b>Public health</b><span class="pa-tag">Delivered</span>COVID-19 tracking for Nepal during the 2020–21 response: 10-day case forecasts, district-level analytics and a question-answering bot for public queries.</li>
              <li><b>Hospitals</b>Forecasts of admissions, bed occupancy and medicine stock to plan staff and supplies ahead of demand.</li>
              <li><b>Energy</b>Electricity demand forecasting for power utilities: daily peaks, seasonal and festival load, and hydropower dispatch planning.</li>
+             <li><b>Shops</b><span class="pa-tag">Demo</span>Sales forecasts for each product, with an order list for the next delivery and for Dashain and Tihar.</li>
            </ul>
+           <a class="go" href="#forecast">Try the forecast dashboard</a>
            <div class="proj-stack">Statistical &amp; ML forecasting · Dashboards · Natural-language Q&amp;A</div>
          </div>
          <div class="proj-card">
@@ -1614,6 +1619,55 @@ Rechnungsbetrag:                                                     62,91 €</
    </div>
  </section>
  <div id="contact-documents"></div>
+</div>
+
+<div class="page" id="page-forecast">
+ <section class="section" style="padding-bottom:0">
+   <div class="wrap">
+     <h1 class="h1">See what is likely to happen next, and how sure we are</h1>
+     <p class="lead" style="margin:18px 0 36px;max-width:720px">One dashboard for a shop, a power grid and an epidemic. Look at the past, get a forecast with an honest range, and check how often that range has been right.</p>
+     <div class="fd" data-forecast><p>Loading the dashboard…</p><noscript>The dashboard needs JavaScript.</noscript></div>
+   </div>
+ </section>
+ <section class="section" id="fc-power" style="scroll-margin-top:70px">
+   <div class="wrap">
+     <h2 class="h2">How electricity demand could be forecast for Nepal</h2>
+     <p class="lead" style="margin-top:14px;max-width:760px">The Nepal Electricity Authority needs four forecasts, not one. Each supports a different decision and needs different data. This is our proposal. MounTech has not done this work for the authority.</p>
+     <table class="pw-t pw-w" style="margin-top:28px"><thead><tr><th scope="col">Looking ahead</th><th scope="col">Decision it supports</th><th scope="col">What drives it</th></tr></thead><tbody>
+       <tr><th scope="row">Next 1 to 3 days, hour by hour</th><td>Which plants to run, and how much to buy or sell on the Indian exchange</td><td>Recent demand, weather forecast, hour, Saturday or holiday</td></tr>
+       <tr><th scope="row">Next 2 weeks</th><td>Maintenance, crews, festival evenings</td><td>Weather, Dashain and Tihar counted by the Nepali calendar</td></tr>
+       <tr><th scope="row">Next season</th><td>Winter imports, reservoir use at Kulekhani</td><td>Usual temperatures, growth in connections, river flow for supply</td></tr>
+       <tr><th scope="row">Next 5 to 20 years</th><td>New plants, lines and substations</td><td>Scenarios for income, industry, electric vehicles and electric cooking</td></tr>
+     </tbody></table>
+     <div class="pw-grid">
+       <div>
+         <h3>Festivals need their own model</h3>
+         <p>Highest demand on Laxmi Puja evening. The authority expected about 1,700 MW in 2026, and the grid reached 1,813 MW.</p>
+         <div class="fd-lp" data-lp-chart></div>
+         <p style="font-size:.88rem;margin-top:10px">Published figures, reported by The Kathmandu Post on 8 November 2026: <a class="dc-a" href="https://kathmandupost.com/national/2026/11/08/nepal-expects-peak-electricity-demand-to-reach-1-700mw-on-laxmi-puja" target="_blank" rel="noopener">2022 to 2025 and the forecast</a>, <a class="dc-a" href="https://kathmandupost.com/money/2026/11/08/nepal-s-peak-electricity-demand-hits-1-813mw-on-laxmi-puja-evening" target="_blank" rel="noopener">2026</a>.</p>
+       </div>
+       <div>
+         <h3>Weather is worth adding</h3>
+         <p>Nepal’s hourly records aren’t public, so we tested this dashboard’s method on real demand from Victoria, Australia. We forecast the daily peak 1 to 7 days ahead, from 85 dates in 2013 and 2014.</p>
+         <table class="pw-t"><thead><tr><th scope="col">Method</th><th scope="col" class="n">Average miss</th></tr></thead><tbody>
+           <tr><th scope="row">Repeat last week</th><td class="n">8.0%</td></tr>
+           <tr><th scope="row">Average of three simple methods</th><td class="n">6.8%</td></tr>
+           <tr><th scope="row">Weather model, usual temperatures for the season</th><td class="n">6.0%</td></tr>
+           <tr><th scope="row">Weather model, if the temperature were known exactly</th><td class="n">4.2%</td></tr>
+         </tbody></table>
+         <p style="font-size:.88rem">With a real weather forecast, the result should fall between the last two rows. Nepal’s climate and grid differ, so these numbers show the method works, not what it would score here. Data: Australian Energy Market Operator, from the <a class="dc-a" href="https://github.com/tidyverts/tsibbledata" target="_blank" rel="noopener">tsibbledata</a> collection.</p>
+       </div>
+     </div>
+     <div class="pw-grid">
+       <div><h3>What we would need</h3>
+         <ul class="pw-list"><li>Three or more years of hourly load from the Load Dispatch Centre, by substation if possible.</li><li>A record of every power cut and load limit. Measured load is lower than real demand when supply was cut.</li><li>Exports kept separate. The system peak includes power sold to India, and the national peak doesn’t.</li><li>Past weather and weather forecasts for several cities, from the Department of Hydrology and Meteorology.</li><li>New connections, large industrial users and electric vehicle charging, by month.</li></ul></div>
+       <div><h3>How we would start</h3>
+         <ul class="pw-list"><li>Test on past data against the authority’s own forecasts, with the same information it had each day.</li><li>Run beside the current method for one full winter and one Dashain and Tihar, without changing operations.</li><li>Report the average miss, the miss at the evening peak, and how often the range was right.</li><li>Adopt it only if it beats the current method.</li></ul>
+         <p style="margin-top:22px"><button class="btn btn-primary" onclick="scrollContact()">Talk to us about forecasting</button></p></div>
+     </div>
+   </div>
+ </section>
+ <div id="contact-forecast"></div>
 </div>
 
 <!-- ═══════════ ACADEMY PAGE ═══════════ -->
@@ -2306,6 +2360,7 @@ Rechnungsbetrag:                                                     62,91 €</
        <li><a href="#research">Applied AI and research</a></li>
        <li><a href="#documents">Nepali documents</a></li>
        <li><a href="#customs">Customs papers</a></li>
+       <li><a href="#forecast">Forecast dashboard</a></li>
        <li><a href="#community">Community</a></li>
        <li><a href="#about">About</a></li></ul></div>
      <div><h2>Academy</h2><ul>
@@ -2358,8 +2413,8 @@ const COURSES=[
 ═══════════════════════════════════ */
 let curPage='home';
 // Every page has its own link to share: mountech.com.np/#consulting, /#research and so on.
-const ROUTES={home:'home',consulting:'consulting',research:'airesearch',documents:'documents',academy:'academy',community:'community',about:'about',privacy:'privacy',terms:'terms'};
-const TITLES={home:document.title,consulting:'Technology consulting',airesearch:'Applied AI and research',documents:'Nepali documents',academy:'MounTech Academy',community:'MLDSN Nepal community',about:'About',privacy:'Privacy policy',terms:'Terms of use'};
+const ROUTES={home:'home',consulting:'consulting',research:'airesearch',documents:'documents',forecast:'forecast',academy:'academy',community:'community',about:'about',privacy:'privacy',terms:'terms'};
+const TITLES={home:document.title,consulting:'Technology consulting',airesearch:'Applied AI and research',documents:'Nepali documents',forecast:'Forecast dashboard',academy:'MounTech Academy',community:'MLDSN Nepal community',about:'About',privacy:'Privacy policy',terms:'Terms of use'};
 function pageOfHash(){
   const h=location.hash.slice(1);
   return h===''?'home':h==='customs'?'airesearch':/^ai-for-/.test(h)?'academy':ROUTES[h];
@@ -2369,7 +2424,7 @@ function showPage(id){
   document.getElementById('page-'+id).classList.add('active');
   const name=Object.keys(ROUTES).find(k=>ROUTES[k]===id);
   document.querySelectorAll('.nav-links a').forEach(a=>{
-    if(a.hash==='#'+(id==='documents'?'research':name))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    if(a.hash==='#'+(id==='documents'||id==='forecast'?'research':name))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   window.scrollTo({top:0,behavior:'instant'});
   curPage=id;
   document.title=id==='home'?TITLES.home:TITLES[id]+' | MounTech Solution';
