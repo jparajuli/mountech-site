@@ -73,7 +73,7 @@ Lives in `demo/forecast` and opens at `#forecast`. Everything runs in the visito
 - `engine.js` holds the methods. Add new Dashain and Laxmi Puja dates to `FESTIVALS` each year, once announced.
 - `text.js` holds every phrase in English and Nepali. `app.js` is the page, `charts.js` draws, `dash.css` styles.
 - `data.json`: the shop and the hourly electricity demand are invented and must stay labelled as sample data. The real part is Kathmandu temperatures (NOAA GSOD, station 44454).
-- `dengue.json`: reported cases by district and month, January 2022 to November 2024 (OpenDengue V1.3, CC BY 4.0). December 2024 is left out because its district data is incomplete. `dengue-engine.js` ranks districts, `dengue.js` draws the tab. Always call it a demonstration until current data is connected.
+- `dengue.json`: reported cases by district and month, January 2022 to November 2024 (OpenDengue V1.3, CC BY 4.0). December 2024 is left out because its district data is incomplete. `dengue-engine.js` ranks districts, `dengue.js` draws the tab. Always call it a demonstration until current data is connected. A link with `data-dash="dengue"` opens the dashboard on that tab.
 - The district map must show Nepal’s official 2020 boundary, with Limpiyadhura, Lipulekh and Kalapani in Darchula. Many public map files don’t. Licence in `MAP-LICENSE.txt`.
 - Charts use two colours, blue for what happened and green for the forecast. Amber circles mark unusual days.
 
@@ -92,7 +92,7 @@ Every picture shows the real subject, or is a sample that says it is one. No sto
 | `bill` | The sample German bill on the research page, invented patient | Drawn from the sample |
 | `sympsay` | Screens from SympSay's public page, with its sample notes | Screen capture |
 | `speech` | Spectrogram of "meeting ma decision bhayo", synthetic voice | eSpeak NG |
-| `covid` | New confirmed cases a day in Nepal, 7-day average | Johns Hopkins CSSE, CC BY 4.0 |
+| `dengue` | Reported dengue cases by district, September 2024 | Drawn from `demo/forecast/dengue.json` (OpenDengue, CC BY 4.0) |
 | `sovereign` | The word Nepali, split into its written syllables | Type |
 
 The footer skyline is the Himalaya from Nagarkot, worked out from Mapzen elevation tiles. The credits line in the footer must stay while these pictures are used.
