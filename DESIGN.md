@@ -63,7 +63,7 @@ Nothing moves by itself. Pointing at a line of the record outlines the same line
 
 1. **Opening:** what we do, two buttons, one example.
 2. **What we do:** five lines, each linked to its page.
-3. **Work you can look at:** customs first, then five projects with their status.
+3. **Projects:** six pictures with the name only, each linked to the page that explains it.
 4. **About:** a short paragraph and the next event.
 5. **Contact.**
 
@@ -72,7 +72,7 @@ Each project appears once on a page. Details belong on the project's own page.
 ## Writing
 
 - Say what a thing does, for whom, and how far along it is.
-- Every project carries a status: Free early version, Demo, Prototype, Research or Delivered. A filled green dot means people can use it now for real work, so a demo never gets one.
+- Every project carries a status on its own page and on Applied AI, but not on the home page: Free early version, Demo, Prototype, Research or Delivered. A filled green dot means people can use it now for real work, so a demo never gets one.
 - Say when a sample or value is invented, recorded or illustrative.
 - No clients, numbers, awards or quotes that we can't show.
 - A goal is a goal. Don't set it in large numbers that look like results.

@@ -4,6 +4,15 @@ import Pic from '../components/Pic.astro';
 import Event from '../components/Event.astro';
 // The site used to be one page with # links. Send old shared links to the right address.
 const OLD = { home: '/', consulting: '/consulting', research: '/research', documents: '/documents', forecast: '/forecast', customs: '/customs', academy: '/academy', community: '/community', about: '/about', privacy: '/privacy', terms: '/terms' };
+// Names only here. What each project does, and how far along it is, stands on its own page.
+const PROJECTS = [
+  ['Nepali documents', '/documents', 'certificate'],
+  ['Customs papers', '/customs', 'customs'],
+  ['Forecasting', '/forecast', 'dengue'],
+  ['SympSay', '/applied-ai#sympsay', 'sympsay'],
+  ['Flood early warning', '/research#floods', 'karnali'],
+  ['Nepali speech recognition', '/research#speech', 'speech'],
+];
 ---
 <Base title="MounTech Solution: technology consulting and applied AI, Kathmandu" topic="Tech consulting"
   description="An engineering consultancy in the Kathmandu Valley. Independent technology advice, AI that reads Nepali documents and customs papers, forecasting, and AI training.">
@@ -13,7 +22,7 @@ const OLD = { home: '/', consulting: '/consulting', research: '/research', docum
     <div>
       <h1>Technology consulting and applied AI in the Kathmandu Valley</h1>
       <p class="lead">We advise organisations on technology decisions, build AI that works on their own documents and data, and train the staff who will run it.</p>
-      <div class="btns"><a class="btn" href="#work">See our work</a><a class="btn line" href="#contact">Talk to us</a></div>
+      <div class="btns"><a class="btn" href="#work">See our projects</a><a class="btn line" href="#contact">Talk to us</a></div>
     </div>
     <div>
       <div class="paper">
@@ -36,38 +45,25 @@ const OLD = { home: '/', consulting: '/consulting', research: '/research', docum
   <section class="section tint"><div class="wrap">
     <h2>What we do</h2>
     <div class="rows">
-      <a class="row-link" href="/consulting"><h3>Technology consulting</h3><p>IT strategy, AI adoption, cloud, security, data and procurement. We don’t resell hardware or licences.</p></a>
-      <a class="row-link" href="/applied-ai"><h3>Applied AI</h3><p>Software that reads certificates and customs papers, and forecasts demand. A person checks anything uncertain.</p></a>
-      <a class="row-link" href="/research"><h3>Research</h3><p>Flood early warning, speech recognition for Nepali, and running language models inside Nepal.</p></a>
-      <a class="row-link" href="/academy"><h3>MounTech Academy</h3><p>Courses for engineers, an AI literacy programme for schools, and training for organisations and professions.</p></a>
-      <a class="row-link" href="/community"><h3>MLDSN Nepal</h3><p>Our non-profit partner network for machine learning and data science. Webinars and workshops, many of them free.</p></a>
+      <a class="row-link" href="/consulting"><h3>Technology consulting</h3><p>Independent advice on IT, AI, cloud and security.</p></a>
+      <a class="row-link" href="/applied-ai"><h3>Applied AI</h3><p>Software that reads papers and forecasts demand.</p></a>
+      <a class="row-link" href="/research"><h3>Research</h3><p>Floods, Nepali speech and language models.</p></a>
+      <a class="row-link" href="/academy"><h3>MounTech Academy</h3><p>AI courses for engineers, schools and organisations.</p></a>
+      <a class="row-link" href="/community"><h3>MLDSN Nepal</h3><p>Our non-profit partner community, with webinars and workshops.</p></a>
     </div>
   </div></section>
 
   <section class="section" id="work"><div class="wrap">
-    <h2>Work you can look at</h2>
-    <article class="case">
-      <div>
-        <span class="status">Prototype, with a demo</span>
-        <h3>Customs papers, checked before you file</h3>
-        <p>A wrong tariff code can mean the wrong duty, delays at the border and penalties. The prototype reads the invoice, packing list and Letter of Credit, suggests a code from Nepal’s tariff with its reasons, and lists what doesn’t match.</p>
-        <p>In this invented shipment it found that the invoice says 500 phones and the packing list 480, and that the unit price is USD 142 on the invoice but USD 135 in the credit. A customs agent has to settle both before anything is released.</p>
-        <div class="btns"><a class="btn" href="/customs">Try the customs demo</a></div>
-      </div>
-      <Pic name="customs" sizes="(max-width:900px) 100vw, 640px" alt="Sample invoice, packing list and Letter of Credit for invented companies, with the details that disagree marked in amber" />
-    </article>
-    <ul class="list work">
-      <li><Pic name="dengue" sizes="200px" alt="Map of Nepal’s 77 districts shaded by reported dengue cases in September 2024" /><div><h3><a href="/forecast">Forecasts for dengue, shops and electricity</a></h3><p>Which districts are likely to have the most dengue next month, what a shop should order, and how much power a city will need, each with a likely range.</p></div><span class="status">Demo</span></li>
-      <li><Pic name="sympsay" sizes="200px" alt="SympSay screens with a diary entry and a one-page summary for a sample patient" /><div><h3><a href="https://lowlight-diary.vercel.app/" target="_blank" rel="noopener">SympSay, a symptom diary you can speak to</a></h3><p>Say a sentence in English or Nepali and it becomes a diary entry, with one page a month for the doctor. We can’t read the diaries.</p></div><span class="status on">Free early version</span></li>
-      <li><Pic name="karnali" sizes="200px" alt="Satellite view of the Karnali river at Chisapani" /><div><h3><a href="/research#floods">Early warning for floods</a></h3><p>A design that joins river gauges and radar to forecasts, and forecasts to alerts in Nepali.</p></div><span class="status">Research</span></li>
-      <li><Pic name="speech" sizes="200px" alt="Spectrogram of a mixed Nepali and English sentence" /><div><h3><a href="/research#speech">Speech recognition for Nepali</a></h3><p>For the way people talk, including English words inside Nepali sentences.</p></div><span class="status">Research</span></li>
+    <h2>Projects</h2>
+    <ul class="list tiles">
+      {PROJECTS.map(([name, href, pic]) => <li><a href={href}><Pic name={pic} sizes="(max-width:560px) 50vw, 380px" alt="" /><h3>{name}</h3></a></li>)}
     </ul>
   </div></section>
 
   <section class="section tint"><div class="wrap split">
     <div class="text">
       <h2>Founded in 2019, based in Sanepa</h2>
-      <p>We are engineers, researchers and teachers. When a project ends, your own staff should be able to run what we built and check what it says. Where records are sensitive, we design systems that keep them on your premises.</p>
+      <p>We are engineers, researchers and teachers. When a project ends, your own staff should be able to run what we built.</p>
       <p><a class="go" href="/about">Who runs MounTech</a></p>
       <Event />
     </div>
