@@ -62,10 +62,11 @@ Nothing moves by itself. Pointing at a line of the record outlines the same line
 ## Home page order
 
 1. **Opening:** what we do, two buttons, one example.
-2. **What we do:** five lines, each linked to its page.
-3. **Projects:** six pictures with the name only, each linked to the page that explains it.
-4. **About:** a short paragraph and the next event.
-5. **Contact.**
+2. **MounTech Academy:** the main product, in its own navy section with its four programmes by name.
+3. **What else we do:** four lines, each linked to its page.
+4. **Projects:** six pictures with the name only, each linked to the page that explains it.
+5. **About:** a short paragraph and the next event.
+6. **Contact.**
 
 Each project appears once on a page. Details belong on the project's own page.
 
@@ -109,6 +110,7 @@ Every picture shows the real subject, or is a sample that says it is one. No sto
 | `customs` | The papers of the "Phones and solar panels" sample in `public/demo/customs/results.json`; the amber marks are the differences the prototype recorded | Drawn from the sample |
 | `certificate` | Sample certificate from the citizenship demo, invented person | `public/demo/citizenship/samples/tilted.jpg` |
 | `sympsay` | Screens from SympSay's public page, with its sample notes | Screen capture |
+| `academy` | Home page of the Academy site, December 2026. Take a new one when it changes. | Screen capture |
 | `speech` | Spectrogram of "meeting ma decision bhayo", synthetic voice | eSpeak NG |
 | `dengue` | Reported dengue cases by district, September 2024 | Drawn from `public/demo/forecast/dengue.json` (OpenDengue, CC BY 4.0) |
 | `sovereign` | The word Nepali, split into its written syllables | Type |

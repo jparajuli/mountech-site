@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
 import Event from '../components/Event.astro';
+import { ACADEMY } from '../site.js';
+import { ACADEMY_URL } from '../academy.js';
 // The site used to be one page with # links. Send old shared links to the right address.
 const OLD = { home: '/', consulting: '/consulting', research: '/research', documents: '/documents', forecast: '/forecast', customs: '/customs', academy: '/academy', community: '/community', about: '/about', privacy: '/privacy', terms: '/terms' };
 // Names only here. What each project does, and how far along it is, stands on its own page.
@@ -21,8 +23,8 @@ const PROJECTS = [
   <section class="hero"><div class="wrap">
     <div>
       <h1>Technology consulting and applied AI in the Kathmandu Valley</h1>
-      <p class="lead">We advise organisations on technology decisions, build AI that works on their own documents and data, and train the staff who will run it.</p>
-      <div class="btns"><a class="btn" href="#work">See our projects</a><a class="btn line" href="#contact">Talk to us</a></div>
+      <p class="lead">We teach AI at MounTech Academy, advise organisations on technology decisions, and build AI that works on their own documents and data.</p>
+      <div class="btns"><a class="btn" href="#academy">MounTech Academy</a><a class="btn line" href="#work">See our projects</a></div>
     </div>
     <div>
       <div class="paper">
@@ -42,13 +44,23 @@ const PROJECTS = [
     </div>
   </div></section>
 
+  <section class="feature" id="academy"><div class="wrap">
+    <div>
+      <span class="status on">Running now</span>
+      <h2>MounTech Academy</h2>
+      <p class="lead">Our main product: AI and technology training, online and in the classroom.</p>
+      <ul>{ACADEMY.filter(([h]) => h !== '/academy/certification').map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul>
+      <div class="btns"><a class="btn" href={`${ACADEMY_URL}/courses`} target="_blank" rel="noopener">Browse courses</a><a class="btn line" href="/academy">About the Academy</a></div>
+    </div>
+    <Pic name="academy" sizes="(max-width:900px) 100vw, 640px" alt="Home page of the MounTech Academy site, with buttons to browse courses and create a free account" />
+  </div></section>
+
   <section class="section tint"><div class="wrap">
-    <h2>What we do</h2>
+    <h2>What else we do</h2>
     <div class="rows">
       <a class="row-link" href="/consulting"><h3>Technology consulting</h3><p>Independent advice on IT, AI, cloud and security.</p></a>
       <a class="row-link" href="/applied-ai"><h3>Applied AI</h3><p>Software that reads papers and forecasts demand.</p></a>
       <a class="row-link" href="/research"><h3>Research</h3><p>Floods, Nepali speech and language models.</p></a>
-      <a class="row-link" href="/academy"><h3>MounTech Academy</h3><p>AI courses for engineers, schools and organisations.</p></a>
       <a class="row-link" href="/community"><h3>MLDSN Nepal</h3><p>Our non-profit partner community, with webinars and workshops.</p></a>
     </div>
   </div></section>
