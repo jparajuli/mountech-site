@@ -20,7 +20,7 @@ try {
     document.querySelector('[data-count]').textContent = live.courses.length;
     apply();
   }
-  if (cards && live.professions.length) swap(cards, plannedLast([...live.professions, ...known.filter(p => p.link)]).map(professionCard).join(''));
+  if (cards && live.professions.length) swap(cards, plannedLast([...live.professions, ...known.filter(p => p.link || (p.planned && !live.professions.some(l => l.slug === p.slug)))]).map(professionCard).join(''));
   const one = detail && live.professions.find(p => p.id === detail.dataset.profession);
   if (one) swap(detail, professionDetail(one));
 } catch (e) { console.warn('Showing the built-in course list:', e.message); }
