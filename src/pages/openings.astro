@@ -1,0 +1,101 @@
+---
+// Preview only: three openings for the home page, to compare. Delete once one is chosen.
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import { EVENT } from '../site.js';
+import { ACADEMY_URL, professions } from '../academy.js';
+
+const WHO = { doctors: 'doctors', lawyers: 'lawyers', banking: 'bankers', engineers: 'civil engineers', accounts: 'accountants', media: 'journalists', nurses: 'nurses and pharmacists', agri: 'agriculture', tourism: 'tourism', retail: 'shops', hr: 'HR teams', physicists: 'physicists' };
+const finder = Object.entries(WHO).map(([id, who]) => { const p = professions.find(x => x.id === id); return { id, who, title: p.t, hours: p.hours.replace(' h', ' hours'), out: p.out.slice(0, 3) }; });
+const SHOW = [
+  ['teach AI', 'academy', '/academy', 'MounTech Academy', 'Running now', true, 'Home page of the MounTech Academy site'],
+  ['read Nepali papers', 'certificate', '/documents', 'Nepali documents', 'Demo, with an invented person', false, 'Sample citizenship certificate for an invented person'],
+  ['check customs files', 'customs', '/customs', 'Customs papers', 'Prototype, with a demo', false, 'Sample invoice, packing list and Letter of Credit for invented companies'],
+  ['forecast demand', 'dengue', '/forecast', 'Forecasting', 'Demo', false, 'Map of Nepal’s 77 districts shaded by reported dengue cases'],
+];
+---
+<Base title="Three openings to compare" description="Preview of three openings for the home page." noindex topic={false}>
+  <h1 class="off">Three openings to compare</h1>
+
+  <p class="tag wrap" id="one"><b>Option 1.</b> Mountains</p>
+  <section class="o1">
+    <Pic name="imja-wide" eager sizes="100vw" alt="Satellite view of Imja glacial lake among glaciers and snow peaks in the Everest region" />
+    <div class="wrap">
+      <h2>Learn AI and put it to work in Nepal</h2>
+      <p class="lead">Courses at MounTech Academy, and engineers who build AI for your own documents and data.</p>
+      <div class="btns"><a class="btn" href={`${ACADEMY_URL}/courses`} target="_blank" rel="noopener">Browse courses</a><a class="btn line" href="/#work">See our projects</a></div>
+      <a class="next" href={EVENT.url} target="_blank" rel="noopener"><span>Free webinar, 10 January 2027</span><b>{EVENT.title}</b></a>
+    </div>
+  </section>
+  <div class="wrap cap"><p class="small">Imja glacial lake, Everest region. Sentinel-2, 17 December 2024.</p></div>
+
+  <p class="tag wrap" id="two"><b>Option 2.</b> Pick your work</p>
+  <section class="o2"><div class="wrap">
+    <div>
+      <h2><label for="who">AI training for</label> <select id="who">{finder.map(f => <option value={f.id}>{f.who}</option>)}</select></h2>
+      <p class="lead">Short courses built around one profession, with cases, tools and rules from your own work. MounTech also builds AI and advises organisations.</p>
+      <div class="btns"><a class="btn line" href="/academy">All Academy programmes</a><a class="btn line" href="/#work">See our projects</a></div>
+    </div>
+    <div aria-live="polite">{finder.map((f, i) => <div class="card" data-who={f.id} hidden={i > 0}><p class="k">{f.hours}</p><h3>{f.title}</h3><p>By the end, you can:</p><ul>{f.out.map(o => <li>{o}</li>)}</ul><a class="btn" href={`/academy/professions/${f.id}`}>See the programme</a></div>)}</div>
+  </div></section>
+
+  <p class="tag wrap" id="three"><b>Option 3.</b> The headline is the menu</p>
+  <section class="o3"><div class="wrap">
+    <div>
+      <h2><span>We</span>{SHOW.map(([t], i) => <button aria-pressed={i === 0 ? 'true' : 'false'} data-show={i}>{t}</button>)}</h2>
+      <p class="lead">MounTech is an engineering company and AI academy in Lalitpur, Nepal.</p>
+    </div>
+    <div>{SHOW.map(([, pic, href, name, status, on, alt], i) => <a class="shot" href={href} data-pic={i} hidden={i > 0}><Pic name={pic} eager={i === 0} sizes="(max-width:900px) 100vw, 640px" alt={alt} /><span class="shot-t"><b>{name}</b><span class:list={['status', { on }]}>{status}</span></span></a>)}</div>
+  </div></section>
+
+  <script>
+    const who = document.querySelector('#who');
+    const pick = () => { for (const c of document.querySelectorAll('[data-who]')) c.hidden = c.dataset.who !== who.value; };
+    who.addEventListener('change', pick); pick();
+    const bs = [...document.querySelectorAll('[data-show]')];
+    const show = b => { for (const x of bs) x.setAttribute('aria-pressed', x === b); for (const a of document.querySelectorAll('[data-pic]')) a.hidden = a.dataset.pic !== b.dataset.show; };
+    for (const b of bs) { b.addEventListener('click', () => show(b)); b.addEventListener('pointerenter', e => e.pointerType === 'mouse' && show(b)); }
+  </script>
+</Base>
+<style>
+  .tag{padding-block:28px 14px;color:var(--text)}
+  .cap{padding-top:10px}
+  h2{font-size:clamp(2.5rem,1.4rem + 4.6vw,4.75rem);line-height:1.04}
+
+  .o1{position:relative;background:#0f2c49;color:#e4edf5;overflow:hidden;isolation:isolate}
+  .o1>:global(img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;z-index:-2}
+  .o1::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b2138f2 0%,#0b2138d9 38%,#0b213840 72%,#0b213800)}
+  .o1 .wrap{min-height:min(720px,82vh);display:flex;flex-direction:column;justify-content:center;padding-block:clamp(56px,8vw,104px)}
+  .o1 h2{color:#fff;max-width:11.5em}
+  .o1 .lead{max-width:34em;margin-top:22px}
+  .o1 .btn{background:#fff;color:#0f2c49;border-color:#fff}.o1 .btn.line{background:#0b213880;color:#fff}
+  .next{margin-top:clamp(36px,5vw,64px);color:#fff;text-decoration:none;align-self:start;border-top:1px solid #ffffff66;padding-top:14px}
+  .next span{display:block;font-size:var(--t1);color:#cfdde9}.next:hover b{text-decoration:underline}.next b{color:#fff}
+  .o1 :focus-visible{outline-color:#fff}
+  @media(max-width:700px){.o1::before{background:linear-gradient(180deg,#0b2138eb 0%,#0b2138d9 62%,#0b213826 88%)}.o1>:global(img){object-position:84% 50%}.o1 .wrap{min-height:0;padding-block:48px 190px}}
+
+  .o2{background:var(--bg3)}
+  .o2 .wrap,.o3 .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(48px,7vw,96px)}
+  .o2 label{display:block}
+  .o2 select{font:inherit;letter-spacing:inherit;color:var(--accent);background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M2 2l8 8 8-8' fill='none' stroke='%231c9c65' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 4px center/22px;border:0;border-bottom:3px solid currentColor;border-radius:0;appearance:none;padding:0 44px 4px 0;max-width:100%;field-sizing:content;cursor:pointer;text-overflow:ellipsis}
+  .o2 option{font:400 1rem var(--f-sans);color:#101a26;background:#fff}
+  .o2 .lead,.o3 .lead{margin-top:26px;max-width:32em}
+  .card{background:#0f2c49;color:#d6e2ed;border-radius:var(--r);padding:clamp(24px,3.4vw,44px);min-height:400px}
+  .card .k{color:#9fd9ba}.card h3{font:500 var(--t5)/1.16 var(--f-head);color:#fff;margin-bottom:18px}
+  .card li{margin-top:8px}.card .btn{margin-top:26px;background:#fff;color:#0f2c49;border-color:#fff}
+
+  .o3{background:#0f2c49}
+  .o3 h2,.o3 h2 span{color:#fff}.o3 h2 span{display:block}
+  .o3 button{display:block;font:inherit;letter-spacing:inherit;text-align:left;color:#8ba3b9;padding:3px 0;line-height:1.1}
+  .o3 button[aria-pressed=true]{color:#7fe0ab}
+  .o3 button:hover{color:#fff}
+  .o3 h2{font-size:clamp(2.25rem,1.3rem + 3.3vw,4rem)}
+  @media(min-width:901px){.o3 button{white-space:nowrap}}
+  .o3 .lead{color:#d6e2ed}
+  .shot{display:block;text-decoration:none;background:#fff;border-radius:var(--r);overflow:hidden}
+  .shot :global(img){width:100%;aspect-ratio:8/5;object-fit:cover;object-position:50% 0}
+  .shot-t{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:14px 18px;color:#101a26}
+  .shot-t b{color:#101a26;text-decoration:underline;text-underline-offset:4px}.shot-t .status{color:#3a4654}.shot-t .status::before{border-color:#5b6673}.shot-t .status.on::before{background:#1c734c;border-color:#1c734c}
+  .o3 :focus-visible{outline-color:#fff}
+  @media(max-width:900px){.o2 .wrap,.o3 .wrap{grid-template-columns:minmax(0,1fr)}.card{min-height:0}}
+</style>
