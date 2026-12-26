@@ -1,3 +1,4 @@
+// planned: true means it is not taught yet: it leaves the home page picker and is labelled "Planned". Remove it when the programme is ready.
 // Shown until, or unless, MounTech Academy answers with its own list. See src/scripts/academy.js.
 export const PROFESSIONS=[
  {id:'doctors',t:'AI for Doctors & Clinicians',short:'Clinical documentation, decision support, imaging AI and patient safety',
@@ -28,7 +29,7 @@ export const PROFESSIONS=[
   guard:['Never file anything containing an authority you have not read yourself','Do not upload client documents to tools that may retain or train on them','The lawyer, not the tool, is answerable to the client and the court'],
   src:'Draws on the Supreme Court of Nepal’s Judiciary ICT Policy 2026 and the ABA’s Formal Opinion 512 on generative AI (2024).'},
 
- {id:'physicists',t:'AI for Physicists & Physical Scientists',short:'Machine learning for physical data, physics-informed models and simulation',
+ {id:'physicists',planned:true,t:'AI for Physicists & Physical Scientists',short:'Machine learning for physical data, physics-informed models and simulation',
   who:'Physics faculty, researchers, MSc/PhD students and scientists in geophysics, astronomy and materials',hours:'32 h',level:'Python required',
   out:['Apply modern ML to physical data with sound statistics and uncertainty','Build physics-informed models that respect known laws','Use simulation-based inference and fast surrogates for expensive simulations','Use AI assistants in research without compromising integrity'],
   mods:[
@@ -156,7 +157,7 @@ export const PROFESSIONS=[
   guard:['Safety-critical trek information (altitude, permits, weather) is always verified','Guest passports and payment details stay out of AI tools','A person approves prices and public content'],
   src:'Built around the seasonal patterns of Nepal’s trekking and hospitality sector.'},
 
- {id:'hr',t:'AI for HR & Administration',short:'Recruitment, policies, staff support and fair use of employee data',
+ {id:'hr',planned:true,t:'AI for HR & Administration',short:'Recruitment, policies, staff support and fair use of employee data',
   who:'HR managers and officers, administrators and office managers in companies, NGOs and public bodies',hours:'24 h',level:'No coding',
   out:['Write job descriptions and policies faster, in clear inclusive language','Use AI in recruitment without introducing bias','Build an assistant that answers staff questions from your handbook','Handle employee data lawfully and fairly'],
   mods:[

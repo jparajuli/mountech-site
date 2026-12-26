@@ -9,7 +9,7 @@ const tall = await getImage({ src: imjaTall, format: 'webp', quality: 72 });
 const day = new Date(EVENT.start).toLocaleDateString('en-GB', { timeZone: 'Asia/Kathmandu', day: 'numeric', month: 'long', year: 'numeric' });
 // The Academy picker. The words finish the sentence "AI training for …"; the rest comes from the programme itself.
 const WHO = { doctors: 'doctors', lawyers: 'lawyers', banking: 'bankers', engineers: 'civil engineers', accounts: 'accountants', media: 'journalists', nurses: 'nurses and pharmacists', agri: 'agriculture', tourism: 'tourism', retail: 'shops', hr: 'HR teams', physicists: 'physicists' };
-const finder = Object.entries(WHO).map(([id, who]) => { const p = professions.find(x => x.id === id); return { id, who, title: p.t, hours: p.hours.replace(/ h$/, ' hours'), out: p.out.slice(0, 3) }; });
+const finder = Object.entries(WHO).map(([id, who]) => [who, professions.find(x => x.id === id)]).filter(([, p]) => !p.planned).map(([who, p]) => ({ id: p.id, who, title: p.t, hours: p.hours.replace(/ h$/, ' hours'), out: p.out.slice(0, 3) }));
 // The site used to be one page with # links. Send old shared links to the right address.
 const OLD = { home: '/', consulting: '/consulting', research: '/research', documents: '/documents', forecast: '/forecast', customs: '/customs', academy: '/academy', community: '/community', about: '/about', privacy: '/privacy', terms: '/terms' };
 // Names only here. What each project does, and how far along it is, stands on its own page.

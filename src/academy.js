@@ -17,13 +17,16 @@ export const courseRow = c => `<details class="acc" name="course" data-cat="${es
 <p><b>By the end:</b> ${esc(c.achieve)}</p>
 <p><a class="go" href="${ACADEMY_URL}/courses/${encodeURIComponent(c.slug)}" target="_blank" rel="noopener">Dates, fees and enrolment in the Academy</a></p></div></details>`;
 
-export const professionCard = p => `<a class="row-link" href="${p.link ? `/academy/${p.link}` : p.id ? `/academy/professions/${p.id}` : `${ACADEMY_URL}/courses/${encodeURIComponent(p.slug)}`}"><h3>${esc(p.t)}</h3><p>${esc(p.short)}</p><span>${p.mods ? esc(p.hours) : ''}</span></a>`;
+export const professionCard = p => `<a class="row-link" href="${p.link ? `/academy/${p.link}` : p.id ? `/academy/professions/${p.id}` : `${ACADEMY_URL}/courses/${encodeURIComponent(p.slug)}`}"><h3>${esc(p.t)}</h3><p>${esc(p.short)}</p><span>${p.planned ? 'Planned' : p.mods ? esc(p.hours) : ''}</span></a>`;
 
 export const professionDetail = p => `<div class="split-l"><div>
 <h2 class="sub">By the end, participants can</h2>${list(p.out)}
 ${p.guard.length ? `<h2 class="sub">Rules taught throughout</h2>${list(p.guard)}` : ''}
 <p class="small">${p.src}</p></div>
 <div><h2 class="sub">${p.mods.length} modules</h2><ol class="mods">${p.mods.map(m => `<li><h3>${esc(m[0])}</h3>${m[1] ? `<span class="small">${esc(m[1])}</span>` : ''}${list(m[2])}${m[3] ? `<p><b>Lab:</b> ${esc(m[3])}</p>` : ''}</li>`).join('')}</ol></div></div>`;
+
+// Planned programmes come after the ones we teach.
+export const plannedLast = ps => [...ps.filter(p => !p.planned), ...ps.filter(p => p.planned)];
 
 const parts = t => String(t || '').split(' · ').filter(Boolean);
 // The Academy's public list, in the shape used above.
@@ -33,7 +36,7 @@ export function fromAcademy(all) {
       achieve: c.outcomes.join(' '), modules: c.modules.map(m => ({ title: m.title, topics: parts(m.description) })) })),
     professions: all.filter(c => c.type === 'Professional Programme').map(c => {
       const known = professions.find(p => p.slug === c.id);
-      return { id: known?.id, slug: c.id, t: c.title, short: c.summary, who: c.details.replace(/^Who it is for:\s*/, ''), hours: c.duration.replace(/ hours?$/, ' h'), level: c.requirements[0] || '',
+      return { id: known?.id, planned: known?.planned, slug: c.id, t: c.title, short: c.summary, who: c.details.replace(/^Who it is for:\s*/, ''), hours: c.duration.replace(/ hours?$/, ' h'), level: c.requirements[0] || '',
         out: c.outcomes, guard: known?.guard ?? [], src: known?.src ?? '',
         mods: c.modules.map(m => { const topics = parts(m.description), lab = /^Output: /.test(topics.at(-1) || '') ? topics.pop().slice(8) : ''; return [m.title, known?.mods.find(k => k[0] === m.title)?.[1] ?? '', topics, lab]; }) };
     }),

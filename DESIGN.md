@@ -62,7 +62,7 @@ Nothing moves by itself. Pointing at a line of the record outlines the same line
 ## Home page order
 
 1. **Opening:** the photo, what we offer, two buttons and the next event. The event hides itself once it is over.
-2. **MounTech Academy:** the main product. The words in the picker are in `src/pages/index.astro`; hours and outcomes come from `src/data/professions.js`.
+2. **MounTech Academy:** the main product. The words in the picker are in `src/pages/index.astro`; hours and outcomes come from `src/data/professions.js`. Programmes marked `planned` there stay out of the picker.
 3. **What else we do:** four lines, each linked to its page.
 4. **Projects:** six pictures with the name only, each linked to the page that explains it.
 5. **About:** a short paragraph.

@@ -1,5 +1,5 @@
 // Course filter, and the Academy's current list in place of the built-in one.
-import { ACADEMY_URL, fromAcademy, courseRow, professionCard, professionDetail, categories, professions as known } from '../academy.js';
+import { ACADEMY_URL, fromAcademy, courseRow, professionCard, plannedLast, professionDetail, categories, professions as known } from '../academy.js';
 
 const rows = document.querySelector('[data-courses]'), cards = document.querySelector('[data-professions]'), detail = document.querySelector('[data-profession]');
 const filter = document.querySelector('[data-filter]');
@@ -20,7 +20,7 @@ try {
     document.querySelector('[data-count]').textContent = live.courses.length;
     apply();
   }
-  if (cards && live.professions.length) swap(cards, [...live.professions, ...known.filter(p => p.link)].map(professionCard).join(''));
+  if (cards && live.professions.length) swap(cards, plannedLast([...live.professions, ...known.filter(p => p.link)]).map(professionCard).join(''));
   const one = detail && live.professions.find(p => p.id === detail.dataset.profession);
   if (one) swap(detail, professionDetail(one));
 } catch (e) { console.warn('Showing the built-in course list:', e.message); }

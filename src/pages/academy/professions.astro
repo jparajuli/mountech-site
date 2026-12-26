@@ -1,13 +1,13 @@
 ---
 import Academy from '../../layouts/Academy.astro';
-import { professions, professionCard } from '../../academy.js';
+import { professions, professionCard, plannedLast } from '../../academy.js';
 ---
 <Academy title="AI for professions" tab="/academy/professions" contactTitle="Request a programme for your team"
   lead="What can AI safely do in your own work, under your own rules? Each programme starts with a shared core, then works through one profession’s tasks, data and regulations with invented cases from Nepali practice."
-  description="AI courses built around one profession: doctors, lawyers, bankers, engineers, farmers’ advisers, journalists and more. 24 to 32 hours, with full syllabuses.">
+  description="AI courses built around one profession: doctors, lawyers, bankers, engineers, farmers’ advisers, journalists and more. 24 hours each, with full syllabuses.">
   <section class="section tint"><div class="wrap">
     <h2>Choose a profession</h2>
-    <div class="rows two-up" data-professions set:html={professions.map(professionCard).join('')} />
+    <div class="rows two-up" data-professions set:html={plannedLast(professions).map(professionCard).join('')} />
   </div></section>
   <section class="section"><div class="wrap split">
     <div>
