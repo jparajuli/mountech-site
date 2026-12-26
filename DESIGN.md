@@ -4,7 +4,7 @@ The look of mountech.com.np: plain, exact and checkable. All styles are in one f
 
 ## Direction
 
-White pages, one deep navy, serif headings and plenty of space. The picture on the home page is a real piece of work: a sample certificate, the record read from it, and the one value a person still has to check. From naamii.org we took the generous spacing, short headlines, a calm single-colour identity and clear section breaks. We didn't take its red, blob shapes, notched cards or carousels.
+White pages, one deep navy, serif headings and plenty of space. The home page opens on a real satellite view of the Everest region, then a picker that shows a real Academy programme for the visitor’s work. From naamii.org we took the generous spacing, short headlines, a calm single-colour identity and clear section breaks. We didn't take its red, blob shapes, notched cards or carousels.
 
 ## Colour
 
@@ -21,7 +21,7 @@ White pages, one deep navy, serif headings and plenty of space. The picture on t
 | `--accent` | `#1c734c` | `#6fcf9a` | The one accent, from the logo: current page, focus, "you can use this now" |
 | `--flag` | `#8a5300` | `#f0b65a` | Only for something a person must check |
 
-Navy matches MounTech Academy. Don't add other colours or gradients.
+Navy matches MounTech Academy. Don't add other colours. The only gradient is the navy shade that keeps the text on the opening photo readable.
 
 ## Type
 
@@ -61,11 +61,11 @@ Nothing moves by itself. Pointing at a line of the record outlines the same line
 
 ## Home page order
 
-1. **Opening:** what we do, two buttons, one example.
-2. **MounTech Academy:** the main product, in its own navy section with its four programmes by name.
+1. **Opening:** the photo, what we offer, two buttons and the next event. The event hides itself once it is over.
+2. **MounTech Academy:** the main product. The words in the picker are in `src/pages/index.astro`; hours and outcomes come from `src/data/professions.js`.
 3. **What else we do:** four lines, each linked to its page.
 4. **Projects:** six pictures with the name only, each linked to the page that explains it.
-5. **About:** a short paragraph and the next event.
+5. **About:** a short paragraph.
 6. **Contact.**
 
 Each project appears once on a page. Details belong on the project's own page.
@@ -104,13 +104,12 @@ Every picture shows the real subject, or is a sample that says it is one. No sto
 | File in `src/pictures` | What it is | Source |
 | --- | --- | --- |
 | `karnali`, `karnali-wide` | Karnali river at Chisapani, 28 November 2025 | Copernicus Sentinel-2 |
-| `imja`, `imja-wide` | Imja glacial lake, 17 December 2024 | Copernicus Sentinel-2 |
+| `imja`, `imja-wide`, `imja-tall` (phones) | Imja glacial lake, 17 December 2024 | Copernicus Sentinel-2 |
 | `kulekhani` | Kulekhani hydropower reservoir, 25 November 2025 | Copernicus Sentinel-2 |
 | `kathmandu`, `kathmandu-wide` | Kathmandu and Lalitpur, 17 December 2024 | Copernicus Sentinel-2 |
 | `customs` | The papers of the "Phones and solar panels" sample in `public/demo/customs/results.json`; the amber marks are the differences the prototype recorded | Drawn from the sample |
 | `certificate` | Sample certificate from the citizenship demo, invented person | `public/demo/citizenship/samples/tilted.jpg` |
 | `sympsay` | Screens from SympSay's public page, with its sample notes | Screen capture |
-| `academy` | Home page of the Academy site, December 2026. Take a new one when it changes. | Screen capture |
 | `speech` | Spectrogram of "meeting ma decision bhayo", synthetic voice | eSpeak NG |
 | `dengue` | Reported dengue cases by district, September 2024 | Drawn from `public/demo/forecast/dengue.json` (OpenDengue, CC BY 4.0) |
 | `sovereign` | The word Nepali, split into its written syllables | Type |

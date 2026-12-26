@@ -1,9 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
-import Event from '../components/Event.astro';
-import { ACADEMY } from '../site.js';
-import { ACADEMY_URL } from '../academy.js';
+import { getImage } from 'astro:assets';
+import imjaTall from '../pictures/imja-tall.webp';
+import { ACADEMY, EVENT } from '../site.js';
+import { ACADEMY_URL, professions } from '../academy.js';
+const tall = await getImage({ src: imjaTall, format: 'webp', quality: 72 });
+const day = new Date(EVENT.start).toLocaleDateString('en-GB', { timeZone: 'Asia/Kathmandu', day: 'numeric', month: 'long', year: 'numeric' });
+// The Academy picker. The words finish the sentence "AI training for …"; the rest comes from the programme itself.
+const WHO = { doctors: 'doctors', lawyers: 'lawyers', banking: 'bankers', engineers: 'civil engineers', accounts: 'accountants', media: 'journalists', nurses: 'nurses and pharmacists', agri: 'agriculture', tourism: 'tourism', retail: 'shops', hr: 'HR teams', physicists: 'physicists' };
+const finder = Object.entries(WHO).map(([id, who]) => { const p = professions.find(x => x.id === id); return { id, who, title: p.t, hours: p.hours.replace(/ h$/, ' hours'), out: p.out.slice(0, 3) }; });
 // The site used to be one page with # links. Send old shared links to the right address.
 const OLD = { home: '/', consulting: '/consulting', research: '/research', documents: '/documents', forecast: '/forecast', customs: '/customs', academy: '/academy', community: '/community', about: '/about', privacy: '/privacy', terms: '/terms' };
 // Names only here. What each project does, and how far along it is, stands on its own page.
@@ -16,46 +22,32 @@ const PROJECTS = [
   ['Nepali speech recognition', '/research#speech', 'speech'],
 ];
 ---
-<Base title="MounTech Solution: technology consulting and applied AI, Kathmandu" topic="Tech consulting"
-  description="An engineering consultancy in the Kathmandu Valley. Independent technology advice, AI that reads Nepali documents and customs papers, forecasting, and AI training.">
+<Base title="MounTech Solution: AI courses, applied AI and technology consulting, Nepal" topic="Tech consulting"
+  description="AI courses at MounTech Academy, AI that reads Nepali documents and customs papers, forecasting, and independent technology advice. Based in the Kathmandu Valley.">
   <script slot="head" is:inline define:vars={{ OLD }}>(function(h){var p=h.match(/^ai-for-([a-z0-9-]+)$/);if(p)location.replace('/academy/professions/'+p[1]);else if(h!=='home'&&Object.prototype.hasOwnProperty.call(OLD,h))location.replace(OLD[h])})(location.hash.slice(1))</script>
 
-  <section class="hero"><div class="wrap">
-    <div>
-      <h1>Technology consulting and applied AI in the Kathmandu Valley</h1>
-      <p class="lead">We teach AI at MounTech Academy, advise organisations on technology decisions, and build AI that works on their own documents and data.</p>
-      <div class="btns"><a class="btn" href="#academy">MounTech Academy</a><a class="btn line" href="#work">See our projects</a></div>
+  <section class="hero">
+    <picture><source media="(max-width:700px)" srcset={tall.src} width="720" height="900" /><Pic name="imja-wide" eager sizes="100vw" alt="Satellite view of glaciers and snow peaks around Imja lake in the Everest region" /></picture>
+    <div class="wrap">
+      <h1>Learn AI and put it to work in Nepal</h1>
+      <p class="lead">Courses at MounTech Academy, and engineers who build AI for your own documents and data.</p>
+      <div class="btns"><a class="btn" href={`${ACADEMY_URL}/courses`} target="_blank" rel="noopener">Browse courses</a><a class="btn line" href="#work">See our projects</a></div>
+      <a class="next" href={EVENT.url} target="_blank" rel="noopener" data-until={EVENT.start}><span>Free webinar, {day}</span><b>{EVENT.title}</b></a>
     </div>
-    <div>
-      <div class="paper">
-        <Pic name="certificate-sample" eager sizes="(max-width:900px) 100vw, 640px" alt="Photo of a worn sample citizenship certificate for an invented person, typed in Nepali" />
-        <i data-f="name" style="left:43.5%;top:29.5%;width:20%;height:6%"></i>
-        <i data-f="dob" style="left:49%;top:58.7%;width:39%;height:6%"></i>
-        <i data-f="addr" style="left:55.5%;top:52.3%;width:33.5%;height:6.2%"></i>
-        <i class="look" style="left:55.5%;top:39.8%;width:34.5%;height:6.6%"></i>
-      </div>
-      <dl class="record">
-        <div data-f="name"><dt>Full name</dt><dd lang="ne">विष्णु प्रसाद अधिकारी</dd></div>
-        <div data-f="dob"><dt>Date of birth</dt><dd>2038-08-16 BS (1981-12-01 AD)</dd></div>
-        <div data-f="addr"><dt>Address</dt><dd>Lalitpur, Thecho, Ward 3</dd></div>
-        <div><dt>Place of birth</dt><dd>Lalitpur, Lele, Ward 2<span>Needs a person. The paper says ward 6.</span></dd></div>
-      </dl>
-      <p class="under"><span class="small">Our certificate reader, on a sample for an invented person.</span><a class="go" href="/documents#try">Try it</a></p>
-    </div>
-  </div></section>
+    <p class="where">Glaciers near Imja lake, Everest region</p>
+  </section>
 
-  <section class="feature" id="academy"><div class="wrap">
+  <section class="section tint"><div class="wrap finder">
     <div>
-      <span class="status on">Running now</span>
+      <span class="status on">Our main product, running now</span>
       <h2>MounTech Academy</h2>
-      <p class="lead">Our main product: AI and technology training, online and in the classroom.</p>
-      <ul>{ACADEMY.filter(([h]) => h !== '/academy/certification').map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul>
-      <div class="btns"><a class="btn" href={`${ACADEMY_URL}/courses`} target="_blank" rel="noopener">Browse courses</a><a class="btn line" href="/academy">About the Academy</a></div>
+      <p class="ask"><label for="who">AI training for</label> <select id="who">{finder.map(f => <option value={f.id}>{f.who}</option>)}</select></p>
+      <ul class="list">{ACADEMY.filter(([h]) => h !== '/academy/certification').map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul>
     </div>
-    <Pic name="academy" sizes="(max-width:900px) 100vw, 640px" alt="Home page of the MounTech Academy site, with buttons to browse courses and create a free account" />
+    <div aria-live="polite">{finder.map((f, i) => <div class="card" data-who={f.id} hidden={i > 0}><p>{f.hours}</p><h3>{f.title}</h3><p>By the end, you can:</p><ul>{f.out.map(o => <li>{o}</li>)}</ul><a class="btn" href={`/academy/professions/${f.id}`}>See the programme</a></div>)}</div>
   </div></section>
 
-  <section class="section tint"><div class="wrap">
+  <section class="section"><div class="wrap">
     <h2>What else we do</h2>
     <div class="rows">
       <a class="row-link" href="/consulting"><h3>Technology consulting</h3><p>Independent advice on IT, AI, cloud and security.</p></a>
@@ -65,20 +57,26 @@ const PROJECTS = [
     </div>
   </div></section>
 
-  <section class="section" id="work"><div class="wrap">
+  <section class="section tint" id="work"><div class="wrap">
     <h2>Projects</h2>
     <ul class="list tiles">
       {PROJECTS.map(([name, href, pic]) => <li><a href={href}><Pic name={pic} sizes="(max-width:560px) 50vw, 380px" alt="" /><h3>{name}</h3></a></li>)}
     </ul>
   </div></section>
 
-  <section class="section tint"><div class="wrap split">
+  <section class="section"><div class="wrap split">
     <div class="text">
       <h2>Founded in 2019, based in Sanepa</h2>
       <p>We are engineers, researchers and teachers. When a project ends, your own staff should be able to run what we built.</p>
       <p><a class="go" href="/about">Who runs MounTech</a></p>
-      <Event />
     </div>
     <figure class="fig"><div class="sat"><Pic name="kathmandu" sizes="(max-width:860px) 100vw, 640px" alt="Satellite view of Kathmandu and Lalitpur, with the Bagmati river, the airport runway and a marker at Sanepa" /><span class="pin" style="left:32.2%;top:60%">Sanepa</span></div><figcaption>Kathmandu and Lalitpur. Sentinel-2, 17 December 2024.</figcaption></figure>
   </div></section>
+  <script>
+    const who = document.querySelector('#who');
+    const pick = () => { for (const c of document.querySelectorAll('[data-who]')) c.hidden = c.dataset.who !== who.value; };
+    who.addEventListener('change', pick); pick();
+    const next = document.querySelector('[data-until]');
+    if (Date.now() > Date.parse(next.dataset.until) + 2 * 3600e3) next.hidden = true;
+  </script>
 </Base>
