@@ -9,10 +9,12 @@ export const NAV = [
   ['/about', 'About'],
 ];
 export const ACADEMY = [
-  ['/academy/schools', 'AI in School'],
-  ['/academy/training', 'Training for organisations'],
+  ['https://academy.mountech.com.np/ai-in-school', 'AI in School'],
+  ['https://academy.mountech.com.np/ai-training', 'AI Training for organisations'],
 ];
 // Contact form topics. Academy and Community messages go to the Academy inbox.
+// Links to the Academy's own site open in a new tab.
+export const ext = h => (h.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
 export const TOPICS = ['Tech consulting', 'Applied AI', 'Research partnership', 'Academy', 'Community / MLDSN'];
 export const isAcademy = topic => /academy|community/i.test(topic);
 // Shown on Home and Community. After `start` + 2 hours Home hides it and Community labels it as past.

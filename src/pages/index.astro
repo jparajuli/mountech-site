@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
 import { getImage } from 'astro:assets';
 import imjaTall from '../pictures/imja-tall.webp';
-import { ACADEMY, EVENT } from '../site.js';
+import { ACADEMY, ext, EVENT } from '../site.js';
 import { ACADEMY_URL, professions } from '../academy.js';
 const tall = await getImage({ src: imjaTall, format: 'webp', quality: 72 });
 const day = new Date(EVENT.start).toLocaleDateString('en-GB', { timeZone: 'Asia/Kathmandu', day: 'numeric', month: 'long', year: 'numeric' });
@@ -42,7 +42,7 @@ const PROJECTS = [
       <span class="status on">Our main product, running now</span>
       <h2>MounTech Academy</h2>
       <p class="ask"><label for="who">AI training for</label> <select id="who">{finder.map(f => <option value={f.id}>{f.who}</option>)}</select></p>
-      <ul class="list"><li><a href={`${ACADEMY_URL}/courses`} target="_blank" rel="noopener">Online courses</a></li>{ACADEMY.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul>
+      <ul class="list"><li><a href={`${ACADEMY_URL}/courses`} target="_blank" rel="noopener">Online courses</a></li>{ACADEMY.map(([h, t]) => <li><a href={h} {...ext(h)}>{t}</a></li>)}</ul>
     </div>
     <div aria-live="polite">{finder.map((f, i) => <div class="card" data-who={f.id} hidden={i > 0}><p>{f.hours}</p><h3>{f.title}</h3><p>By the end, you can:</p><ul>{f.out.map(o => <li>{o}</li>)}</ul><a class="btn" href={`${ACADEMY_URL}/courses/${f.slug}`} target="_blank" rel="noopener">See the programme</a></div>)}</div>
   </div></section>

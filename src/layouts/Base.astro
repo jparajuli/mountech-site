@@ -5,7 +5,7 @@ import sans from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-w
 import ridge from '../pictures/ridge.svg?url';
 import Logo from '../components/Logo.astro';
 import Contact from '../components/Contact.astro';
-import { NAV, ACADEMY, MAIL, SOCIAL } from '../site.js';
+import { NAV, ACADEMY, ext, MAIL, SOCIAL } from '../site.js';
 
 // title: the page's name. nav: the header link to mark. topic: what the contact form starts on; false leaves the form out.
 const { title, description, nav, topic, contactTitle, message, noindex = false } = Astro.props;
@@ -79,7 +79,7 @@ const here = h => (h === nav ? 'page' : undefined);
         <address>Sanepa Heights, Lalitpur, Nepal<br><a href={`mailto:${MAIL.main}`}>{MAIL.main}</a></address></div>
       <div><h2>Consulting and AI</h2><ul>
         <li><a href="/consulting">Technology consulting</a></li><li><a href="/documents">Nepali documents</a></li><li><a href="/customs">Customs papers</a></li><li><a href="/forecast">Forecasting</a></li><li><a href="/research">Research</a></li></ul></div>
-      <div><h2>Academy</h2><ul>{ACADEMY.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul></div>
+      <div><h2>Academy</h2><ul>{ACADEMY.map(([h, t]) => <li><a href={h} {...ext(h)}>{t}</a></li>)}</ul></div>
       <div><h2>Elsewhere</h2><ul>{SOCIAL.map(([t, h]) => <li><a href={h} target="_blank" rel="noopener">{t}</a></li>)}<li><a href="https://mldsnnepal.org" target="_blank" rel="noopener">MLDSN Nepal</a></li></ul></div>
     </div>
     <p class="credits">The skyline is the Himalaya from Nagarkot, drawn from Mapzen elevation data. Satellite pictures contain modified Copernicus Sentinel data, 2024 and 2025. Dengue data from <a href="https://opendengue.org" target="_blank" rel="noopener">OpenDengue</a>, CC BY 4.0. District map from <a href="https://github.com/Acesmndr/nepal-geojson" target="_blank" rel="noopener">nepal-geojson</a>, MIT licence.</p>
