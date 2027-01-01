@@ -9,7 +9,7 @@ const tall = await getImage({ src: imjaTall, format: 'webp', quality: 72 });
 const day = new Date(EVENT.start).toLocaleDateString('en-GB', { timeZone: 'Asia/Kathmandu', day: 'numeric', month: 'long', year: 'numeric' });
 // The Academy picker. The words finish the sentence "AI training for …"; the rest comes from the programme itself.
 const WHO = { doctors: 'doctors', lawyers: 'lawyers', banking: 'bankers', engineers: 'civil engineers', accounts: 'accountants', media: 'journalists', nurses: 'nurses and pharmacists', agri: 'agriculture', tourism: 'tourism', retail: 'shops', hr: 'HR teams', physicists: 'physicists' };
-const finder = Object.entries(WHO).map(([id, who]) => [who, professions.find(x => x.id === id)]).filter(([, p]) => !p.planned).map(([who, p]) => ({ id: p.id, who, title: p.t, hours: p.hours.replace(/ h$/, ' hours'), out: p.out.slice(0, 3) }));
+const finder = Object.entries(WHO).map(([id, who]) => [who, professions.find(x => x.id === id)]).filter(([, p]) => !p.planned).map(([who, p]) => ({ id: p.id, who, slug: p.slug, title: p.t, hours: p.hours.replace(/ h$/, ' hours'), out: p.out.slice(0, 3) }));
 // The site used to be one page with # links. Send old shared links to the right address.
 const OLD = { home: '/', consulting: '/consulting', research: '/research', documents: '/documents', forecast: '/forecast', customs: '/customs', academy: '/academy', community: '/community', about: '/about', privacy: '/privacy', terms: '/terms' };
 // Names only here. What each project does, and how far along it is, stands on its own page.
@@ -42,9 +42,9 @@ const PROJECTS = [
       <span class="status on">Our main product, running now</span>
       <h2>MounTech Academy</h2>
       <p class="ask"><label for="who">AI training for</label> <select id="who">{finder.map(f => <option value={f.id}>{f.who}</option>)}</select></p>
-      <ul class="list">{ACADEMY.filter(([h]) => h !== '/academy/certification').map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul>
+      <ul class="list"><li><a href={`${ACADEMY_URL}/courses`} target="_blank" rel="noopener">Online courses</a></li>{ACADEMY.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul>
     </div>
-    <div aria-live="polite">{finder.map((f, i) => <div class="card" data-who={f.id} hidden={i > 0}><p>{f.hours}</p><h3>{f.title}</h3><p>By the end, you can:</p><ul>{f.out.map(o => <li>{o}</li>)}</ul><a class="btn" href={`/academy/professions/${f.id}`}>See the programme</a></div>)}</div>
+    <div aria-live="polite">{finder.map((f, i) => <div class="card" data-who={f.id} hidden={i > 0}><p>{f.hours}</p><h3>{f.title}</h3><p>By the end, you can:</p><ul>{f.out.map(o => <li>{o}</li>)}</ul><a class="btn" href={`${ACADEMY_URL}/courses/${f.slug}`} target="_blank" rel="noopener">See the programme</a></div>)}</div>
   </div></section>
 
   <section class="section"><div class="wrap">
