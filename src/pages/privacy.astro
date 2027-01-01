@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Privacy policy" topic={false} description="What mountech.com.np collects through its contact form, why, who handles it and how long it is kept.">
+<Base title="Privacy policy" topic={false} description="What MounTech collects through mountech.com.np and its Nepali voice recording site, why, who handles it and how long it is kept.">
   <section class="open"><div class="wrap"><div class="legal">
      <h1>Privacy policy</h1>
-     <p class="small">Last updated 26 December 2026</p>
-     <p>This policy explains what information MounTech Solution Pvt. Ltd. (“MounTech”, “we”) collects through this website, mountech.com.np, why we collect it and what we do with it. MounTech Academy, at academy.mountech.com.np, has its own <a href="https://academy.mountech.com.np/privacy" target="_blank" rel="noopener">privacy policy</a> for student accounts, payments and certificates. SympSay, our symptom diary, also has its own <a href="https://lowlight-diary.vercel.app/privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p>
+     <p class="small">Last updated 1 January 2027</p>
+     <p>This policy explains what information MounTech Solution Pvt. Ltd. (“MounTech”, “we”) collects through this website, mountech.com.np, why we collect it and what we do with it. MounTech Academy, at academy.mountech.com.np, has its own <a href="https://academy.mountech.com.np/privacy" target="_blank" rel="noopener">privacy policy</a> for student accounts, payments and certificates. SympSay, our symptom diary, also has its own <a href="https://lowlight-diary.vercel.app/privacy.html" target="_blank" rel="noopener">privacy policy</a>. Our Nepali voice recording site, nepali-speech.vercel.app, is covered by this policy: see <a href="#voice">Voice recordings</a> (<a href="#voice-ne" lang="ne">नेपालीमा</a>).</p>
 
      <h2>What we collect</h2>
      <p>You can read this website without telling us anything about yourself. We collect personal information only when you send it to us:</p>
@@ -44,6 +44,33 @@ import Base from '../layouts/Base.astro';
 
      <h2>Children</h2>
      <p>This website is meant for adults and organisations. School programmes are arranged with schools, not directly with students, and we do not knowingly collect information from children through this website.</p>
+
+     <h2 id="voice">Voice recordings</h2>
+     <p>MounTech researches software that turns spoken Nepali into text. People aged 18 or over can choose to record short clips for it at <a href="https://nepali-speech.vercel.app">nepali-speech.vercel.app</a>.</p>
+     <ul>
+       <li><b>What we collect.</b> Your recordings, what you agreed to and when, and, only if you choose to say, your age group, gender, province and first language. We do not ask your name, but a voice can identify a person. If you join through a group’s link, we count one more person for that link and do not record that it was you.</li>
+       <li><b>What we use it for.</b> Testing and training the software. Team members listen to each clip and write down what was said. We publish your recordings, or use technology built with them in commercial services, only if you answered yes to those separate questions.</li>
+       <li><b>Who handles it for us.</b> Supabase stores the recordings and answers in a private store in Mumbai, India. Vercel runs the site.</li>
+       <li><b>How long we keep it.</b> Until 31 December 2029, or until you delete it.</li>
+       <li><b>Deleting it.</b> Enter your personal code on the <a href="https://nepali-speech.vercel.app/withdraw">deletion page</a>. This deletes your recordings and what you told us about yourself. We keep only a scrambled form of the code, the consent version and the dates, so we know the code was withdrawn. Copies already published or used to train software may not be fully removable. We do not know whose recordings are whose, so if you lose the code we cannot find yours.</li>
+       <li><b>On your device.</b> A cookie keeps you signed in for 90 days so you can continue recording. “Sign out of this phone” removes it. Your browser also remembers your choice of language.</li>
+       <li><b>Offices.</b> If your office offers meeting recordings, we use the contact details you enter only to reply. Google (Gmail) tells our team that a request has arrived. Meeting recordings are covered by a separate signed agreement and are kept in a private Google Drive folder.</li>
+     </ul>
+
+     <div lang="ne">
+     <h2 id="voice-ne">आवाजका रेकर्ड</h2>
+     <p>MounTech ले नेपाली बोलीलाई लिखित रूपमा बदल्ने प्रविधिको अनुसन्धान गर्छ। १८ वर्ष वा माथिका व्यक्तिले चाहेमा <a href="https://nepali-speech.vercel.app">nepali-speech.vercel.app</a> मा छोटा रेकर्ड दिन सक्छन्।</p>
+     <ul>
+       <li><b>के सङ्कलन गर्छौं।</b> तपाईंका रेकर्ड, तपाईंले के-केमा र कहिले मञ्जुरी दिनुभयो, र तपाईंले भन्न चाहनुभएमा मात्र उमेर समूह, लिङ्ग, प्रदेश र पहिलो भाषा। हामी नाम सोध्दैनौं, तर आवाजबाट मानिस चिनिन सक्छ। समूहको लिङ्कबाट आउनुभएमा त्यो लिङ्कबाट एक जना थपिएको मात्र गन्छौं। त्यो तपाईं हो भनेर राख्दैनौं।</li>
+       <li><b>केका लागि प्रयोग गर्छौं।</b> सफ्टवेयर जाँच्न र सिकाउन। हाम्रो टोलीका सदस्यले रेकर्ड सुनेर बोलिएको कुरा लेख्छन्। रेकर्ड सार्वजनिक गर्ने वा त्यसबाट बनेको प्रविधि व्यावसायिक सेवामा प्रयोग गर्ने काम तपाईंले ती छुट्टै प्रश्नमा “हुन्छ” भन्नुभएको भए मात्र गर्छौं।</li>
+       <li><b>कसले सम्हाल्छ।</b> रेकर्ड र उत्तर Supabase ले भारतको मुम्बईस्थित निजी भण्डारमा राख्छ। साइट Vercel ले चलाउँछ।</li>
+       <li><b>कहिलेसम्म राख्छौं।</b> ३१ डिसेम्बर २०२९ (ई.सं.) सम्म, वा तपाईंले नमेटाउँदासम्म।</li>
+       <li><b>मेटाउने तरिका।</b> <a href="https://nepali-speech.vercel.app/withdraw">मेटाउने पृष्ठमा</a> आफ्नो कोड लेख्नुहोस्। तपाईंका रेकर्ड र तपाईंले आफ्नो बारेमा दिनुभएको जानकारी मेटिन्छ। कोड फिर्ता भइसकेको थाहा पाउन त्यसको नचिनिने रूप, मञ्जुरीको संस्करण र मिति मात्र राख्छौं। पहिले नै सार्वजनिक भइसकेको वा सफ्टवेयर सिकाउन प्रयोग भइसकेको प्रति पूर्ण रूपमा हटाउन नसकिन सक्छ। कुन रेकर्ड कसको हो हामीलाई थाहा हुँदैन, त्यसैले कोड हराएमा तपाईंका रेकर्ड खोज्न सक्दैनौं।</li>
+       <li><b>तपाईंको फोनमा।</b> रेकर्ड गर्न जारी राख्न मिलोस् भनेर एउटा कुकी ९० दिन रहन्छ। “यो फोनबाट बाहिर निस्कनुहोस्” थिचेपछि त्यो हट्छ। ब्राउजरले तपाईंले रोजेको भाषा पनि सम्झन्छ।</li>
+       <li><b>कार्यालय।</b> बैठकको रेकर्ड दिन चाहने कार्यालयले भरेको सम्पर्क विवरण जवाफ दिन मात्र प्रयोग गर्छौं। अनुरोध आएको जानकारी हाम्रो टोलीलाई Google (Gmail) मार्फत जान्छ। बैठकका रेकर्ड छुट्टै हस्ताक्षरित सहमतिपत्रअनुसार निजी Google Drive फोल्डरमा राखिन्छन्।</li>
+     </ul>
+     <p>प्रश्न भए <b>mountechsolutions@gmail.com</b> मा लेख्नुहोस्।</p>
+     </div>
 
      <h2>Changes</h2>
      <p>If we change this policy, we will update it here and change the date at the top.</p>
