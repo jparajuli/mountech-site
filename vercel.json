@@ -22,6 +22,76 @@
       "source": "/medical-bills",
       "destination": "/applied-ai",
       "permanent": false
+    },
+    {
+      "source": "/academy/courses",
+      "destination": "https://academy.mountech.com.np/courses",
+      "permanent": false
+    },
+    {
+      "source": "/academy/professions",
+      "destination": "https://academy.mountech.com.np/courses",
+      "permanent": false
+    },
+    {
+      "source": "/academy/professions/doctors",
+      "destination": "https://academy.mountech.com.np/courses/ai-for-doctors-clinicians",
+      "permanent": false
+    },
+    {
+      "source": "/academy/professions/lawyers",
+      "destination": "https://academy.mountech.com.np/courses/ai-for-lawyers-legal-professionals",
+      "permanent": false
+    },
+    {
+      "source": "/academy/professions/retail",
+      "destination": "https://academy.mountech.com.np/courses/ai-for-retailers-merchants",
+      "permanent": false
+    },
+    {
+      "source": "/academy/professions/banking",
+      "destination": "https://academy.mountech.com.np/courses/ai-for-bankers-financial-professionals",
+      "permanent": false
+    },
+    {
+      "source": "/academy/professions/agri",
+      "destination": "https://academy.mountech.com.np/courses/ai-for-agriculture-professionals",
+      "permanent": false
+    },
+    {
+      "source": "/academy/professions/nurses",
+      "destination": "https://academy.mountech.com.np/courses/ai-for-nurses-pharmacists",
+      "permanent": false
+    },
+    {
+      "source": "/academy/professions/accounts",
+      "destination": "https://academy.mountech.com.np/courses/ai-for-accountants-auditors",
+      "permanent": false
+    },
+    {
+      "source": "/academy/professions/media",
+      "destination": "https://academy.mountech.com.np/courses/ai-for-journalists-media",
+      "permanent": false
+    },
+    {
+      "source": "/academy/professions/engineers",
+      "destination": "https://academy.mountech.com.np/courses/ai-for-civil-hydropower-engineers",
+      "permanent": false
+    },
+    {
+      "source": "/academy/professions/tourism",
+      "destination": "https://academy.mountech.com.np/courses/ai-for-tourism-hospitality",
+      "permanent": false
+    },
+    {
+      "source": "/academy/professions/:id",
+      "destination": "https://academy.mountech.com.np/courses",
+      "permanent": false
+    },
+    {
+      "source": "/academy/certification",
+      "destination": "https://academy.mountech.com.np/certificates",
+      "permanent": false
     }
   ]
 }

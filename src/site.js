@@ -9,11 +9,8 @@ export const NAV = [
   ['/about', 'About'],
 ];
 export const ACADEMY = [
-  ['/academy/courses', 'Online courses'],
   ['/academy/schools', 'AI in School'],
   ['/academy/training', 'Training for organisations'],
-  ['/academy/professions', 'AI for professions'],
-  ['/academy/certification', 'Certification'],
 ];
 // Contact form topics. Academy and Community messages go to the Academy inbox.
 export const TOPICS = ['Tech consulting', 'Applied AI', 'Research partnership', 'Academy', 'Community / MLDSN'];
