@@ -21,7 +21,7 @@ White pages, one deep navy, serif headings and plenty of space. The home page op
 | `--accent` | `#1c734c` | `#6fcf9a` | The one accent, from the logo: current page, focus, "you can use this now" |
 | `--flag` | `#8a5300` | `#f0b65a` | Only for something a person must check |
 
-Navy matches MounTech Academy. Don't add other colours. The only gradient is the navy shade that keeps the text on the opening photo readable.
+Navy matches MounTech Academy. Don't add other colours. The only gradient is the navy fade where the opening photo meets the text panel. Text is never drawn over the photo.
 
 ## Type
 

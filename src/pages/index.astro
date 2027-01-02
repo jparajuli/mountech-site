@@ -27,14 +27,16 @@ const PROJECTS = [
   <script slot="head" is:inline define:vars={{ OLD }}>(function(h){var p=h.match(/^ai-for-([a-z0-9-]+)$/);if(p)location.replace('/academy/professions/'+p[1]);else if(h!=='home'&&Object.prototype.hasOwnProperty.call(OLD,h))location.replace(OLD[h])})(location.hash.slice(1))</script>
 
   <section class="hero">
-    <picture><source media="(max-width:700px)" srcset={tall.src} width="720" height="900" /><Pic name="imja-wide" eager sizes="100vw" alt="Satellite view of glaciers and snow peaks around Imja lake in the Everest region" /></picture>
-    <div class="wrap">
+    <div class="wrap"><div class="hero-copy">
       <h1>Learn AI and put it to work in Nepal</h1>
       <p class="lead">Courses at MounTech Academy, and engineers who build AI for your own documents and data.</p>
       <div class="btns"><a class="btn" href={`${ACADEMY_URL}/courses`} target="_blank" rel="noopener">Browse courses</a><a class="btn line" href="#work">See our projects</a></div>
       <a class="next" href={EVENT.url} target="_blank" rel="noopener" data-until={EVENT.start}><span>Free webinar, {day}</span><b>{EVENT.title}</b></a>
-    </div>
-    <p class="where">Glaciers near Imja lake, Everest region</p>
+    </div></div>
+    <figure class="hero-art">
+      <picture><source media="(min-width:901px)" srcset={tall.src} width="720" height="900" /><Pic name="imja-wide" eager sizes="100vw" alt="Satellite view of glaciers and snow peaks around Imja lake in the Everest region" /></picture>
+      <figcaption class="where">Glaciers near Imja lake, Everest region</figcaption>
+    </figure>
   </section>
 
   <section class="section tint"><div class="wrap finder">
