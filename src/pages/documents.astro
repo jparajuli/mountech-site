@@ -5,11 +5,14 @@ const TEST = 'We would like to test the reader on 50 of our documents.\nKind of 
 ---
 <Base title="Nepali documents" nav="/applied-ai" topic="Applied AI" contactTitle="Ask for a test on your documents" message={TEST}
   description="Software that reads Nepali citizenship certificates from a photo, fills in the record in BS and AD dates, and marks what a person should check. Try it in your browser.">
-  <section class="open"><div class="wrap">
+  <section class="open dark"><div class="wrap open-grid">
+    <div class="open-copy">
     <span class="status">Demo, not yet measured on real certificates</span>
     <h1 style="margin-top:12px">Old Nepali paper, turned into records you can check</h1>
     <p class="lead">Our reader takes a photo of a typed or printed citizenship certificate, fills in the record, and marks each value it isn’t sure of, so your staff check those instead of retyping everything.</p>
     <div class="btns"><a class="btn" href="#try">Try the demo</a><a class="btn line" href="#contact">Test it on 50 of your documents</a></div>
+    </div>
+    <aside class="facts" aria-label="At a glance"><dl><div><dt>Runs</dt><dd>In your browser. Photos never leave the device</dd></div><div><dt>Reads</dt><dd>Printed or typed citizenship certificates, not handwriting</dd></div><div><dt>Checking</dt><dd>The code and the way we measured are public on GitHub</dd></div></dl></aside>
   </div></section>
 
   <section class="section tint" id="try"><div class="wrap split">
