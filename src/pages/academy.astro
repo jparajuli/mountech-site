@@ -6,12 +6,17 @@ import { ACADEMY_URL } from '../academy.js';
   lead="MounTech Academy teaches AI online, at your office, or in a classroom in Kathmandu. Courses, dates, fees, sign-in and certificate checks are in the Academy’s own site."
   description="MounTech Academy: online AI courses for engineers and professionals, an AI literacy programme for grades 7 to 12, and training for organisations in Nepal.">
   <div class="btns" slot="open"><a class="btn" href={`${ACADEMY_URL}/courses`} target="_blank" rel="noopener">Browse courses</a><a class="btn line" href={`${ACADEMY_URL}/signin`} target="_blank" rel="noopener">Student sign-in</a><a class="btn line" href={`${ACADEMY_URL}/certificates`} target="_blank" rel="noopener">Check a certificate</a></div>
-  <section class="section tint"><div class="wrap">
+  <aside class="facts" slot="facts" aria-label="At a glance"><dl>
+    <div><dt>Where</dt><dd>Online, at your office, or in a classroom in Kathmandu</dd></div>
+    <div><dt>Courses, dates and fees</dt><dd>In the Academy’s own site</dd></div>
+    <div><dt>Certificates</dt><dd>Checked in the Academy’s own site</dd></div>
+  </dl></aside>
+  <section class="section"><div class="wrap">
     <h2>Who is it for?</h2>
-    <div class="rows">
-      <a class="row-link" href={`${ACADEMY_URL}/courses`} target="_blank" rel="noopener"><h3>Engineers, researchers and professionals</h3><p>Technical online courses, and short courses built around one profession such as medicine, law or banking.</p><span>Open in the Academy</span></a>
-      <a class="row-link" href={`${ACADEMY_URL}/ai-in-school`} target="_blank" rel="noopener"><h3>Schools</h3><p>AI literacy and responsible use for grades 7 to 12, in Nepali or English. No coding.</p><span>36 hours, on site</span></a>
-      <a class="row-link" href={`${ACADEMY_URL}/ai-training`} target="_blank" rel="noopener"><h3>Organisations</h3><p>Government offices, companies, universities and NGOs. Three tiers, matched to what people do.</p><span>2 to 5 days in our samples</span></a>
-    </div>
+    <ul class="aud">
+      <li><span class="when">Online courses</span><h3>Engineers, researchers and professionals</h3><p>Technical online courses, and short courses built around one profession such as medicine, law or banking.</p><a class="go" href={`${ACADEMY_URL}/courses`} target="_blank" rel="noopener">Browse courses</a></li>
+      <li><span class="when">36 hours, on site</span><h3>Schools</h3><p>AI literacy and responsible use for grades 7 to 12, in Nepali or English. No coding.</p><a class="go" href={`${ACADEMY_URL}/ai-in-school`} target="_blank" rel="noopener">See AI in School</a></li>
+      <li><span class="when">2 to 5 days in our samples</span><h3>Organisations</h3><p>Government offices, companies, universities and NGOs. Three tiers, matched to what people do.</p><a class="go" href={`${ACADEMY_URL}/ai-training`} target="_blank" rel="noopener">See AI Training</a></li>
+    </ul>
   </div></section>
 </Academy>

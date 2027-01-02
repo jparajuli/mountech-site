@@ -5,6 +5,6 @@ const { title, heading = title, lead, description, tab, contactTitle = 'Ask abou
 ---
 <Base title={title} description={description} nav="/academy" topic="Academy" contactTitle={contactTitle}>
   <nav class="tabs" aria-label="MounTech Academy"><div class="wrap"><a href="/academy" aria-current={tab ? undefined : 'page'}>Academy</a>{ACADEMY.map(([h, t]) => <a href={h} {...ext(h)} aria-current={h === tab ? 'page' : undefined}>{t}</a>)}</div></nav>
-  <section class="open"><div class="wrap"><h1>{heading}</h1><p class="lead">{lead}</p><slot name="open" /></div></section>
+  <section class="open dark"><div class="wrap open-grid"><div class="open-copy"><h1>{heading}</h1><p class="lead">{lead}</p><slot name="open" /></div><slot name="facts" /></div></section>
   <slot />
 </Base>
