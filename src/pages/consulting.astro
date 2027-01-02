@@ -16,16 +16,19 @@ const MORE = [
 ---
 <Base title="Technology consulting" nav="/consulting" topic="Tech consulting" contactTitle="Book a scoping call"
   description="Independent advice on IT strategy, AI adoption, architecture, cloud, security, data and procurement, written for Nepal’s budgets, regulations and infrastructure.">
-  <section class="open"><div class="wrap">
+  <section class="open dark"><div class="wrap open-grid">
+    <div class="open-copy">
     <h1>A second opinion before you commit the budget</h1>
     <p class="lead">We help organisations decide what to build, what to buy and how to run it, and can stay on to see it delivered. The first call is free and takes 45 minutes.</p>
     <div class="btns"><a class="btn" href="#contact">Book a scoping call</a></div>
+    </div>
+    <aside class="facts" aria-label="At a glance"><dl><div><dt>First call</dt><dd>Free, 45 minutes</dd></div><div><dt>Then</dt><dd>A short proposal with fixed deliverables, team and fee</dd></div><div><dt>Reply</dt><dd>Within one working day</dd></div></dl></aside>
   </div></section>
 
   <section class="section tint"><div class="wrap">
     <h2>Where to start</h2>
     <dl class="pairs wide">
-      {MAIN.map(([name, scope, get, time]) => <div><dt>{name}<span class="small" style="display:block;font-weight:400">Usually {time}</span></dt><dd><p>{scope}</p><p style="margin-top:10px"><b>You receive:</b> {get.join('; ').replace(/; (\w)/g, (_, c) => '; ' + c.toLowerCase())}.</p></dd></div>)}
+      {MAIN.map(([name, scope, get, time]) => <div><dt>{name}<span class="when">Usually {time}</span></dt><dd><p>{scope}</p><p style="margin-top:10px"><b class="ok">You receive:</b> {get.join('; ').replace(/; (\w)/g, (_, c) => '; ' + c.toLowerCase())}.</p></dd></div>)}
     </dl>
     <h2 class="sub">We also take on</h2>
     <div class="accs">
@@ -52,7 +55,7 @@ const MORE = [
         <div><dt>Part-time lead</dt><dd>A senior engineer inside your team, leading architecture and vendors until you hire</dd></div>
       </dl>
     </div>
-    <div>
+    <div class="card">
       <h2>What you can hold us to</h2>
       <ul class="ul" style="margin-top:20px">
         <li><b>We don’t resell hardware or licences.</b> You pay for the recommendation, so it answers to you.</li>

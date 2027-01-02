@@ -117,3 +117,7 @@ Every picture shows the real subject, or is a sample that says it is one. No sto
 The footer skyline is the Himalaya from Nagarkot, worked out from Mapzen elevation tiles. The credits line in the footer must stay while these pictures are used.
 
 Save new pictures in `src/pictures` as WebP. The build makes the smaller sizes. Show them with the `Pic` component, with alt text that says what is shown. Real photos of workshops, the team and the office are the best next addition.
+
+
+## Page openings (added January 2027)
+Inner pages open on the same navy as the home hero (`.open.dark`): white serif headline and lead on the left, and on the right a `.facts` panel holding the three or four things a reader most needs, each taken from that page's own text (timings, status, what it runs on). No pictures behind text. Legal pages and the 404 stay white. Inside pages, emphasis comes from the one accent: lead times and "You receive" in green, large green numerals on numbered steps, and one navy card for the promises a client can hold us to. Nothing else gets colour.
