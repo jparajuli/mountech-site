@@ -97,16 +97,20 @@ main:focus{outline:0}
 
 /* The memorable thing: a paper, and the record read from it */
 .hero{position:relative;isolation:isolate;overflow:hidden;background:var(--navy);color:#e4edf5}
-.hero>picture>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b2138f2 0%,#0b2138d9 38%,#0b213840 72%,#0b213800)}
-.hero .wrap{min-height:min(720px,80vh);display:flex;flex-direction:column;justify-content:center;padding-block:clamp(48px,7vw,96px)}
-.hero h1{font-size:var(--t7);line-height:1.06;color:#fff;max-width:11.5em}.hero .lead{margin-top:22px;max-width:34em}
-.hero .btn{background:#fff;color:var(--navy);border-color:#fff}.hero .btn.line{background:#0b213880;color:#fff}
-.next{align-self:start;margin-top:clamp(32px,4vw,56px);padding-top:14px;border-top:1px solid #ffffff66;color:#fff;text-decoration:none}
+/* Words sit on plain navy. The photo has its own panel, so no text is ever drawn over it. */
+.hero .wrap{position:relative;z-index:1;min-height:min(640px,80vh);display:flex;flex-direction:column;justify-content:center;padding-block:clamp(48px,7vw,96px)}
+.hero-copy{max-width:min(33em,100%)}
+.hero h1{font-size:var(--t7);line-height:1.06;color:#fff;max-width:11.5em}.hero .lead{margin-top:22px;max-width:34em;color:#e4edf5}
+.hero .btn{background:#fff;color:var(--navy);border-color:#fff}.hero .btn.line{background:transparent;color:#fff;border-color:#ffffffb3}
+.next{display:block;margin-top:clamp(28px,3.5vw,44px);padding:14px 18px;border:1px solid #ffffff4d;border-left:4px solid #fff;border-radius:6px;background:#ffffff14;color:#fff;text-decoration:none;max-width:26em}
 .next span{display:block;font-size:var(--t1);color:#cfdde9}.next b{color:#fff}.next:hover b{text-decoration:underline}
-.hero .where{position:absolute;right:16px;bottom:14px;background:#0b2138d9;color:#fff;font-size:var(--t1);line-height:1.3;padding:5px 11px;border-radius:14px}
+.hero-art{position:absolute;z-index:0;inset:0 0 0 54%;margin:0}
+.hero-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+/* the one gradient: navy fading into the photo's left edge */
+.hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0%,#0f2c4999 14%,#0f2c4900 40%)}
+.hero .where{position:absolute;z-index:1;right:16px;bottom:14px;background:#0b2138d9;color:#fff;font-size:var(--t1);line-height:1.3;padding:5px 11px;border-radius:14px}
 .hero :focus-visible{outline-color:#fff}
-@media(max-width:700px){.hero::before{background:linear-gradient(180deg,#0b2138eb 0%,#0b2138d9 62%,#0b213826 88%)}.hero>picture>img{object-position:50% 100%}.hero .wrap{min-height:0;padding-bottom:210px}}
+@media(max-width:900px){.hero .wrap{min-height:0;padding-bottom:clamp(32px,6vw,48px)}.hero-art{position:relative;inset:auto;height:clamp(200px,46vw,340px)}.hero-art::after{background:linear-gradient(180deg,var(--navy) 0%,#0f2c4900 45%)}}
 @media(max-width:520px){.hero .btn{flex:1;padding-inline:12px;text-align:center}}
 .finder{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
 .finder h2{margin-top:10px}
